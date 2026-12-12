@@ -1,0 +1,36 @@
+# zoya_nature_style 0.1.0 — generated from tokens/zoya_tokens.json, do not edit by hand
+# use: plt.style.use(['science', 'nature', 'no-latex', 'dist/zoya.mplstyle'])
+font.family: sans-serif
+font.sans-serif: Arial, Helvetica, Liberation Sans, DejaVu Sans
+font.size: 6
+axes.titlesize: 7
+axes.labelsize: 6
+xtick.labelsize: 6
+ytick.labelsize: 6
+legend.fontsize: 6
+mathtext.fontset: custom
+axes.prop_cycle: cycler('color', ['0F4D92', 'B64342', '3775BA', 'E9A6A1', '42949E', '8C8C8C', 'E64B35', '332288', '88CCEE', '228833', 'AA3377', '91D1C2'])
+lines.linewidth: 1.0
+axes.linewidth: 0.5
+xtick.major.width: 0.5
+ytick.major.width: 0.5
+grid.linewidth: 0.25
+patch.linewidth: 0.5
+xtick.direction: out
+ytick.direction: out
+xtick.top: False
+ytick.right: False
+xtick.minor.visible: False
+ytick.minor.visible: False
+axes.spines.top: False
+axes.spines.right: False
+text.color: 333333
+axes.edgecolor: 333333
+axes.labelcolor: 333333
+xtick.color: 333333
+ytick.color: 333333
+savefig.bbox: standard
+savefig.dpi: 600
+svg.fonttype: none
+pdf.fonttype: 42
+ps.fonttype: 42

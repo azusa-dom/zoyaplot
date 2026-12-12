@@ -1,0 +1,50 @@
+"""One-page A4 specimen of the design system, for the 100% print check (design-system sign-off).
+
+    python scripts/specimen.py     # writes dist/specimen_A4.pdf
+"""
+import json
+from pathlib import Path
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch, Rectangle
+
+ROOT = Path(__file__).resolve().parents[1]
+T = json.loads((ROOT / "tokens/zoya_tokens.json").read_text())
+A = json.loads((ROOT / "dist/allowed_colors.json").read_text())
+plt.style.use(str(ROOT / "dist/zoya.mplstyle"))
+MM = 1 / 25.4
+fig = plt.figure(figsize=(210 * MM, 297 * MM))
+ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 210); ax.set_ylim(297, 0); ax.axis("off")
+S = T["type"]["size_pt"]
+def txt(x, y, s, size=S["body"], **k): ax.text(x, y, s, fontsize=size, va="top", **k)
+txt(15, 12, f"zoya_nature_style {T['version']} — specimen (print at 100%, A4)", S["panel"], fontweight="bold")
+y = 24
+for title, key in (("Core", "core"), ("Extended (from published palettes)", "extended"), ("Neutral", "neutral"), ("Tints 30% / 15%", "tints")):
+    txt(15, y, title, S["title"], fontweight="bold"); y += 5
+    for i, h in enumerate(A[key]):
+        x = 15 + (i % 12) * 15
+        if i and i % 12 == 0: y += 16
+        ax.add_patch(Rectangle((x, y), 12, 8, color="#" + h)); txt(x, y + 9, "#" + h, S["note"])
+    y += 20
+txt(15, y, "Type scale", S["title"], fontweight="bold"); y += 6
+for lvl, pt in S.items():
+    txt(15, y, f"{lvl} {pt} pt — Regional myocardial strain, cine-CMR, Bland–Altman 0123456789", pt,
+        fontweight="bold" if lvl == "panel" else "normal"); y += 6
+y += 4; txt(15, y, "Line weights", S["title"], fontweight="bold"); y += 6
+for name, w in T["line_pt"].items():
+    ax.plot([15, 75], [y, y], lw=w, color="#333333"); txt(80, y - 1.5, f"{name} {w} pt"); y += 5
+y += 4; txt(15, y, "Card, title bar, arrow, panel label", S["title"], fontweight="bold"); y += 6
+r = T["layout_mm"]["corner_radius"]
+for i, key in enumerate(("primary", "accent")):
+    h = "#" + T["color"]["core"][key]["hex"]; x = 20 + i * 60
+    ax.add_patch(FancyBboxPatch((x, y), 40, 25, boxstyle=f"round,pad=0,rounding_size={r}", fc=h + "26", ec=h, lw=T["line_pt"]["frame"]))
+    ax.add_patch(FancyBboxPatch((x, y), 40, 5, boxstyle=f"round,pad=0,rounding_size={r}", fc=h, ec="none"))
+    txt(x + 2, y + 1, "Title", S["title"], color="white", fontweight="bold"); txt(x + 2, y + 7, "Body text 6 pt")
+    txt(x - 5, y - 1, "ab"[i], S["panel"], fontweight="bold")
+ax.annotate("", xy=(80, y + 12.5), xytext=(60, y + 12.5), arrowprops=dict(arrowstyle="-|>", lw=T["arrow"]["width_pt"], color="#333333"))
+y += 34
+txt(15, y, "Widths: 90 / 140 / 190 mm (bars below are true size); max height 170 mm", S["title"], fontweight="bold"); y += 6
+for w in T["layout_mm"]["widths"]:
+    ax.add_patch(Rectangle((10, y), w, 3, color="#BFBFBF")); txt(12 + w, y, f"{w} mm"); y += 6
+out = ROOT / "dist/specimen_A4.pdf"; fig.savefig(out); print("written", out)

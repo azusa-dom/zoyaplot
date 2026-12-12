@@ -1,0 +1,45 @@
+{
+  "name": "zoya_nature_style",
+  "version": "0.1.0",
+  "status": "draft — model proposal, awaiting author sign-off (freeze as tokens_v1 after the specimen print check)",
+  "color": {
+    "core": {
+      "primary":   {"hex": "0F4D92", "role": "main method / focal object"},
+      "accent":    {"hex": "B64342", "role": "the one item to emphasise"},
+      "secondary": {"hex": "3775BA", "role": "secondary group"},
+      "soft":      {"hex": "E9A6A1", "role": "secondary group (light)"},
+      "teal":      {"hex": "42949E", "role": "third group"},
+      "grey":      {"hex": "8C8C8C", "role": "reference / context"}
+    },
+    "neutral": {"text": "333333", "axis": "333333", "rule": "BFBFBF", "background": "FFFFFF", "black": "000000"},
+    "semantic": {
+      "reference": "8C8C8C",
+      "estimator": "0F4D92",
+      "error":     "B64342"
+    },
+    "tints": [0.30, 0.15],
+    "forbidden_hue_ranges_deg": [[32, 80]],
+    "forbidden_min_saturation": 0.20,
+    "forbidden_note": "no yellow, orange-yellow or olive (author rule)",
+    "extended_from_palettes": true,
+    "sequential_cmap": "cmc.batlow",
+    "diverging_cmap": "cmc.vik"
+  },
+  "type": {
+    "family": ["Arial", "Helvetica"],
+    "size_pt": {"panel": 8, "title": 7, "body": 6, "note": 5},
+    "panel_label": {"weight": "bold", "case": "lower"},
+    "min_pt": 5,
+    "max_pt": 8
+  },
+  "line_pt": {"data": 1.0, "axis": 0.5, "frame": 0.5, "min": 0.25},
+  "layout_mm": {
+    "widths": [90, 140, 190],
+    "max_height": 170,
+    "gutter": 2,
+    "margin": 1,
+    "spacing_steps": [1, 2, 4, 6],
+    "corner_radius": 1
+  },
+  "arrow": {"width_pt": 0.5, "head": "filled triangle", "anchor": "edge midpoints"}
+}

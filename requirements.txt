@@ -1,0 +1,4 @@
+matplotlib>=3.8
+SciencePlots>=2.1
+cmcrameri>=1.9
+pdfminer.six>=20231228

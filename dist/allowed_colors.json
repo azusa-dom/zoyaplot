@@ -1,0 +1,68 @@
+{
+ "core": [
+  "0F4D92",
+  "B64342",
+  "3775BA",
+  "E9A6A1",
+  "42949E",
+  "8C8C8C"
+ ],
+ "extended": [
+  "E64B35",
+  "332288",
+  "88CCEE",
+  "228833",
+  "AA3377",
+  "91D1C2"
+ ],
+ "neutral": [
+  "333333",
+  "BFBFBF",
+  "FFFFFF",
+  "000000"
+ ],
+ "tints": [
+  "B7CADE",
+  "DBE4EF",
+  "E9C7C6",
+  "F4E3E3",
+  "C3D6EA",
+  "E1EAF5",
+  "F8E4E3",
+  "FCF2F1",
+  "C6DFE2",
+  "E3EFF0",
+  "DCDCDC",
+  "EEEEEE"
+ ],
+ "allowed": [
+  "000000",
+  "0F4D92",
+  "228833",
+  "332288",
+  "333333",
+  "3775BA",
+  "42949E",
+  "88CCEE",
+  "8C8C8C",
+  "91D1C2",
+  "AA3377",
+  "B64342",
+  "B7CADE",
+  "BFBFBF",
+  "C3D6EA",
+  "C6DFE2",
+  "DBE4EF",
+  "DCDCDC",
+  "E1EAF5",
+  "E3EFF0",
+  "E64B35",
+  "E9A6A1",
+  "E9C7C6",
+  "EEEEEE",
+  "F4E3E3",
+  "F8E4E3",
+  "FCF2F1",
+  "FFFFFF"
+ ]
+}
