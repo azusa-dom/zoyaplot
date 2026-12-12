@@ -7,7 +7,7 @@
 
 ## 1.1 为什么需要
 
-现在你的规则分散在三处：作图技能、记忆、各个脚本。draw.io、Python 和 Inkscape 各自设颜色和字号，很容易漂移。设计系统的做法是**只维护一份“设计令牌”（design tokens）**，再从它自动生成三个工具各自需要的文件。改一处，三处同时生效。
+现在你的规则分散在三处：作图技能、记忆、各个脚本。draw.io、Python 和 Inkscape 各自设颜色和字号，很容易漂移。设计系统的做法是只维护一份“设计令牌”（design tokens），再从它自动生成三个工具各自需要的文件。改一处，三处同时生效。
 
 ## 1.2 设计令牌的内容（`tokens/zoya_tokens.json`，默认值）
 
@@ -43,17 +43,17 @@
 | 资源 | 用途 | 状态 |
 |---|---|---|
 | [SciencePlots](https://pypi.org/project/SciencePlots/) | 数据面板底座 | 已选定，已试跑 |
-| [dartwork-mpl](https://dartworklabs.github.io/dartwork-mpl/design_system/index.html) | 自称“设计系统”：OKLCH 颜色系统，可按物理宽度设图尺寸（如 13 cm） | 搜到，**未测试**；可参考它生成浅色档的方法 |
+| [dartwork-mpl](https://dartworklabs.github.io/dartwork-mpl/design_system/index.html) | 自称“设计系统”：OKLCH 颜色系统，可按物理宽度设图尺寸（如 13 cm） | 搜到，未测试；可参考它生成浅色档的方法 |
 | [tueplots](https://docsearch.algolia.com/mcp/docs/repo/pnkraemer/tueplots) | 按期刊尺寸设图，强调跨图一致 | 搜到，未测试 |
 | [stylia](https://pypi.org/project/stylia/) | 自带 Okabe–Ito、Paul Tol 色板 | 搜到，未测试 |
 | Rougier, Droettboom & Bourne 2014, *PLoS Comput Biol* 10:e1003833, [doi:10.1371/journal.pcbi.1003833](https://pmc.ncbi.nlm.nih.gov/articles/PMC4161295) | 《Ten Simple Rules for Better Figures》，作为人工审图清单的主干 | 已核实 DOI |
-| Wong 2011, *Nature Methods* 8:441, [doi:10.1038/nmeth.1618](https://nature.berkeley.edu/garbelottoat/wp-content/uploads/nmeth.1618.pdf-WT.pdf) | “Points of View”专栏的色盲一期，用于色盲检查 | DOI 来自二手记录，**待核实** |
-| Okabe–Ito 色板 | **只用来做色盲对照，不能直接当配色**：它含黄 F0E442、橙 E69F00，违反你的规则 | 已知限制 |
+| Wong 2011, *Nature Methods* 8:441, [doi:10.1038/nmeth.1618](https://nature.berkeley.edu/garbelottoat/wp-content/uploads/nmeth.1618.pdf-WT.pdf) | “Points of View”专栏的色盲一期，用于色盲检查 | DOI 来自二手记录，待核实 |
+| Okabe–Ito 色板 | 只用来做色盲对照，不能直接当配色：它含黄 F0E442、橙 E69F00，违反你的规则 | 已知限制 |
 | Nature 作图指南 / Elsevier artwork 要求 | 尺寸、字号、格式的硬标准 | 已查 |
 
 ## 1.5 👤 设计系统定稿（一次性，约 1 小时）
 1. 👤 看令牌表，定颜色的语义分配（如参考方法用灰、被评估方法用蓝、误差用红）。
-2. 🤖 助手生成三个工具的文件和一页**样张**（所有颜色、字号、线宽、卡片、箭头排在一页 A4 上）。
+2. 🤖 助手生成三个工具的文件和一页样张（所有颜色、字号、线宽、卡片、箭头排在一页 A4 上）。
 3. 👤 把样张按 100% 打印到纸上，看 5 pt 和 6 pt 字在一臂距离能否读清，颜色在纸上是否发灰。
 4. 👤 在你的 Mac 上导入：draw.io 打开形状库，Inkscape 装色板和模板，确认三个工具里看到的颜色一致。
 5. 🔒 你确认后，令牌冻结为 `tokens_v1`。之后要改，只改令牌并升版本号。
@@ -82,7 +82,7 @@
 **② 👤 手绘草图（约 15–30 分钟）**
 - 纸笔或 iPad 画 2–3 个缩略布局，不要求好看，只定：面板数量、阅读顺序、主体对象放哪里、哪里大哪里小。
 - 标出最想让人第一眼看到的位置。
-- 拍照发给我。**草图是骨架的唯一依据**，团队不自行发明布局。
+- 拍照发给我。草图是骨架的唯一依据，团队不自行发明布局。
 
 **③ 👤 选素材（约 15 分钟）**
 - 真实图像（cine 帧、分割、位移场）只能由你从自己的数据里挑，团队不生成、不编造患者图像。
@@ -95,7 +95,7 @@
 
 ## 阶段二：骨架
 
-**⑤ 🤖 draw.io 骨架**（绘图助手，Codex）
+⑤ 🤖 draw.io 骨架（绘图助手，Codex）
 - 按草图搭建，只用“Zoya”形状库里的元素；画布设成目标毫米宽度；文字用占位词。
 - 导出 PDF（100% 尺寸）给你。
 
@@ -104,11 +104,11 @@
 - 阅读顺序对不对？眼睛有没有回头绕圈？
 - 主体是不是最大的元素？
 - 面板大小比例是否反映重要性？
-- 直接在 PDF 上圈改，或在 draw.io 里自己拖。**这一步你也可以直接动手改骨架。**
+- 直接在 PDF 上圈改，或在 draw.io 里自己拖。这一步你也可以直接动手改骨架。
 
 ## 阶段三：数据面板
 
-**⑦ 🤖 数据面板**（绘图助手 画图；数据由数据负责人 提供）
+⑦ 🤖 数据面板（绘图助手 画图；数据由数据负责人 提供）
 - SciencePlots + 令牌生成的 overlay；每个面板一个脚本，顶部写明数据文件、版本、随机种子。
 
 **⑧ 👤🔒 数据核对（关卡 2，约 15 分钟）**
@@ -145,7 +145,7 @@
 5. 颜色：只从 Zoya 色板取色，不用取色器随手取。
 6. 层级：用颜色和粗细把重点项突出出来，其余元素退后。
 7. 精简：删掉不传递信息的装饰（准则 8：避免“图表垃圾”）。
-8. 另存为 `F*_final_manual.svg`。**此后这个文件不再交给 AI 修改**，AI 只能提意见。
+8. 另存为 `F*_final_manual.svg`。此后这个文件不再交给 AI 修改，AI 只能提意见。
 
 **⑭ 👤 纸面与色盲检查（约 15 分钟）**
 1. 按 100% 打印到 A4：最小的字能否读清？细线有没有消失？
@@ -155,7 +155,7 @@
 
 ## 阶段六：收尾
 
-**⑮ 🤖 自动检查**（助手）
+⑮ 🤖 自动检查（助手）
 宽度、高度、字号（从 SVG/PDF 读）、字体嵌入、文字可编辑、线宽 ≥ 0.25 pt、颜色全部在令牌内、面板字母粗体小写。不通过就列出位置，退回给你在 ⑬ 改，不由 AI 动你的手调文件。
 
 **⑯ 👤🔒 图注、全稿一致性与签收**
