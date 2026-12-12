@@ -1,4 +1,4 @@
-# zoya_nature_style
+# zoyaplot
 
 > Zoya的科研作图武器库 —— 一份设计令牌，三端同步，带着 AI 磨出 *Nature* 级可编辑矢量图。
 
