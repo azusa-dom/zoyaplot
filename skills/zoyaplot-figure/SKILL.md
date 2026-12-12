@@ -1,9 +1,9 @@
 ---
-name: zoya-nature-figure
+name: zoyaplot-figure
 description: Guides a researcher step by step through making a Nature-level, editable vector journal figure with draw.io (framework), SciencePlots (data panels) and Inkscape (manual polish), using one shared design-token system. Use when the user wants to make, redesign or check a figure for a paper. The workflow stops at every human step and waits for the user's confirmation.
 ---
 
-# zoya-nature-figure
+# zoyaplot-figure
 
 A 16-step figure workflow. **11 steps are done by the human author** (marked 👤). The agent must never skip, merge or perform a 👤 step on the author's behalf. 🔒 marks a gate: do not continue until the author explicitly approves.
 

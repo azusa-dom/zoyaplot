@@ -27,14 +27,14 @@ Zoya的解法只有两句话：
 1. **一个令牌管全部**：颜色、字号、线宽、栏宽、间距只写在 [`tokens/zoya_tokens.json`](tokens/zoya_tokens.json)，一键编译出 matplotlib 样式、draw.io 形状库、Inkscape 色板与模板，外加投稿前质检脚本。改一处，三端同步。
 2. **你是导演，AI 是打工仔**：内置 0 + 16 步交互式制图 Skill。创意、草图、真实图像、三道关卡和最终精修由你拍板；搭骨架、写代码、挑刺改图、跑体检交给 AI。它到该问你的地方会乖乖停下，绝不替你做主，绝不编数据 ( ˘•ω•˘ )
 
-**快捷导航**：[中文操作手册](docs/GUIDE_zh.md) · [AI Skill 定义](skills/zoya-nature-figure/SKILL.md) · [色板筛选报告](dist/palette_report.md) · [A4 样张](dist/specimen_A4.pdf) · [自制新技能](docs/MAKING_SKILLS.md)
+**快捷导航**：[中文操作手册](docs/GUIDE_zh.md) · [AI Skill 定义](skills/zoyaplot-figure/SKILL.md) · [色板筛选报告](dist/palette_report.md) · [A4 样张](dist/specimen_A4.pdf) · [自制新技能](docs/MAKING_SKILLS.md)
 
 ---
 
 ## 仓库里都装了什么宝贝？
 
 ```text
-zoya_nature_style/
+zoyaplot/
 ├── tokens/
 │   └── zoya_tokens.json            #  唯一设计源：色彩语义、8/7/6/5 pt 字阶、线宽、90/140/190 mm 版心
 ├── palettes/
@@ -52,7 +52,7 @@ zoya_nature_style/
 │   ├── palette_report.md           #    └─ 色板自动筛选报告（记录每个候选色为什么保留或淘汰）
 │   └── specimen_A4.pdf             #    └─ 一页式 A4 视觉规范样张
 ├── skills/
-│   └── zoya-nature-figure/SKILL.md #  16 步人机协作制图 AI Skill（含 11 个人类步骤 + 3 道审核关卡）
+│   └── zoyaplot-figure/SKILL.md #  16 步人机协作制图 AI Skill（含 11 个人类步骤 + 3 道审核关卡）
 └── examples/
     └── example_panels.py           #  双面板 90 mm 完整绘图示例（Bland–Altman + 柱状图）
 ```
@@ -64,8 +64,8 @@ zoya_nature_style/
 ### 1. 克隆仓库并安装 Python 依赖
 
 ```bash
-git clone https://github.com/azusa-dom/zoya_nature_style.git
-cd zoya_nature_style
+git clone https://github.com/azusa-dom/zoyaplot.git
+cd zoyaplot
 
 pip install -r requirements.txt
 ```
@@ -88,7 +88,7 @@ pip install -r requirements.txt
   cp dist/zoya_palette.gpl ~/.config/inkscape/palettes/
   cp dist/templates/zoya_*.svg ~/.config/inkscape/templates/
   ```
-   *效果*：重启 Inkscape 后，右下角小三角切换色板就能选 **`zoya_nature_style`**（底栏只显示合规颜色，再也不会手滑点出奇奇怪怪的色号）；点 `File` › `New from Template...` 就能直接按期刊栏宽新建 **`zoya_90mm`**（单栏）、**`zoya_140mm`**（1.5 栏）或 **`zoya_190mm`**（双栏通栏）画布，1 mm 网格、1 mm 页边距参考线和 4 个标准图层（`1_background` / `2_panels` / `3_text` / `4_annotations`）全给你铺好啦！
+   *效果*：重启 Inkscape 后，右下角小三角切换色板就能选 **`zoyaplot`**（底栏只显示合规颜色，再也不会手滑点出奇奇怪怪的色号）；点 `File` › `New from Template...` 就能直接按期刊栏宽新建 **`zoya_90mm`**（单栏）、**`zoya_140mm`**（1.5 栏）或 **`zoya_190mm`**（双栏通栏）画布，1 mm 网格、1 mm 页边距参考线和 4 个标准图层（`1_background` / `2_panels` / `3_text` / `4_annotations`）全给你铺好啦！
 
 ---
 
@@ -101,20 +101,20 @@ pip install -r requirements.txt
 在 **Claude Code** 中输入以下两条斜杠命令一键安装插件：
 
 ```text
-/plugin marketplace add azusa-dom/zoya_nature_style
-/plugin install zoya-nature-style@zoya_nature_style
+/plugin marketplace add azusa-dom/zoyaplot
+/plugin install zoyaplot@zoyaplot
 ```
 
-*(如果你使用 OpenMausBot、Codex、Cursor 等支持 `SKILL.md` 的 AI 助手，直接把 `skills/zoya-nature-figure/SKILL.md` 加入技能目录，并在本仓库工作区下对话即可！)*
+*(如果你使用 OpenMausBot、Codex、Cursor 等支持 `SKILL.md` 的 AI 助手，直接把 `skills/zoyaplot-figure/SKILL.md` 加入技能目录，并在本仓库工作区下对话即可！)*
 
 ** 装好后怎么开口召唤它？** 直接像跟科研搭档说话一样发指令就行：
 
 - **从零画新图**：
-  > `用 zoya-nature-figure 帮我做论文的 Figure 3，是一张 190 mm 双栏的方法对比与误差验证图。`
+  > `用 zoyaplot-figure 帮我做论文的 Figure 3，是一张 190 mm 双栏的方法对比与误差验证图。`
 - **改造旧图**：
-  > `我想用 zoya-nature-figure 重新设计现有的 Figure 1 流程图，让它符合统一配色和字号规范。`
+  > `我想用 zoyaplot-figure 重新设计现有的 Figure 1 流程图，让它符合统一配色和字号规范。`
 - **英文召唤也完全 OK**：
-  > `Make a figure with zoya-nature-figure for my Bland–Altman validation results.`
+  > `Make a figure with zoyaplot-figure for my Bland–Altman validation results.`
 
 ---
 
@@ -192,7 +192,7 @@ PASS  no strokes < 0.25 pt               0 thin strokes
 
 ## 第三步（重头戏！）：召唤 AI 后，它会问你什么问题？每一步怎么走？
 
-很多人第一次用 `zoya-nature-figure` 会好奇：**“我喊完它之后会发生什么？它会不会自己一口气瞎画完？”**
+很多人第一次用 `zoyaplot-figure` 会好奇：**“我喊完它之后会发生什么？它会不会自己一口气瞎画完？”**
 
 **放心，不会的啦 (￣▽￣)ノ**  这套工作流一共有 **Step 0 + 正式 16 步**，其中 **11 步标有 ``（人类主导）**，还有 **3 道 `` 审核大关**。
 

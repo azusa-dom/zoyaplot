@@ -1,9 +1,9 @@
 {
-  "name": "zoya_nature_style",
+  "name": "zoyaplot",
   "owner": {"name": "Zoya"},
   "plugins": [
     {
-      "name": "zoya-nature-style",
+      "name": "zoyaplot",
       "source": "./",
       "description": "Human-in-the-loop workflow for Nature-level editable vector figures."
     }

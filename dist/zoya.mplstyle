@@ -1,4 +1,4 @@
-# zoya_nature_style 0.1.0 — generated from tokens/zoya_tokens.json, do not edit by hand
+# zoyaplot 0.1.0 — generated from tokens/zoya_tokens.json, do not edit by hand
 # use: plt.style.use(['science', 'nature', 'no-latex', 'dist/zoya.mplstyle'])
 font.family: sans-serif
 font.sans-serif: Arial, Helvetica, Liberation Sans, DejaVu Sans

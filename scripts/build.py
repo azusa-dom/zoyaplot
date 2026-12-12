@@ -94,7 +94,7 @@ def main():
 
     ty, ln = T["type"], T["line_pt"]
     s = ty["size_pt"]
-    (DIST / "zoya.mplstyle").write_text(f"""# zoya_nature_style {T['version']} — generated from tokens/zoya_tokens.json, do not edit by hand
+    (DIST / "zoya.mplstyle").write_text(f"""# zoyaplot {T['version']} — generated from tokens/zoya_tokens.json, do not edit by hand
 # use: plt.style.use(['science', 'nature', 'no-latex', 'dist/zoya.mplstyle'])
 font.family: sans-serif
 font.sans-serif: {', '.join(ty['family'])}, Liberation Sans, DejaVu Sans
@@ -132,7 +132,7 @@ pdf.fonttype: 42
 ps.fonttype: 42
 """)
 
-    gpl = ["GIMP Palette", "Name: zoya_nature_style", "Columns: 6", "#"]
+    gpl = ["GIMP Palette", "Name: zoyaplot", "Columns: 6", "#"]
     names = {v["hex"]: k for k, v in C["core"].items()}
     for h in [*core, *extra, *neutral, *tints]:
         r, g, b = (round(v * 255) for v in rgb(h))
@@ -183,7 +183,7 @@ ps.fonttype: 42
         layers = "".join(
             f'<g inkscape:groupmode="layer" id="layer_{n}" inkscape:label="{n}"/>' for n in ("1_background", "2_panels", "3_text", "4_annotations"))
         (DIST / "templates" / f"zoya_{W}mm.svg").write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
-<!-- zoya_nature_style {T['version']}: {W} mm wide, max height {H} mm; grid 1 mm, margin {L['margin']} mm, gutter {L['gutter']} mm -->
+<!-- zoyaplot {T['version']}: {W} mm wide, max height {H} mm; grid 1 mm, margin {L['margin']} mm, gutter {L['gutter']} mm -->
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
      xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
      width="{W}mm" height="{H}mm" viewBox="0 0 {W} {H}">

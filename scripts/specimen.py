@@ -18,7 +18,7 @@ fig = plt.figure(figsize=(210 * MM, 297 * MM))
 ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 210); ax.set_ylim(297, 0); ax.axis("off")
 S = T["type"]["size_pt"]
 def txt(x, y, s, size=S["body"], **k): ax.text(x, y, s, fontsize=size, va="top", **k)
-txt(15, 12, f"zoya_nature_style {T['version']} — specimen (print at 100%, A4)", S["panel"], fontweight="bold")
+txt(15, 12, f"zoyaplot {T['version']} — specimen (print at 100%, A4)", S["panel"], fontweight="bold")
 y = 24
 for title, key in (("Core", "core"), ("Extended (from published palettes)", "extended"), ("Neutral", "neutral"), ("Tints 30% / 15%", "tints")):
     txt(15, y, title, S["title"], fontweight="bold"); y += 5

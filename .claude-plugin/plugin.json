@@ -1,5 +1,5 @@
 {
-  "name": "zoya-nature-style",
+  "name": "zoyaplot",
   "version": "0.1.0",
   "description": "Human-in-the-loop workflow for Nature-level editable vector figures: draw.io + SciencePlots + Inkscape, one design-token system.",
   "author": {"name": "Zoya"},
