@@ -1,18 +1,18 @@
 # zoya_nature_style
 
-> 走雅（Zoya）的科研作图武器库 —— 一份设计令牌，三端同步，带着 AI 磨出 *Nature* 级可编辑矢量图。
+> Zoya的科研作图武器库 —— 一份设计令牌，三端同步，带着 AI 磨出 *Nature* 级可编辑矢量图。
 
 ```
    ∧＿∧
-  ( ･ω･)つ━☆・*。   「三个软件三种蓝？哼，那是你没用走雅的令牌。」
+  ( ･ω･)つ━☆・*。   「三个软件三种蓝？哼，那是你没用Zoya的令牌。」
   ⊂　 ノ 　　　・゜+.
 ```
 
 ## 关于作者
 
-这个库是 **走雅（Zoya）** 写的 (｀・ω・´)ゞ —— University of Manchester 的 PhD，做心肌 strain 测量验证，日常被审稿人的“请统一配色”折磨到半夜，于是干脆把自己的作图规矩全部写成代码。
+这个库是 **Zoya** 写的 (｀・ω・´)ゞ —— University of Manchester 的 PhD，做心肌 strain 测量验证，日常被审稿人的“请统一配色”折磨到半夜，于是干脆把自己的作图规矩全部写成代码。
 
-用得顺手的话，引用、star、或者在致谢里提一句“走雅”就行。拿去改可以，**别把作者名擦掉**哦 (￣^￣)
+用得顺手的话，引用、star、或者在致谢里提一句“Zoya”就行。拿去改可以，**别把作者名擦掉**哦 (￣^￣)
 
 ---
 
@@ -21,7 +21,7 @@
 - 让 AI 直接出图？要么文字糊成位图改不了，要么自作主张乱排版，甚至凭空编数据点 (╯°□°）╯︵ ┻━┻；
 - 投稿前审稿人一句“请把 Reference 统一换色、字号缩到 6 pt”，你翻十几个脚本改到凌晨三点。
 
-走雅的解法只有两句话：
+Zoya的解法只有两句话：
 1. **一个令牌管全部**：颜色、字号、线宽、栏宽、间距只写在 [`tokens/zoya_tokens.json`](tokens/zoya_tokens.json)，一键编译出 matplotlib 样式、draw.io 形状库、Inkscape 色板与模板，外加投稿前质检脚本。改一处，三端同步。
 2. **你是导演，AI 是打工仔**：内置 0 + 16 步交互式制图 Skill。创意、草图、真实图像、三道关卡和最终精修由你拍板；搭骨架、写代码、挑刺改图、跑体检交给 AI。它到该问你的地方会乖乖停下，绝不替你做主，绝不编数据 ( ˘•ω•˘ )
 
@@ -395,4 +395,4 @@ F3_strain_validation/
 - 本项目集成了 [SciencePlots](https://github.com/garrettj403/SciencePlots)、[cmcrameri](https://pypi.org/project/cmcrameri/)、ggsci NPG、Paul Tol、Okabe–Ito 色觉参考以及 Rougier 等人（2014）的审图准则，各色板与工具版权归原作者所有，完整学术引用与来源清单见 **[`CREDITS.md`](CREDITS.md)**。
 - 代码与工作流采用 **[MIT License](LICENSE)** 开源——祝你画图不熬夜，一投即中 ٩(ˊᗜˋ*)و
 
-—— by 走雅（Zoya）
+—— by Zoya
