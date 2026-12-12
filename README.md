@@ -42,7 +42,7 @@ plt.style.use(['science', 'nature', 'no-latex', 'dist/zoya.mplstyle'])
 ### As a Claude Code plugin
 
 ```
-/plugin marketplace add <your-github-user>/zoya_nature_style
+/plugin marketplace add azusa-dom/zoya_nature_style
 /plugin install zoya-nature-style@zoya_nature_style
 ```
 Then ask: "make a figure with zoya-nature-figure". To build further skills of your own, see [docs/MAKING_SKILLS.md](docs/MAKING_SKILLS.md).
