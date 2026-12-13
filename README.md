@@ -79,6 +79,21 @@ fig.savefig("F2.pdf")
 
 draw.io 中用 `File → Open Library` 打开 `dist/zoya_drawio_library.xml`，形状库里的卡片、特征网格、时序堆叠和分支组件都已经套好令牌样式。Inkscape 中导入 `dist/zoya_palette.gpl` 色板，新建图时从 `dist/templates/zoya_90mm.svg`、`zoya_140mm.svg` 或 `zoya_190mm.svg` 开始，模板已分好背景、面板、文字和标注四个图层。第一次使用时把 `dist/specimen_A4.pdf` 按 100% 打印，确认 5 pt 文字和 0.25 pt 线在纸上看得清，再冻结本课题的令牌。
 
+## 构件库与 recipe
+
+`zoyaplot/` 是一层可 import 的构件：毫米画布 `Fig`、图像块标注（标签、比例尺、放大框、着色叠加）、曲线标注（双向箭头、直接标注）和与小多图对齐的指标表。`recipes/` 里有两份用构造数据写的完整多面板图，复制后替换数据块即可起稿：
+
+```bash
+python recipes/image_tiles_and_scale.py
+python recipes/small_multiples_and_table.py
+```
+
+| | |
+|---|---|
+| ![image tiles and scale](docs/assets/recipes/image_tiles_and_scale.png) | ![small multiples and table](docs/assets/recipes/small_multiples_and_table.png) |
+
+想保留自己的配色、字号和 rcParams 而不改仓库，可以在 `~/.zoyaplot/profile/tokens.json` 里只写要覆盖的键；构件清单和 profile 规则见 [recipes.md](skills/zoyaplot-figure/references/recipes.md)。
+
 ## 接入 AI 助手
 
 Claude Code 可以直接安装插件：
