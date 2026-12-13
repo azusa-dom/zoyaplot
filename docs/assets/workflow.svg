@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="610" viewBox="0 0 1320 610" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Segoe UI',Helvetica,Arial,sans-serif">
+<title>zoyaplot workflow: Step 0 + 16 steps</title>
+<defs><marker id="ah-grey" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#BFBFBF"/></marker><marker id="ah-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0F4D92"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B64342"/></marker></defs>
+<rect width="1320" height="610" rx="16" fill="#FFFFFF"/>
+<text x="32" y="48" font-size="22" font-weight="700" fill="#333333" text-anchor="start" >zoyaplot · 从想法到论文图</text>
+<text x="32" y="72" font-size="13" font-weight="400" fill="#8C8C8C" text-anchor="start" >Step 0 + 16 步 · 作者做科学判断，AI 做准备、绘制与检查 · 三道作者关卡</text>
+<rect x="890" y="38" width="22" height="14" rx="4" fill="#F5E5E5" stroke="#B64342" stroke-width="1"/>
+<text x="920" y="50" font-size="12.5" font-weight="400" fill="#333333" text-anchor="start" >作者主导</text>
+<rect x="1028" y="38" width="22" height="14" rx="4" fill="#DDE6F0" stroke="#0F4D92" stroke-width="1"/>
+<text x="1058" y="50" font-size="12.5" font-weight="400" fill="#333333" text-anchor="start" >AI 执行</text>
+<rect x="1171" y="39" width="12" height="12" transform="rotate(45 1177 45)" fill="#FFF" stroke="#42949E" stroke-width="1.6"/>
+<text x="1196" y="50" font-size="12.5" font-weight="400" fill="#333333" text-anchor="start" >作者关卡</text>
+<rect x="24" y="168" width="1272" height="166" rx="12" fill="#FBF5F5"/>
+<text x="62" y="257.0" font-size="16" font-weight="700" fill="#B64342" text-anchor="middle" >作者</text>
+<rect x="24" y="380" width="1272" height="166" rx="12" fill="#F2F5F9"/>
+<text x="62" y="469.0" font-size="16" font-weight="700" fill="#0F4D92" text-anchor="middle" >AI</text>
+<line x1="132" y1="104" x2="1280" y2="104" stroke="#ABC1D9" stroke-width="2" marker-end="url(#ah-blue)"/>
+<rect x="165.0" y="93" width="52" height="22" rx="11" fill="#0F4D92"/>
+<text x="191.0" y="108.5" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle" >0</text>
+<text x="191.0" y="138" font-size="15" font-weight="700" fill="#333333" text-anchor="middle" >设计令牌</text>
+<text x="191.0" y="156" font-size="11.5" font-weight="400" fill="#8C8C8C" text-anchor="middle" >每个课题一次</text>
+<rect x="335.0" y="93" width="52" height="22" rx="11" fill="#0F4D92"/>
+<text x="361.0" y="108.5" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle" >1–4</text>
+<text x="361.0" y="138" font-size="15" font-weight="700" fill="#333333" text-anchor="middle" >讲清楚</text>
+<text x="361.0" y="156" font-size="11.5" font-weight="400" fill="#8C8C8C" text-anchor="middle" >信息 · 草图 · 素材</text>
+<rect x="505.0" y="93" width="52" height="22" rx="11" fill="#0F4D92"/>
+<text x="531.0" y="108.5" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle" >5–6</text>
+<text x="531.0" y="138" font-size="15" font-weight="700" fill="#333333" text-anchor="middle" >搭结构</text>
+<text x="531.0" y="156" font-size="11.5" font-weight="400" fill="#8C8C8C" text-anchor="middle" >可编辑骨架</text>
+<rect x="675.0" y="93" width="52" height="22" rx="11" fill="#0F4D92"/>
+<text x="701.0" y="108.5" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle" >7–8</text>
+<text x="701.0" y="138" font-size="15" font-weight="700" fill="#333333" text-anchor="middle" >放结果</text>
+<text x="701.0" y="156" font-size="11.5" font-weight="400" fill="#8C8C8C" text-anchor="middle" >按面板类型绘制</text>
+<rect x="845.0" y="93" width="52" height="22" rx="11" fill="#0F4D92"/>
+<text x="871.0" y="108.5" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle" >9–11</text>
+<text x="871.0" y="138" font-size="15" font-weight="700" fill="#333333" text-anchor="middle" >看图改图</text>
+<text x="871.0" y="156" font-size="11.5" font-weight="400" fill="#8C8C8C" text-anchor="middle" >最多三轮</text>
+<rect x="1015.0" y="93" width="52" height="22" rx="11" fill="#0F4D92"/>
+<text x="1041.0" y="108.5" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle" >12–14</text>
+<text x="1041.0" y="138" font-size="15" font-weight="700" fill="#333333" text-anchor="middle" >组装精修</text>
+<text x="1041.0" y="156" font-size="11.5" font-weight="400" fill="#8C8C8C" text-anchor="middle" >Inkscape 手工终稿</text>
+<rect x="1185.0" y="93" width="52" height="22" rx="11" fill="#0F4D92"/>
+<text x="1211.0" y="108.5" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle" >15–16</text>
+<text x="1211.0" y="138" font-size="15" font-weight="700" fill="#333333" text-anchor="middle" >检查签收</text>
+<text x="1211.0" y="156" font-size="11.5" font-weight="400" fill="#8C8C8C" text-anchor="middle" >交付全部源文件</text>
+<rect x="118" y="182" width="146" height="138" rx="9" fill="#FFFFFF" stroke="#E5BDBD" stroke-width="1"/>
+<rect x="118" y="194" width="3" height="18" rx="1.5" fill="#B64342"/>
+<text x="131" y="208" font-size="13.5" font-weight="650" fill="#B64342" text-anchor="start" >定共同语言</text>
+<text x="131" y="232" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >确认配色语义</text>
+<text x="131" y="250" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >字号与线宽</text>
+<text x="131" y="268" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >100% 打印样张</text>
+<text x="131" y="286" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >确认后冻结 tokens</text>
+<rect x="288" y="182" width="146" height="138" rx="9" fill="#FFFFFF" stroke="#E5BDBD" stroke-width="1"/>
+<rect x="288" y="194" width="3" height="18" rx="1.5" fill="#B64342"/>
+<text x="301" y="208" font-size="13.5" font-weight="650" fill="#B64342" text-anchor="start" >给出要讲的事</text>
+<text x="301" y="232" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >读者记住哪一句</text>
+<text x="301" y="250" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >画 2–3 张缩略草图</text>
+<text x="301" y="268" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >挑真实数据与图像</text>
+<text x="301" y="286" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >确认 brief.md</text>
+<rect x="458" y="182" width="146" height="138" rx="9" fill="#FFFFFF" stroke="#E5BDBD" stroke-width="1"/>
+<rect x="458" y="194" width="3" height="18" rx="1.5" fill="#B64342"/>
+<text x="471" y="208" font-size="13.5" font-weight="650" fill="#B64342" text-anchor="start" >审结构</text>
+<text x="471" y="232" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >阅读顺序与主角</text>
+<text x="471" y="250" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >面板比例</text>
+<text x="471" y="268" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >箭头的科学含义</text>
+<text x="471" y="286" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >PDF 上批注即可</text>
+<rect x="628" y="182" width="146" height="138" rx="9" fill="#FFFFFF" stroke="#E5BDBD" stroke-width="1"/>
+<rect x="628" y="194" width="3" height="18" rx="1.5" fill="#B64342"/>
+<text x="641" y="208" font-size="13.5" font-weight="650" fill="#B64342" text-anchor="start" >核数据</text>
+<text x="641" y="232" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >抽查数值与区间</text>
+<text x="641" y="250" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >分析单位与轴范围</text>
+<text x="641" y="268" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >色标、尺度、窗宽</text>
+<text x="641" y="286" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >纯示意只核关系</text>
+<rect x="798" y="182" width="146" height="138" rx="9" fill="#FFFFFF" stroke="#E5BDBD" stroke-width="1"/>
+<rect x="798" y="194" width="3" height="18" rx="1.5" fill="#B64342"/>
+<text x="811" y="208" font-size="13.5" font-weight="650" fill="#B64342" text-anchor="start" >选版本</text>
+<text x="811" y="232" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >同尺寸并排对比</text>
+<text x="811" y="250" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >选一版或指定组合</text>
+<text x="811" y="268" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >裁定未确认含义</text>
+<rect x="968" y="182" width="146" height="138" rx="9" fill="#FFFFFF" stroke="#E5BDBD" stroke-width="1"/>
+<rect x="968" y="194" width="3" height="18" rx="1.5" fill="#B64342"/>
+<text x="981" y="208" font-size="13.5" font-weight="650" fill="#B64342" text-anchor="start" >手工精修</text>
+<text x="981" y="232" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >对齐、留白、术语</text>
+<text x="981" y="250" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >F*_final_manual.svg</text>
+<text x="981" y="268" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >100% · 灰度 · 色盲</text>
+<text x="981" y="286" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >遮住图注能读懂</text>
+<rect x="1138" y="182" width="146" height="138" rx="9" fill="#FFFFFF" stroke="#E5BDBD" stroke-width="1"/>
+<rect x="1138" y="194" width="3" height="18" rx="1.5" fill="#B64342"/>
+<text x="1151" y="208" font-size="13.5" font-weight="650" fill="#B64342" text-anchor="start" >签收</text>
+<text x="1151" y="232" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >图注与正文一致</text>
+<text x="1151" y="250" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >全稿颜色语义统一</text>
+<text x="1151" y="268" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >记录人工验收</text>
+<rect x="118" y="394" width="146" height="138" rx="9" fill="#FFFFFF" stroke="#ABC1D9" stroke-width="1"/>
+<rect x="118" y="406" width="3" height="18" rx="1.5" fill="#0F4D92"/>
+<text x="131" y="420" font-size="13.5" font-weight="650" fill="#0F4D92" text-anchor="start" >编译三端样式</text>
+<text x="131" y="444" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >tokens → mplstyle</text>
+<text x="131" y="462" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >draw.io 形状库</text>
+<text x="131" y="480" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >Inkscape 模板/色板</text>
+<text x="131" y="498" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >连续色图</text>
+<rect x="288" y="394" width="146" height="138" rx="9" fill="#FFFFFF" stroke="#ABC1D9" stroke-width="1"/>
+<rect x="288" y="406" width="3" height="18" rx="1.5" fill="#0F4D92"/>
+<text x="301" y="420" font-size="13.5" font-weight="650" fill="#0F4D92" text-anchor="start" >整理与核对</text>
+<text x="301" y="444" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >对照正文核关系</text>
+<text x="301" y="462" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >记录来源与版本</text>
+<text x="301" y="480" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >MRI 显示参数</text>
+<text x="301" y="498" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >合成需求单</text>
+<rect x="458" y="394" width="146" height="138" rx="9" fill="#FFFFFF" stroke="#ABC1D9" stroke-width="1"/>
+<rect x="458" y="406" width="3" height="18" rx="1.5" fill="#0F4D92"/>
+<text x="471" y="420" font-size="13.5" font-weight="650" fill="#0F4D92" text-anchor="start" >搭骨架</text>
+<text x="471" y="444" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >draw.io 原生对象</text>
+<text x="471" y="462" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >稳定 ID</text>
+<text x="471" y="480" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >逐条核对连线</text>
+<text x="471" y="498" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >按毫米实尺排版</text>
+<rect x="628" y="394" width="146" height="138" rx="9" fill="#FFFFFF" stroke="#ABC1D9" stroke-width="1"/>
+<rect x="628" y="406" width="3" height="18" rx="1.5" fill="#0F4D92"/>
+<text x="641" y="420" font-size="13.5" font-weight="650" fill="#0F4D92" text-anchor="start" >按面板绘制</text>
+<text x="641" y="444" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >每个面板留脚本</text>
+<rect x="639" y="458" width="124" height="19" rx="9.5" fill="#E2EAF2" stroke="#93AFCE" stroke-width=".8"/>
+<text x="701.0" y="471.5" font-size="11" font-weight="600" fill="#0F4D92" text-anchor="middle" >Matplotlib</text>
+<rect x="639" y="482" width="124" height="19" rx="9.5" fill="#E8F2F3" stroke="#AACFD3" stroke-width=".8"/>
+<text x="701.0" y="495.5" font-size="11" font-weight="600" fill="#42949E" text-anchor="middle" >Marsilea 组合热图</text>
+<rect x="639" y="506" width="124" height="19" rx="9.5" fill="#F1F1F1" stroke="#CBCBCB" stroke-width=".8"/>
+<text x="701.0" y="519.5" font-size="11" font-weight="600" fill="#8C8C8C" text-anchor="middle" >医学图像</text>
+<rect x="798" y="394" width="146" height="138" rx="9" fill="#FFFFFF" stroke="#ABC1D9" stroke-width="1"/>
+<rect x="798" y="406" width="3" height="18" rx="1.5" fill="#0F4D92"/>
+<text x="811" y="420" font-size="13.5" font-weight="650" fill="#0F4D92" text-anchor="start" >看图 → 局部改</text>
+<text x="811" y="444" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >打开实际渲染</text>
+<text x="811" y="462" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >只改指定对象</text>
+<text x="811" y="480" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >保护已认可内容</text>
+<text x="811" y="498" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >另存新版本</text>
+<rect x="968" y="394" width="146" height="138" rx="9" fill="#FFFFFF" stroke="#ABC1D9" stroke-width="1"/>
+<rect x="968" y="406" width="3" height="18" rx="1.5" fill="#0F4D92"/>
+<text x="981" y="420" font-size="13.5" font-weight="650" fill="#0F4D92" text-anchor="start" >组装</text>
+<text x="981" y="444" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >拼入 Inkscape 模板</text>
+<text x="981" y="462" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >复查实际字号线宽</text>
+<text x="981" y="480" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >保留图层与活文字</text>
+<rect x="1138" y="394" width="146" height="138" rx="9" fill="#FFFFFF" stroke="#ABC1D9" stroke-width="1"/>
+<rect x="1138" y="406" width="3" height="18" rx="1.5" fill="#0F4D92"/>
+<text x="1151" y="420" font-size="13.5" font-weight="650" fill="#0F4D92" text-anchor="start" >自动检查</text>
+<text x="1151" y="444" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >运行 check.py</text>
+<text x="1151" y="462" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >PASS · FAIL</text>
+<text x="1151" y="480" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >· NOT_CHECKED</text>
+<text x="1151" y="498" font-size="12" font-weight="400" fill="#333333" text-anchor="start" >起草图注 · 打包</text>
+<line x1="191.0" y1="394" x2="191.0" y2="326" stroke="#BFBFBF" stroke-width="1.2" marker-end="url(#ah-grey)"/>
+<line x1="361.0" y1="320" x2="361.0" y2="388" stroke="#BFBFBF" stroke-width="1.2" marker-end="url(#ah-grey)"/>
+<line x1="531.0" y1="394" x2="531.0" y2="320" stroke="#42949E" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="522.0" y="348.0" width="18" height="18" transform="rotate(45 531.0 357.0)" fill="#FFFFFF" stroke="#42949E" stroke-width="1.6"/>
+<text x="547.0" y="361.5" font-size="11.5" font-weight="650" fill="#42949E" text-anchor="start" >① 结构</text>
+<line x1="701.0" y1="394" x2="701.0" y2="320" stroke="#42949E" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="692.0" y="348.0" width="18" height="18" transform="rotate(45 701.0 357.0)" fill="#FFFFFF" stroke="#42949E" stroke-width="1.6"/>
+<text x="717.0" y="361.5" font-size="11.5" font-weight="650" fill="#42949E" text-anchor="start" >② 数据</text>
+<line x1="871.0" y1="394" x2="871.0" y2="320" stroke="#42949E" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="862.0" y="348.0" width="18" height="18" transform="rotate(45 871.0 357.0)" fill="#FFFFFF" stroke="#42949E" stroke-width="1.6"/>
+<text x="887.0" y="361.5" font-size="11.5" font-weight="650" fill="#42949E" text-anchor="start" >③ 选版</text>
+<line x1="1041.0" y1="394" x2="1041.0" y2="326" stroke="#BFBFBF" stroke-width="1.2" marker-end="url(#ah-grey)"/>
+<line x1="1211.0" y1="394" x2="1211.0" y2="326" stroke="#BFBFBF" stroke-width="1.2" marker-end="url(#ah-grey)"/>
+<rect x="870" y="510" width="62" height="19" rx="9.5" fill="#E7EDF4"/>
+<text x="901" y="523.5" font-size="11" font-weight="600" fill="#0F4D92" text-anchor="middle" >↻ ≤3 轮</text>
+<path d="M1166 394 V365.0 H1086 V326" fill="none" stroke="#B64342" stroke-width="1.3" stroke-dasharray="4 3" stroke-linejoin="round" marker-end="url(#ah-red)"/>
+<text x="1126.0" y="359.0" font-size="11" font-weight="700" fill="#B64342" text-anchor="middle" >FAIL 回 13</text>
+<text x="32" y="584.5" font-size="13" font-weight="700" fill="#333333" text-anchor="start" >每张图交付</text>
+<rect x="130" y="568" width="78.39999999999999" height="24" rx="12" fill="#F4F4F4"/>
+<text x="169.2" y="584.5" font-size="12" font-weight="400" fill="#333333" text-anchor="middle" >brief.md</text>
+<rect x="216.39999999999998" y="568" width="48" height="24" rx="12" fill="#F4F4F4"/>
+<text x="240.39999999999998" y="584.5" font-size="12" font-weight="400" fill="#333333" text-anchor="middle" >草图</text>
+<rect x="272.4" y="568" width="148.39999999999998" height="24" rx="12" fill="#F4F4F4"/>
+<text x="346.59999999999997" y="584.5" font-size="12" font-weight="400" fill="#333333" text-anchor="middle" >draw.io / py 源文件</text>
+<rect x="428.79999999999995" y="568" width="132" height="24" rx="12" fill="#F4F4F4"/>
+<text x="494.79999999999995" y="584.5" font-size="12" font-weight="400" fill="#333333" text-anchor="middle" >数据与图像显示记录</text>
+<rect x="568.8" y="568" width="95.6" height="24" rx="12" fill="#F4F4F4"/>
+<text x="616.5999999999999" y="584.5" font-size="12" font-weight="400" fill="#333333" text-anchor="middle" >tokens 版本</text>
+<rect x="672.4" y="568" width="132" height="24" rx="12" fill="#F4F4F4"/>
+<text x="738.4" y="584.5" font-size="12" font-weight="400" fill="#333333" text-anchor="middle" >历次版本与审图意见</text>
+<rect x="812.4" y="568" width="180.4" height="24" rx="12" fill="#F4F4F4"/>
+<text x="902.6" y="584.5" font-size="12" font-weight="400" fill="#333333" text-anchor="middle" >SVG · PDF · 600 dpi PNG</text>
+<rect x="1000.8" y="568" width="78.39999999999999" height="24" rx="12" fill="#F4F4F4"/>
+<text x="1040.0" y="584.5" font-size="12" font-weight="400" fill="#333333" text-anchor="middle" >CHECK.md</text>
+</svg>
