@@ -42,7 +42,7 @@ description: Guide an author through editable scientific figures using one desig
 
 ## 阶段三 · 把真实结果放进去
 
-7. 🤖 **面板。** 普通曲线、散点、Bland–Altman 等用 Matplotlib + SciencePlots + `dist/zoya.mplstyle`。需要共享行列的热图、侧边统计和分组注释时才读 [组合数据面板](references/composite-panels.md) 并选 Marsilea；排版一律按 [版面与审美规则](references/design-craft.md)；图像按已确认的显示政策处理。每个数据面板保留脚本、源文件/版本、分析单位、预处理和随机种子（有随机过程时），导出 SVG + PDF。只在现有草图内、确有图型选择问题时，用同一份分析展示少量候选，不改变统计方法去追求更好看的差异。
+7. 🤖 **面板。** 普通曲线、散点、Bland–Altman 等用 Matplotlib + SciencePlots + `dist/zoya.mplstyle`。多面板数据图（图像块、小多图、指标表、带标注的曲线）先读 [构件库与 recipe](references/recipes.md)，从最接近的 recipe 起稿，用 `zoyaplot` 构件按毫米排版，`save()` 的文字检查清零后再进审图。需要共享行列的热图、侧边统计和分组注释时才读 [组合数据面板](references/composite-panels.md) 并选 Marsilea；排版一律按 [版面与审美规则](references/design-craft.md)；图像按已确认的显示政策处理。每个数据面板保留脚本、源文件/版本、分析单位、预处理和随机种子（有随机过程时），导出 SVG + PDF。只在现有草图内、确有图型选择问题时，用同一份分析展示少量候选，不改变统计方法去追求更好看的差异。
 8. 👤🔒 **关卡 2：数据。** 助手准备图面数值与源数据/正文对照，作者抽查。核对分析单位、配对/重复测量、统计量与区间、轴范围、缺失值、色标范围和方向；图像再核对病例、时相、物理尺度与显示条件。排版与平滑不应暗示超出证据的准确性。
 
 ## 阶段四 · 看实际成图，再做局部修改
@@ -81,4 +81,4 @@ F3_name/
 - 字号从 SVG/PDF 及最终物理尺寸核对，不从 PNG 猜测。真实图像允许位图，示意结构、连线和标签保持可编辑。
 - 不编造数据、图片、来源、作者决定或验收结果；示意内容标 *illustrative*。参考图的科学内容和第三方版权不转移到本项目。
 
-设计借鉴与许可边界见仓库 `CREDITS.md`。五份参考文件仅在相应图型/步骤需要时读取。
+设计借鉴与许可边界见仓库 `CREDITS.md`。六份参考文件仅在相应图型/步骤需要时读取。
