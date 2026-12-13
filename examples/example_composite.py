@@ -29,33 +29,51 @@ contrasts = np.array([1, 2, 3, 4])
 values = np.linspace(.05, .95, 20).reshape(4, 5)
 counts = np.array([20, 24, 18, 22])
 cmap = colormap('sequential')
-h = ma.Heatmap(values, cmap=cmap, norm=Normalize(0, 1), width=3.1, height=1.6,
-               annot=True, fmt='.2f', annot_kws={'fontsize': T['type']['size_pt']['body'], 'color': '#'+T['color']['neutral']['text']},
+ink = '#'+T['color']['neutral']['text']
+white = '#'+T['color']['neutral']['background']
+blue = '#'+T['color']['semantic']['estimator']
+FS = T['type']['size_pt']
+# One 90 mm column. Hierarchy: panel letter 8 pt > title 7 pt > labels 6 pt > annotations 5 pt.
+# Spacing rule: gaps inside a panel are all 1.5-2 mm; nothing floats in free whitespace.
+h = ma.Heatmap(values, cmap=cmap, norm=Normalize(0, 1), width=1.9, height=1.25,
+               linewidth=.6, linecolor=white,
+               annot=True, fmt='.2f', annot_kws={'fontsize': FS['note'], 'color': ink},
                legend=False)
-h.add_left(mp.Labels([str(v) for v in contrasts], fontsize=6), size=.22, pad=.04)
-h.add_bottom(mp.Labels([str(v) for v in widths], fontsize=6, rotation=0), size=.18, pad=.04)
-h.add_right(mp.Numbers(counts, color='#'+T['color']['semantic']['reference'], show_value=True,
-                       props={'fontsize':6}), size=.65, pad=.12)
-h.add_title(top='ILLUSTRATIVE ONLY', bottom='Lesion width (mm)', left='Strain contrast (pp)', fontsize=6, pad=.08)
+h.add_left(mp.Labels([str(v) for v in contrasts], fontsize=FS['body'], padding=3), size=.14, pad=.02)
+h.add_bottom(mp.Labels([str(v) for v in widths], fontsize=FS['body'], rotation=0, padding=3), size=.14, pad=.02)
+h.add_right(mp.Numbers(counts, width=.7, color=blue, show_value=True, fmt='%d',
+                       props={'fontsize': FS['note']}, value_pad=2), size=.55, pad=.08)
+h.add_title(left='Strain contrast (pp)', fontsize=FS['body'], pad=.04)
 h.render()
 fig = h.figure
-fig.set_size_inches(140/25.4, 80/25.4)
-# Leave a deliberate bottom strip for a readable vector colorbar.
-for ax in fig.axes:
-    pos = ax.get_position()
-    ax.set_position([pos.x0, .20 + pos.y0*.74, pos.width, pos.height*.74])
+H0, H, PAD = 66.0, 76.0, 8.0  # mm: Marsilea's height, final height, extra strip kept for the colorbar
+fig.set_size_inches(90/25.4, H/25.4)
+for ax in fig.axes:  # keep every panel's physical size; only add the strip at the bottom
+    q = ax.get_position()
+    ax.set_position([q.x0, (q.y0*H0 + PAD)/H, q.width, q.height*H0/H])
 main = h.get_main_ax()
+fig.canvas.draw()
 for text, value in zip(main.texts, values.ravel()):
-    text.set_color('#'+T['color']['neutral']['background' if value > .6 else 'text'])
+    text.set_color(white if value > .55 else ink)
 main.collections[0].set_gid('heatmap_cells')
 main.collections[0].set_rasterized(False)
-cax = fig.add_axes([.32, .13, .38, .025])
+# Colorbar sits directly under the matrix, same width as the matrix: one visual block.
+bb = main.get_position()
+# offsets below are physical distances in mm, not figure fractions
+mm = 1/H
+fig.text(bb.x0 + bb.width/2, bb.y0 - 6*mm, 'Lesion width (mm)', fontsize=FS['body'], ha='center', va='top')
+cax = fig.add_axes([bb.x0, bb.y0 - 11.5*mm, bb.width, 1.8*mm])
 cb = fig.colorbar(main.collections[0], cax=cax, orientation='horizontal', ticks=[0, .5, 1])
-cb.set_label('Illustrative detection fraction', fontsize=6)
+cb.set_label('Illustrative detection fraction', fontsize=FS['body'], labelpad=2)
+cb.outline.set_linewidth(.4)
 cb.solids.set_gid('heatmap_colorbar')
 cb.solids.set_rasterized(False)
-fig.text(.035, .96, 'a', fontsize=8, fontweight='bold', va='top', gid='panel_a')
-fig.text(.83, .89, 'Example n', fontsize=6, ha='center')
+# Side-bar header aligned to the bars' left edge; bar axis hidden because every bar carries its value.
+bars = [a for a in fig.axes if a is not main and a.get_position().x0 > bb.x1][0]
+bars.set_axis_off()
+fig.text(bars.get_position().x0, bb.y1 + .025, 'Example n', fontsize=FS['body'], va='bottom', ha='left')
+fig.text(.02, .975, 'a', fontsize=FS['panel'], fontweight='bold', va='top', gid='panel_a')
+fig.text(bb.x0, .975, 'ILLUSTRATIVE ONLY: constructed values', fontsize=FS['note'], va='top', color='#'+T['color']['semantic']['error'])
 for ext in ('svg', 'pdf', 'png'):
     fig.savefig(OUT/f'composite.{ext}', dpi=600)
 contract = {'role':'sequential', 'vmin':0, 'vmax':1, 'norm':'linear'}
