@@ -1,400 +1,194 @@
 # zoyaplot
 
-> Zoya 的科研作图武器库 —— 一份设计令牌，三端同步，带着 AI 磨出 *Nature* 级可编辑矢量图。
+> Zoya 的科研作图工具包：一份设计令牌，贯穿 draw.io、Matplotlib 和 Inkscape，把科学内容做成可编辑的论文图。
 
-```
-   ∧＿∧
-  ( ･ω･)つ━☆・*。   「三个软件三种蓝？哼，那是你没用Zoya 的令牌。」
-  ⊂　 ノ 　　　・゜+.
-```
+你决定这张图要讲什么、选哪些真实素材和采用哪一版；AI 负责搭骨架、写绘图代码、检查实际成图和整理交付。颜色、字号、线宽和版面从同一份 tokens 生成，改一处，三端同步。
 
-## 声明 & 免责（请先读一下 (・ω・)ノ）
+[开始使用](#开始使用) · [完整流程](#从想法到终稿) · [中文操作手册](docs/GUIDE_zh.md) · [AI Skill](skills/zoyaplot-figure/SKILL.md) · [检查范围](docs/CHECKS.md) · [来源与许可](CREDITS.md)
 
-- 这是 Zoya 的个人专属作图流程。 配色、字号、16 步工作流全部按 Zoya 自己的论文和审美习惯定制，不代表任何期刊、学校或机构的官方规范。
-- 如有雷同，纯属巧合。 和其他作图模板、配色方案或工作流长得像，那只是大家审美撞车了 (・_・;)
-- 未经多次实战检验，稳定性未知。 代码和 Skill 还在早期版本，可能有 bug、可能和你的环境不兼容，也可能某天突然大改。
-- 使用后果自负。 用它画出来的图能不能过审、会不会被编辑退回、数据有没有画错，作者一概不负责；投稿前请务必自己核对数据和期刊要求。
-- 代码按 [MIT License](LICENSE) 开源，随便用、随便改，按协议保留版权声明即可 ┐(￣ヘ￣)┌
+## 一张图怎样做出来
 
----
+主线仍是 Step 0 + 16 步。新增能力放在本来就需要它们的位置：方法图核对关系，数据图按需选择后端，真实图像保留显示记录。三道主要审查关卡之外，需求单、设计令牌与最终签收也需要作者确认。
 
-先说痛点（懂的都懂 (；´Д｀)）：
-- draw.io 画框架、matplotlib 画曲线、Inkscape 拼版 —— 三个软件里的蓝色长得都不一样，字号线宽各自为政；
-- 让 AI 直接出图？要么文字糊成位图改不了，要么自作主张乱排版，甚至凭空编数据点 (╯°□°）╯︵ ┻━┻；
-- 投稿前审稿人一句“请把 Reference 统一换色、字号缩到 6 pt”，你翻十几个脚本改到凌晨三点。
+```mermaid
+flowchart TB
+    accTitle: zoyaplot 从想法到论文图
+    accDescr: 作者确定信息草图和素材，AI 按图型搭建与绘制；经过结构、数据、版本选择三道关卡，再由作者精修、检查并签收。
 
-Zoya 的解法只有两句话：
-1. 一个令牌管全部：颜色、字号、线宽、栏宽、间距只写在 [`tokens/zoya_tokens.json`](tokens/zoya_tokens.json)，一键编译出 matplotlib 样式、draw.io 形状库、Inkscape 色板与模板，外加投稿前质检脚本。改一处，三端同步。
-2. 你是导演，AI 是打工仔：内置 0 + 16 步交互式制图 Skill。创意、草图、真实图像、三道关卡和最终精修由你拍板；搭骨架、写代码、挑刺改图、跑体检交给 AI。它到该问你的地方会乖乖停下，绝不替你做主，绝不编数据 ( ˘•ω•˘ )
+    design_system["0 · 确认设计令牌<br/>每个课题一次"] --> idea["1–4 · 信息 → 草图 → 素材 → 需求单<br/>作者定方向，AI 核对科学关系与来源"]
+    idea --> skeleton["5–6 · 搭建骨架 → 作者审结构<br/>draw.io 原生对象与明确连接"]
+    skeleton --> panel_type{"7 · 按面板内容绘制"}
+    panel_type --> ordinary["普通数据图<br/>Matplotlib + SciencePlots"]
+    panel_type --> composite["组合矩阵与侧边注释<br/>Marsilea · 可选"]
+    panel_type --> image_panel["真实图像 / 纯示意<br/>核对显示政策 / 复用已审骨架"]
+    ordinary --> data_gate["8 · 作者核对数据与图像<br/>数值、分析单位、色标、尺度"]
+    composite --> data_gate
+    image_panel --> data_gate
+    data_gate --> review["9–11 · 看图 → 局部修改 → 作者选版<br/>最多三轮，保护已认可内容"]
+    review --> finishing["12–14 · 组装 → 作者精修 → 纸面与色觉检查<br/>Inkscape · 保留可编辑文字与对象"]
+    finishing --> preflight{"15 · 自动检查"}
+    preflight -->|发现问题| finishing
+    preflight -->|通过或未覆盖项已人工验收| sign_off["16 · 图注 + 全稿一致性 + 作者签收<br/>交付 SVG / PDF / PNG 与源文件"]
 
-快捷导航：[中文操作手册](docs/GUIDE_zh.md) · [AI Skill 定义](skills/zoyaplot-figure/SKILL.md) · [色板筛选报告](dist/palette_report.md) · [A4 样张](dist/specimen_A4.pdf) · [自制新技能](docs/MAKING_SKILLS.md)
-
----
-
-## 仓库里都装了什么宝贝？
-
-```text
-zoyaplot/
-├── tokens/
-│   └── zoya_tokens.json            # 唯一设计源：色彩语义、8/7/6/5 pt 字阶、线宽、90/140/190 mm 版心
-├── palettes/
-│   └── sources.json                # 经典科研色板库（NPG、Paul Tol、Okabe–Ito、Crameri）
-├── scripts/
-│   ├── build.py                    # 编译器：零第三方依赖，从 tokens 一键生成 dist/ 下所有工具文件
-│   ├── specimen.py                 # 样张生成器：生成 1:1 真实尺寸的 A4 打印测试页
-│   └── check.py                    # 质检员：自动扫描 SVG/PDF 的尺寸、字号、活文字、线宽、配色合规性
-├── dist/                           # 开箱即用的生成产物（改了 tokens 后跑 build.py 自动更新）
-│   ├── zoya.mplstyle               #   ├─ Matplotlib 样式文件（叠加在 SciencePlots 之上）
-│   ├── zoya_drawio_library.xml     #   ├─ draw.io 专属形状库（卡片、标题条、中点箭头、面板字母）
-│   ├── zoya_palette.gpl            #   ├─ Inkscape / GIMP 专属色板（彻底告别吸管乱取色）
-│   ├── templates/                  #   ├─ Inkscape 标准模板（90 / 140 / 190 mm，自带网格、参考线与 4 图层）
-│   ├── allowed_colors.json         #   ├─ 合法颜色白名单（供 check.py 严格比对）
-│   ├── palette_report.md           #   └─ 色板自动筛选报告（记录每个候选色为什么保留或淘汰）
-│   └── specimen_A4.pdf             #   └─ 一页式 A4 视觉规范样张
-├── skills/
-│   └── zoyaplot-figure/SKILL.md    # 16 步人机协作制图 AI Skill（含 11 个人类步骤 + 3 道审核关卡）
-└── examples/
-    └── example_panels.py           # 双面板 90 mm 完整绘图示例（Bland–Altman + 柱状图）
+    classDef author fill:#E9A6A1,stroke:#B64342,color:#333333
+    classDef agent fill:#DBE4EF,stroke:#0F4D92,color:#333333
+    classDef gate fill:#FFFFFF,stroke:#42949E,color:#333333
+    class design_system,idea,finishing,sign_off author
+    class skeleton,ordinary,composite,image_panel,review agent
+    class panel_type,data_gate,preflight gate
 ```
 
----
+浅粉是作者主导的工作，浅蓝是 AI 准备与执行，边框节点提示选择或检查。结构不合适时在第 6 步改骨架，数据不一致时在第 8 步回查来源；迭代三轮仍有问题就交作者判断，不能把“走完步骤”当作通过。纯示意图的第 7–8 步只核对适用的科学关系，不要求不存在的数据。
 
-## 第一步：安装与环境准备（3 分钟，摸鱼都够 (・∀・)）
+## 它补上了哪些具体能力
 
-### 1. 克隆仓库并安装 Python 依赖
+- 方法框架图：在绘图前核对输入输出、训练/推理、参考/估计量与箭头含义；形状库增加特征网格、时序堆叠和分支组件。
+- 组合数据图：普通曲线和 Bland–Altman 继续用 Matplotlib；需要热图与侧边统计共享行列时才用 Marsilea。
+- 医学图像：保留病例、时相、切片、方向、尺度、裁剪、窗口与插值记录，避免组图后看起来一样大却不在同一物理尺度。
+- 局部修订：明确哪些对象必须保留、哪些信息尚未确认；修改后打开新渲染复查，保护已经认可的部分。
+- 可解释的质检：区分 `PASS`、`FAIL` 和 `NOT_CHECKED`，检查 SVG 的继承样式、组缩放、常见颜色写法与描边；不把无法检查的内容报成通过。
+
+这些能力按需使用，详细说明随 Skill 一起提供，不需要另外安装一整套 Figma 或自动制图系统。
+
+## 开始使用
+
+### 1. 获取工具包
 
 ```bash
 git clone https://github.com/azusa-dom/zoyaplot.git
 cd zoyaplot
-
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
+python scripts/build.py
 ```
 
-> 小贴士：
-> - `scripts/build.py` 只用 Python 标准库，哪怕没装第三方包也能随时重编配置。
-> - `scripts/check.py` 在检查 `.svg` 时零外部依赖；如果你还想让它顺手检查导出 `.pdf` 的字体嵌入情况，电脑上需要有 `pdffonts` 命令（macOS 一行 `brew install poppler` 即可装好）。
+普通绘图用上面的依赖即可。需要组合热图时，在同一个项目环境安装：
 
-### 2. 把配套装备装进 draw.io 和 Inkscape
+```bash
+pip install -r requirements-composite.txt
+```
 
-为了让你画框架和最后精修时“随手一拖就是顶刊规范”，先把 `dist/` 里的现成装备导进去：
+`build.py` 和 SVG 检查只用 Python 标准库。PDF 字体检查需要 `pdffonts`，macOS 可安装 Poppler。各工具缺失时会明确报告，不能声称已经验收。
 
-- draw.io 导入专属形状库：
-  打开 draw.io 桌面版或网页版 → 菜单栏 `File`（文件）› `Open Library...`（打开库）› 选中仓库里的 `dist/zoya_drawio_library.xml`。
-   *效果*：左侧栏会多出一组 Zoya 组件——预设好 1 mm 圆角与 15% 浅底色的主题卡片、标题条、强制锚定边中点的 0.5 pt 箭头、`8 pt` 粗体小写面板标签 `a`、以及 `7 / 6 / 5 pt` 标准文字框！
-- Inkscape 安装色板与模板：
-  ```bash
-  # macOS / Linux 一键复制到 Inkscape 用户配置目录：
-  mkdir -p ~/.config/inkscape/palettes ~/.config/inkscape/templates
-  cp dist/zoya_palette.gpl ~/.config/inkscape/palettes/
-  cp dist/templates/zoya_*.svg ~/.config/inkscape/templates/
-  ```
-   *效果*：重启 Inkscape 后，右下角小三角切换色板就能选 `zoyaplot`（底栏只显示合规颜色，再也不会手滑点出奇奇怪怪的色号）；点 `File` › `New from Template...` 就能直接按期刊栏宽新建 `zoya_90mm`（单栏）、`zoya_140mm`（1.5 栏）或 `zoya_190mm`（双栏通栏）画布，1 mm 网格、1 mm 页边距参考线和 4 个标准图层（`1_background` / `2_panels` / `3_text` / `4_annotations`）全给你铺好啦！
+### 2. 让 AI 使用工作流
 
----
-
-## 第二步：怎么调用它？（三种姿势任你选）ヽ(✿ﾟ▽ﾟ)ノ
-
-你可以把它当成 AI 制图管家 全程陪跑，也可以只拿它当 Python 绘图样式库 或 投稿前质检工具 单独使用。
-
-### 姿势 A：作为 Claude Code 插件 / AI Skill 全流程陪跑（最推荐！）
-
-在 Claude Code 中输入以下两条斜杠命令一键安装插件：
+Claude Code 插件：
 
 ```text
 /plugin marketplace add azusa-dom/zoyaplot
 /plugin install zoyaplot@zoyaplot
 ```
 
-*(如果你使用 OpenMausBot、Codex、Cursor 等支持 `SKILL.md` 的 AI 助手，直接把 `skills/zoyaplot-figure/SKILL.md` 加入技能目录，并在本仓库工作区下对话即可！)*
+Codex、OpenMausBot 或其他支持 Skill 的助手：导入整个 `skills/zoyaplot-figure/` 目录，保留 `references/`，并把仓库位置告诉它。完整库还需要 tokens、scripts 和 dist；只复制一个 SKILL.md 不能运行配套工具。
 
-装好后怎么开口召唤它？ 直接像跟科研搭档说话一样发指令就行：
+直接说你要什么即可：
 
-- 从零画新图：
-  > `用 zoyaplot-figure 帮我做论文的 Figure 3，是一张 190 mm 双栏的方法对比与误差验证图。`
-- 改造旧图：
-  > `我想用 zoyaplot-figure 重新设计现有的 Figure 1 流程图，让它符合统一配色和字号规范。`
-- 英文召唤也完全 OK：
-  > `Make a figure with zoyaplot-figure for my Bland–Altman validation results.`
+> 用 zoyaplot-figure 做一张 190 mm 的方法图。我提供论文和手绘草图，先核对训练与推理关系，再搭可编辑骨架。
+>
+> 把这张检测率矩阵做成带样本数注释的热图。保持病灶宽度顺序，所有面板共享色标，不重新计算统计分析。
+>
+> 修改现有 Figure 3，只调整 panel a 的箭头，保留 panel b 的数据、坐标轴和文字。
 
----
+### 3. 准备 draw.io 和 Inkscape
 
-### 姿势 B：只用 Python 画数据图（一行代码套用顶刊样式）
+- draw.io：`File → Open Library`，打开 `dist/zoya_drawio_library.xml`。
+- Inkscape：导入 `dist/zoya_palette.gpl`，使用 `dist/templates/zoya_<W>mm.svg`；模板提供背景、面板、文字和标注图层。
+- 首次使用运行 `python scripts/specimen.py`，把 `dist/specimen_A4.pdf` 按 100% 打印，确认可读性后再冻结本课题的 tokens。
 
-不想走完整 16 步、只想安安静静画个干净漂亮的数据面板？直接把 `dist/zoya.mplstyle` 叠在 `SciencePlots` 上即可：
+## 从想法到终稿
 
-```python
-import numpy as np
-import matplotlib.pyplot as plt
-import scienceplots  # 必须导入以注册 'science' 和 'nature' 样式
+AI 在每步说明目标、已经准备的文件和需要你完成的事。你可以回复 `pass`、`pass with notes: …` 或 `redo: …`；已提供的信息直接沿用，不再问一遍。作者决定与 AI 提议分别记录。
 
-MM = 1 / 25.4  # 毫米转英寸小助手：再也不用拿计算器算 figsize 啦！
-plt.style.use(["science", "nature", "no-latex", "dist/zoya.mplstyle"])
+### 0 · 先确定这套图的共同语言
 
-# 新建一张严格 90 mm 单栏宽 × 45 mm 高的双面板图
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(90 * MM, 45 * MM), constrained_layout=True)
+核对 reference / estimator / error 的颜色语义、字号、线宽和版面；看真实尺寸样张并确认三端显示一致。使用热图时也检查连续色图。之后样式只在 tokens 修改，不在每个脚本里各改一份。
 
-rng = np.random.default_rng(42)
-x = np.linspace(0, 10, 40)
-ax1.plot(x, np.sin(x), label="Estimator")                 # 自动取主色 #0F4D92 深海蓝
-ax1.plot(x, np.cos(x), label="Highlight", color="#B64342") # 强调色 #B64342 克制砖红
-ax1.set_xlabel("Time (s)")
-ax1.set_ylabel("Strain (%)")
+### 1–4 · 把科学信息和素材准备好
 
-ax2.bar(["Basal", "Mid", "Apical"], [0.85, 0.78, 0.61], color=["#8C8C8C", "#8C8C8C", "#0F4D92"], width=0.55)
-ax2.set_ylabel("Agreement (ICC)")
-ax2.set_ylim(0, 1)
+1. 信息：你说明读者应记住什么、读者是谁、每个 panel 的作用。方法图由 AI 对照最新正文和实现，找出科学关系中的未确认项。
+2. 草图：你画 2–3 个缩略布局，定阅读顺序和重心。AI 可以解释参考图的构图，但正式布局以你的草图为准。
+3. 素材：你选择真实数据与图像，指出保留元素。AI 整理来源、版本和显示参数；未知内容明确列出。
+4. 需求单：AI 将以上信息合成一个 `brief.md`，仅补充本图需要的科学关系、数据/色标或图像记录，你确认后开画。
 
-# 加上硬性规定的 8 pt 粗体小写面板标签 a, b
-for ax, label in zip((ax1, ax2), "ab"):
-    ax.text(-0.28, 1.02, label, transform=ax.transAxes, fontsize=8, fontweight="bold", va="bottom")
+### 5–6 · 搭骨架，先审结构
 
-# 导出的 SVG 文字全部保留为可编辑活文字（svg.fonttype = none），拖进 Inkscape 随便改！
-fig.savefig("my_panel.svg")
-fig.savefig("my_panel.pdf")
-```
+5. AI 用共享令牌的原生 draw.io 对象搭建骨架，保留稳定 ID。特征网格、时序堆叠和分支有意义时才用，逐条核对连接。
+6. 你审查阅读顺序、主体、panel 比例和科学关系。可以在 PDF 上批注，也可以直接调整 `.drawio`。
 
-你也可以直接跑仓库自带的示例体验效果：
+### 7–8 · 放入真实结果，核对数据
+
+7. AI 按图型选择绘图方式：普通数据用 Matplotlib，组合矩阵按需用 Marsilea，图像按已确认显示政策处理。每个数据面板保留脚本与源版本，输出 SVG/PDF。
+8. AI 准备图面数值与源数据/正文对照，你抽查统计量、区间、分析单位、轴范围和色标。图像还核对病例、时相、方向、尺度与窗口；纯示意只核对适用关系。
+
+### 9–11 · 看实际成图，再局部修改
+
+9. AI 打开新渲染：先看整体与论文尺寸，再看密集局部、逐条查线，列出真实观察到的问题。本步先给意见。
+10. AI 按对象修改、另存新版本、重新导出并查看，检查邻近元素有没有被挤坏。保护你认可的内容，最多三轮。
+11. AI 同尺寸并排展示版本与剩余问题，你选择一版或指定组合。未确认的科学含义由你判断。
+
+### 12–14 · 组装，然后由你精修
+
+12. AI 在 Inkscape 模板组装所选面板，保留图层、文字、对象、物理尺度和色标记录；复查组装后的实际字号与线宽。
+13. 你依次检查对齐、留白、术语与单位、箭头、颜色、层级和装饰，另存 `F*_final_manual.svg`。之后 AI 只评论这个文件。
+14. 你按 100% 打印、灰度打印并做色盲模拟，再遮住图注检查能否读出核心信息。缺失值不能和零值混淆。
+
+### 15–16 · 检查、图注与签收
+
+15. AI 对最终 SVG 和同版 PDF 运行检查，列出失败与未覆盖项。需要手调时回第 13 步，重新检查受影响的纸面/色觉项目；不改你的人工终稿。
+16. AI 起草图注并排出全稿图总览；你核对图文、缩写、颜色语义和格式一致性，记录人工验收与签收，再打包交付。
+
+## 数据图与检查器可以单独使用
+
 ```bash
 python examples/example_panels.py
-# 输出在 examples/out/example.{svg,pdf,png}
+python scripts/check.py examples/out/example.svg examples/out/example.pdf --panel-labels a,b
+
+# 可选组合热图，数据明确为示意
+python examples/example_composite.py
+python scripts/check.py examples/out/composite.svg examples/out/composite.pdf --panel-labels a
 ```
 
----
+组合示例同时保存实际使用的矩阵、行列 ID、固定顺序、色标和依赖版本到 recipe JSON。示例不是科研结果。
 
-### 姿势 C：命令行工具箱单独调用
+检查结果：`PASS` 是支持的静态检查通过，`FAIL` 是发现问题，`NOT_CHECKED` 是需要其他方式验收。对应退出码为 0 / 1 / 2；有失败时优先返回 1。科学正确性、完整可编辑性、重叠/裁边和最终 PDF 外观仍需看图确认。详细边界见 [CHECKS.md](docs/CHECKS.md)。
 
-```bash
-# 改了 tokens/zoya_tokens.json 里的颜色或字号后，一键重编所有工具文件：
-python scripts/build.py
+## 一份令牌管什么
 
-# 生成一页 A4 真实比例设计规范样张（dist/specimen_A4.pdf），拿去打印机 100% 打出来肉眼验货：
-python scripts/specimen.py
+| 内容 | 默认值 / 规则 |
+|---|---|
+| 角色色 | reference 灰、estimator 深蓝、error 砖红；全文同一角色同色 |
+| 字体与字号 | Arial / Helvetica 等无衬线体；panel 8 pt 粗体小写，标题 7、正文 6、注释 5 pt |
+| 线宽 | 数据 1.0、轴/框 0.5、最小 0.25 pt |
+| 版面 | 宽 90 / 140 / 190 mm，高 ≤170 mm；panel 间距 2 mm、外边距 1 mm |
+| 连续色图 | 白→蓝 / 蓝→白→红，由角色色生成；单独记录范围、中心与缺失值色 |
+| 禁用颜色 | 黄、橙黄、橄榄；连续色图生成时也检查 |
 
-# 投稿前给你的成图做一次全自动硬核体检（SVG 必传，PDF 可选）：
-python scripts/check.py examples/out/example.svg examples/out/example.pdf
-```
+连续色图的采样颜色不会混进全局离散白名单。只有声明的数据区域和色条可以使用它们，图注与标签继续用角色色。默认色图是自定义 RGB 插值，不宣称感知均匀或保证灰度/色盲效果，需在最终尺寸验收。
 
-跑完 `check.py`，你会看到这样清爽的体检报告：
-```text
-PASS  width in [90, 140, 190] mm         90.0 mm
-PASS  height <= 170 mm                   45.0 mm
-PASS  font sizes 5-8 pt                  [6.0, 8.0] pt
-PASS  text is live (<text> elements)     18 elements
-PASS  colours all in tokens              4 colours
-PASS  panel labels bold lowercase        a(bold) b(bold)
-PASS  fonts embedded                     ArialMT, Arial-BoldMT
-PASS  sans-serif only                    ok
-PASS  no strokes < 0.25 pt               0 thin strokes
-```
-只要有一项违规（比如混进了未授权的野鸡色号、字号小于 5 pt、面板字母写成了大写 `A`、或者文字被转曲成了死路径），脚本立刻标 `FAIL` 并返回非零退出码，帮你把审稿人和编辑部会退稿的毛病全部拦在门外！
+这些是 Zoya 的项目默认值，不代表任何期刊的官方规范；投稿前核对目标刊物的当期要求。
 
----
-
-## 第三步（重头戏！）：召唤 AI 后，它会问你什么问题？每一步怎么走？
-
-很多人第一次用 `zoyaplot-figure` 会好奇：“我喊完它之后会发生什么？它会不会自己一口气瞎画完？”
-
-放心，不会的啦 (￣▽￣)ノ这套工作流一共有 Step 0 + 正式 16 步，其中 11 步标有 `【你】`（人类主导），还有 3 道 `【关卡】` 审核大关。
-
-每走一步，AI 都会在对话框里打印一张清晰的任务卡片：
+## 文件与交付
 
 ```text
-── Step N/16 · <步骤名> · 【你】 you / 【AI】 agent ──
-Goal:      这一步要达成的目标
-You need:  需要打开的文件或软件
-Do:        具体操作清单
-Done when: 验收标准
-Reply:     "pass" / "pass with notes: …" / "redo: …"
+zoyaplot/
+├── tokens/                    # 样式唯一来源
+├── scripts/                   # 编译、样张、检查、可选绘图辅助
+├── dist/                      # mplstyle、draw.io 库、Inkscape 模板、色板与连续色图
+├── skills/zoyaplot-figure/     # 主工作流 + 四份按需参考
+├── examples/                  # 普通面板与组合热图示例
+├── tests/                     # 检查器回归测试
+└── docs/                      # 中文手册、检查边界、技能扩展
 ```
 
-只要遇到 `【你】` 步骤，AI 发完卡片就会立刻闭嘴原地等待！ 你随时可以用三种口令指挥它：
-- `pass`：没毛病，进下一步！
-- `pass with notes: ...`：这步过了，顺便记下我的微调意见（你的原话会带日期记入 `CHECK.md` 溯源档案，明确标注为 *author manual judgement* 作者人工决策，绝不跟模型的提议混为一谈！）。
-- `redo: ...`：不满意，按我说的新方向重做这一步！
+每张图交付 `brief.md`、草图、源文件、素材/数据显示记录、tokens 版本、历次版本、审图意见和最终 SVG/PDF/600 dpi PNG。`CHECK.md` 保留自动结果、人工检查、作者原话与签收；不会把 AI 提议标为作者决定。
 
-下面就是全流程 0 → 16 步通关攻略（剧透警告 (⊙ˍ⊙)），提前剧透 AI 在每一步会干什么、会向你提什么问题：
+## 扩展与来源
 
----
+新能力优先接进对应步骤；较长规则放在按需参考文件，新增绘图后端作为可选依赖。扩展约定见 [MAKING_SKILLS.md](docs/MAKING_SKILLS.md)。
 
-### Step 0 · 设计系统定稿（每个课题只需做一次）【你·关卡】
+本次流程借鉴 academic-diagram、Marsilea、polish-sci-figures、paper-figure-to-figma 和 LiveFigure 的部分设计方法，具体采用内容与许可范围见 [CREDITS.md](CREDITS.md)。没有把这些仓库整套打包，也未收录其第三方论文插图。
 
-- AI 先帮你做：自动运行 `build.py` 和 `specimen.py`，把所有配置文件和一页 A4 样张 `dist/specimen_A4.pdf` 准备好。
-- AI 会停下来问你 3 件事：
-  1. *“请把 `dist/specimen_A4.pdf` 按 100% 实际大小打印在 A4 纸上。伸直手臂看一眼：5 pt 和 6 pt 的小字能轻松看清吗？颜色印在纸上有没有发灰？”*
-  2. *“你把形状库导进 draw.io、把色板和模板装进 Inkscape 了吗？三个软件里看到的颜色一致吗？”*
-  3. *“目前默认的语义色绑定是：参考基准 (`reference`) = 中性灰 `#8C8C8C`，待评估方法 (`estimator`) = 深海蓝 `#0F4D92`，误差/重点突出 (`error`) = 砖红 `#B64342`。符合你的课题习惯吗？确认后我们就把令牌冻结为 `tokens_v1` 啦！”*
-
----
-
-### 阶段一：构思立意（Stage 1 · Idea，你当总导演）
-
-这一阶段 AI 绝不乱出主意，先听你把故事立住：
-
-#### Step 1/16 · 核心信息定调（Message）【你】
-- AI 会向你发出“灵魂三连问”：
-  1. *“如果读者看完这张图只记住一句话，你希望是哪句话？”*
-  2. *“这张图的目标读者是谁？（挑剔的方法学审稿人、同领域研究者，还是临床医生？——这决定了图面术语和细节的深浅）”*
-  3. *“这张图计划分几个子面板（Panel）？请用每个面板一句话告诉我：它在你的论证链条里负责证明什么？”*
-
-#### Step 2/16 · 手绘草图（Hand sketch）【你】
-- AI 会找你要什么：
-  - *“请拿纸笔或 iPad 随手画 2–3 个缩略布局草图（火柴人画风完全没问题！不需要好看，只要定下面板数量、视线阅读顺序、核心主角摆哪儿、哪块大哪块小），拍张照发给我。”*
-  - 铁律：你的手绘草图是排版的唯一依据，AI 被严格禁止自己凭空捏造版面布局！
-
-#### Step 3/16 · 挑选真实素材（Materials）【你】
-- AI 会问你什么：
-  - *“如果图里有真实实验或临床图像（例如 MRI cine 帧、分割掩膜、位移场、显微镜切片等），请从你自己的真实数据里挑好并告诉我文件路径——我绝不生成或伪造任何实验/患者图像！”*
-  - *“有没有旧图里的元素想复用？请顺便划个界限：哪些元素必须保留，哪些允许我推翻重排？”*
-
-#### Step 4/16 · 制图需求单确认（Brief）【AI → 你·关卡】
-- AI 做什么：把你前 3 步的回答整理成一份结构清晰的 `brief.md`（写明选 `90` / `140` / `190 mm` 哪档宽度、面板清单、图表类型、对应数据文件与版本号；凡是纯示意性质的图形都会显式标上 `*illustrative*`）。
-- AI 会问你：*“这是整理好的 `brief.md` 需求单，请过目！栏宽、数据来源和示意标注都准确吗？点头通过我们就正式开工画骨架啦！”*
-
----
-
-### 阶段二：搭骨架（Stage 2 · Skeleton）
-
-#### Step 5/16 · draw.io 骨架搭建 【AI】
-- AI 做什么：严格照着你的手绘草图，设置好目标毫米画布宽度，只用 Zoya 形状库里的标准组件搭出矢量框架（此时先放占位文字），并导出 1:1 尺寸的 PDF 交给你。
-
-#### Step 6/16 · 关卡 1：纯结构审查（Gate 1 · Structure）【你·关卡】
-- AI 会请你先忘掉配色和细节，只回答 3 个结构问题：
-  1. *“顺着 `a → b → c` 看下来，视线流动自然吗？有没有逼着眼睛来回折返绕圈？”*
-  2. *“整张图最核心的主角，是不是占据了最醒目、最大的位置？”*
-  3. *“各个面板的面积比例，跟它们在论文里的重要性匹配吗？”*
-  - *(你可以直接在 PDF 上圈画批注甩给 AI，也可以亲自打开 `.drawio` 源文件拖几下框，满意后回 `pass` 过第一关！)*
-
----
-
-### 阶段三：数据面板绘制与核验（Stage 3 · Data panels）
-
-#### Step 7/16 · 编写数据面板脚本 【AI】
-- AI 做什么：套用 `['science', 'nature', 'no-latex', 'dist/zoya.mplstyle']`，每个数据面板单独写一个 Python 脚本，脚本头部强制写清所用的数据文件、版本号和随机种子（`seed`），导出 `SVG` + `PDF` 双格式矢量图。
-
-#### Step 8/16 · 关卡 2：铁面数据核对（Gate 2 · Data）【你·关卡】
-- AI 先交作业：自动为你生成一张「图面数值 vs 源数据 & 正文描述」逐项核对表。
-- AI 会请你抽查并确认 4 个学术底线问题：
-  1. *“对照表我已经列好啦，请你抽查：图上画出来的每一个数字，跟原始数据表和论文正文完全对得上吗？”*
-  2. *“坐标轴范围有没有故意截断（比如该从 0 开始的柱状图没从 0 开始），导致视觉上夸大了微小差异？”*
-  3. *“图上展示的统计指标（均值±SD、中位数/IQR、Bland–Altman 一致性界限 LoA、ICC 具体型号等）和论文 Methods 章节写的一模一样吗？”*
-  4. *“图像的视觉呈现有没有过度暗示超出证据本身的结论？”*
-
----
-
-### 阶段四：审美挑刺与多轮打磨（Stage 4 · Polish）
-
-#### Step 9/16 · 毒舌审图清单（Critique）【AI】
-- AI 做什么：这一步只挑刺、绝不改文件！AI 会对照 Rougier 等人 2014 经典论文《Ten Simple Rules for Better Figures》十条黄金准则 + 你的硬规则 + 设计令牌，输出一张带编号的审图意见表（具体位置 / 哪里不好 / 建议怎么改）。
-
-#### Step 10/16 · 逐条改图与版本留档（Revise）【AI】
-- AI 做什么：照单逐条修改，每条标明“已改”或“未改及理由”。每改一轮都新建 `versions/v01`、`v02`……永远不覆盖任何旧版本！（Step 9 ⇄ 10 最多循环打磨 3 轮）。
-
-#### Step 11/16 · 关卡 3：同尺寸并排选秀（Gate 3 · Pick a version）【你·关卡】
-- AI 先铺开画卷：把 `v01` 到 `v0N` 所有候选版本按 1:1 完全相同的物理尺寸并排摆在一页上给你对比。
-- AI 会问你：
-  - *“所有版本并排摆好啦！你相中了哪一版？或者想玩‘缝合怪’（比如：‘我要 v02 的面板 a + v03 的面板 b’）？另外旁边列出的这几条有争议的细节，请总导演一锤定音！”*
-
----
-
-### 阶段五：人类灵魂手工精修（Stage 5 · Manual finishing）
-
-再聪明的脚本也替代不了人类最后那 5% 的肉眼微调——这一阶段主场交还给你！
-
-#### Step 12/16 · Inkscape 标准模板组装 【AI】
-- AI 做什么：把你钦点的骨架和数据面板精准塞进 `dist/templates/zoya_<W>mm.svg` 模板里，贴齐毫米网格、分装进 4 个图层（背景 / 面板 / 文字 / 标注），保留全部可编辑活文字，保存为 `F*_assembled_vNN.svg` 递到你手上。
-
-#### Step 13/16 · Inkscape 沉浸式手工精修（约 30–60 分钟，泡杯茶 ( ˘ω˘ )ｽﾔｧ）【你】
-- AI 会发给你一份 8 项匠心打勾清单，然后安静等你修完：
-  1. 对齐：所有面板边缘、`a/b/c` 字母严格贴合 1 mm 网格；
-  2. 呼吸感留白：面板间距只用 `2 mm`，四周外边距 `1 mm`，裁掉傻大空的死白区域；
-  3. 文字细节：推敲措辞与正文术语一致，检查上下标、斜体变量和物理单位；
-  4. 强迫症箭头：起止点精准卡在框线中点，同一列的箭头必须共线且等长；
-  5. 色板纪律：只准点底部 Zoya 色板赋色，严禁拿吸管工具随手乱吸；
-  6. 视觉层级：让核心发现靠主色/强调色和 1.0 pt 线宽跳出来，坐标轴和参考线乖乖退到背景里；
-  7. 极简断舍离：删掉一切不承载信息量的多余边框、阴影和“图表垃圾”；
-  8. 神圣封印：另存为 `F*_final_manual.svg`—— 从这一秒起，AI 被永久剥夺修改该文件的权限（哪怕后续查出小瑕疵，AI 也只能汇报位置请你亲手改，绝不弄乱你的精修排版！）。
-
-#### Step 14/16 · 真纸打印与色觉无障碍实测 【你】
-- AI 会请你做完这 4 项物理世界实测后打卡确认：
-  1. *“A4 纸 100% 原大彩色打印：最小的 5 pt 注释字清晰吗？0.25 pt 的细网格/辅助线有没有断墨消失？”*
-  2. *“黑白灰度打印一份：如果审稿人用黑白激光打印机打出来审稿，原本靠颜色区分的曲线/组别还能分清吗？”*
-  3. *“色盲视角模拟（打开 Inkscape 自带色盲滤镜或免费软件 Color Oracle）：红蓝对比在红绿色盲读者眼里依然一目了然吗？”*
-  4. *“蒙眼遮图注大考：拿张纸盖住底下的 Caption 只看图，你能顺畅说出 Step 1 写下的那句核心结论吗？”*
-
----
-
-### 阶段六：终极质检与封箱签收（Stage 6 · Close）
-
-#### Step 15/16 · 脚本全自动硬核体检 【AI】
-- AI 做什么：对你的终稿运行 `python scripts/check.py F.svg F.pdf`，全面复核尺寸、字号、字体嵌入、无衬线体、活文字、最小线宽、色板白名单、粗体小写面板字母。一旦有任何一项 `FAIL`，AI 会精准报出坐标位置并退回 Step 13 请你微调。
-
-#### Step 16/16 · 图注打磨、全稿一致性总览与签收 【你·关卡】
-- AI 先准备两样东西：① 按顶刊规范起草一份不啰嗦的图注草稿（每条结论只陈述一次）；② 把你整篇论文的所有 Figure 排在一张总览大页上。
-- AI 最后会问你：
-  1. *“图注草稿请逐句增删定稿！把图和图注连起来读一遍：图注里出现的每一个缩写、颜色指代和符号，在图上都能找得到吗？”*
-  2. *“看一眼全稿所有图的同屏总览：同一个概念（如 Reference / Estimator / Error）在全文每一张图里颜色完全一致吗？字号和线宽气场统一吗？”*
-  3. *“全部满意的话请告诉我，我们在 `CHECK.md` 郑重签下 `author approved + 日期`，正式封箱交付！”*
-
----
-
-## 走完流程后，你会收获一个怎样清爽的交付包？
-
-每张图都会沉淀为一个结构极其干净、三年后返修或毕业写大论文都能一秒找回源码的文件夹：
-
-```text
-F3_strain_validation/
-├── brief.md & sketch.jpg           # Step 1–2 你的原始立意与手绘草图照片
-├── source/                         # 全部可复现源码：.drawio 骨架、各面板 .py 脚本、锁定的 tokens 版本
-├── versions/                       # v01 … vNN 每一轮迭代历史（完整保留，绝不覆盖）
-├── review/                         # 三道关卡的批注记录、AI 审图挑刺表、修改日志 changelog
-├── final/                          # 投稿终稿全家桶：F3.svg、F3.pdf、F3.png (600 dpi)、F3_final_manual.svg
-└── CHECK.md                        # 自动体检报告 + 纸面/色盲测试打卡 + 人机决策溯源表 + 作者签收记录
-```
-
----
-
-## 附录：这套设计令牌（Design Tokens）到底定了哪些规矩？
-
-如果你想自己改 [`tokens/zoya_tokens.json`](tokens/zoya_tokens.json)，下面是目前的默认美学参数一览：
-
-### 1. 克制低饱和核心色板 + 科学扩展规则
-
-| 角色 | 令牌名 | 色值 (`HEX`) | 用在什么地方？ |
-|---|---|---|---|
-| 主色 | `primary` / `estimator` | `#0F4D92` | 核心方法、主角对象、你重点评估的模型 |
-| 强调色 | `accent` / `error` | `#B64342` | 全图只给最需要警醒/强调的那一项（如误差线、异常点） |
-| 辅助蓝 | `secondary` | `#3775BA` | 次要对比组别 |
-| 柔粉 | `soft` | `#E9A6A1` | 浅色次要组别 / 柔和配对组 |
-| 青绿 | `teal` | `#42949E` | 第三对比组别 |
-| 中性灰 | `grey` / `reference` | `#8C8C8C` | 金标准参考基线（Reference）、背景对照上下文 |
-| 浅色底档 | `tints` (`30%` / `15%`) | 自动混合生成 | draw.io 卡片柔和底色、置信区间阴影带 |
-| 连续 / 发散色图 | `cmc.batlow` / `cmc.vik` | Crameri 科学色图 | 热力图、位移场、正负误差场（感知均匀且黑白打印不失真） |
-
-> 三条铁血配色禁令（写死在 `scripts/build.py` 自动过滤逻辑里，详见 [`dist/palette_report.md`](dist/palette_report.md)）：
-> 1. 严禁黄、橙黄与橄榄色（色相 `32°–80°` 直接拉黑淘汰：白底纸面打印极易发虚看不清！）；
-> 2. 拒绝刺眼荧光高饱和（HLS 饱和度 `> 0.9` 直接淘汰）；
-> 3. 感知区分度硬门槛：从 NPG、Paul Tol 等经典色板补充扩展色时，与已有任意颜色的 CIELAB 色差必须满足 $\Delta E \ge 22$ 才准入库（最多扩至 12 色），且 `Okabe–Ito` 仅作色盲校验参考、不直接入色板。
-
-### 2. 版面、字体与线条硬指标
-
-- 无衬线字体：`Arial`（备选 `Helvetica`），全矢量可编辑活文字，绝不混入衬线体。
-- 四级字号阶梯：面板字母 `8 pt`（粗体小写 `a, b, c`）· 小标题 `7 pt`· 坐标轴与正文 `6 pt`· 辅助注释 `5 pt`（严禁 `< 5 pt` 或 `> 8 pt`）。
-- 四级线宽阶梯：数据主线 `1.0 pt`· 坐标轴与刻度 `0.5 pt`· 卡片外框 `0.5 pt`· 极细网格/底线 `≥ 0.25 pt`。
-- 期刊标准栏宽：单栏 `90 mm`· 1.5 栏 `140 mm`· 双栏通栏 `190 mm`；最大高度 `≤ 170 mm`；面板间距固定 `2 mm`，外边距 `1 mm`，卡片圆角 `1 mm`。
-
----
-
-## 想基于这套令牌扩展更多专属作图 Skill？
-
-比如你想专门加一个画 Bland–Altman 一致性图、临床森林图（Forest Plot） 或 心脏牛眼图（AHA 17-segment Bull's-eye） 的子技能？超级简单！
-
-只要遵循本仓库的三条家规（① 从 `tokens/zoya_tokens.json` 读颜色字号；② 人类步骤必须停下等待确认；③ 严格记录人机溯源），就能用 Anthropic 官方 `skill-creator` 一句话生成并自动随本插件发布。详细步骤见  [`docs/MAKING_SKILLS.md`](docs/MAKING_SKILLS.md)。
-
----
-
-## 致谢与开源协议
-
-- 本项目集成了 [SciencePlots](https://github.com/garrettj403/SciencePlots)、[cmcrameri](https://pypi.org/project/cmcrameri/)、ggsci NPG、Paul Tol、Okabe–Ito 色觉参考以及 Rougier 等人（2014）的审图准则，各色板与工具版权归原作者所有，完整学术引用与来源清单见 [`CREDITS.md`](CREDITS.md)。
-- 代码与工作流采用 [MIT License](LICENSE) 开源——祝你画图不熬夜，一投即中 ٩(ˊᗜˋ*)و
+代码和独立编写的工作流采用 [MIT License](LICENSE)。这是持续完善的个人工具，回归测试不等于跨软件全面验收或期刊认证；请保留科学判断与最终人工检查。
 
 —— by Zoya

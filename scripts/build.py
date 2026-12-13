@@ -86,6 +86,25 @@ def main():
     DIST.mkdir(exist_ok=True)
     (DIST / "templates").mkdir(exist_ok=True)
     core, extra, report = build_palette()
+    # Compile separate continuous maps; do not add their samples to the categorical whitelist.
+    def resolve(key):
+        section, role = key.split(".")
+        value = C[section][role]
+        return value["hex"] if isinstance(value, dict) else value
+    maps = {}
+    for role, spec in C["maps"].items():
+        stops = [resolve(k) for k in spec["stops"]]
+        samples = []
+        for i in range(256):
+            x = i / 255 * (len(stops) - 1)
+            left = min(int(x), len(stops) - 2)
+            alpha = x - left
+            samples.append("".join(f"{round(255*(a*(1-alpha)+b*alpha)):02X}"
+                                   for a, b in zip(rgb(stops[left]), rgb(stops[left+1]))))
+        if any(forbidden(h) for h in samples):
+            raise ValueError(f"{role}: continuous map crosses a forbidden hue; revise its stops")
+        maps[role] = {"name": spec["name"], "kind": spec["kind"], "colors": samples, "bad": resolve(spec["bad"])}
+    (DIST / "colormaps.json").write_text(json.dumps({"tokens_version": T["version"], "maps": maps}, indent=2) + "\n")
     neutral = list(dict.fromkeys(C["neutral"].values()))
     tints = [tint(h, a) for h in core for a in C["tints"]]
     allowed = sorted(set(core + extra + neutral + tints))
@@ -173,6 +192,28 @@ ps.fonttype: 42
     for lvl in ("title", "body", "note"):
         st = f"text;html=1;whiteSpace=wrap;{font}fontSize={s[lvl]*pt2px:.1f};" + ("fontStyle=1;" if lvl == "title" else "")
         items.append({"title": f"text {lvl} {s[lvl]} pt", "w": 30 * px, "h": 4 * px, "xml": cell(st, 30 * px, 4 * px, f"{lvl} {s[lvl]} pt")})
+    # Semantic primitives share the same tokens; their geometry remains individually editable.
+    def compound(title, shapes, edges=()):
+        root = ['<mxCell id="0"/><mxCell id="1" parent="0"/>',
+                '<mxCell id="group" value="" style="group;" vertex="1" connectable="0" parent="1">'
+                f'<mxGeometry x="0" y="0" width="{40*px}" height="{25*px}" as="geometry"/></mxCell>']
+        for ident, x, y, width, height, label in shapes:
+            st = (f"whiteSpace=wrap;html=0;fillColor=#{tint(C['semantic']['estimator'], .15)};"
+                  f"strokeColor=#{C['semantic']['estimator']};strokeWidth={ln['frame']*pt2px};"
+                  f"{font}fontSize={s['body']*pt2px};")
+            root.append(f'<mxCell id="{ident}" value="{html.escape(label)}" style="{st}" vertex="1" parent="group">'
+                        f'<mxGeometry x="{x*px}" y="{y*px}" width="{width*px}" height="{height*px}" as="geometry"/></mxCell>')
+        for i, (src, dst) in enumerate(edges):
+            st = (f"edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeColor=#{C['neutral']['axis']};"
+                  f"strokeWidth={T['arrow']['width_pt']*pt2px};exitX=1;exitY=0.5;entryX=0;entryY=0.5;")
+            root.append(f'<mxCell id="edge{i}" style="{st}" edge="1" parent="group" source="{src}" target="{dst}">'
+                        '<mxGeometry relative="1" as="geometry"/></mxCell>')
+        items.append({"title": title, "w": 40*px, "h": 25*px,
+                      "xml": '<mxGraphModel><root>'+''.join(root)+'</root></mxGraphModel>'})
+    compound("feature grid (illustrative)", [(f"f{i}{j}", 3+j*7, 3+i*6, 6, 5, "") for i in range(3) for j in range(4)])
+    compound("temporal stack (illustrative)", [(f"t{i}", 3+i*5, 3+i*5, 24, 12, f"t{i+1}") for i in range(3)])
+    compound("branch (connect endpoints)", [("input", 1, 9, 12, 7, "Input"), ("top", 25, 1, 14, 7, "A"),
+                                           ("bottom", 25, 17, 14, 7, "B")], [("input", "top"), ("input", "bottom")])
     (DIST / "zoya_drawio_library.xml").write_text("<mxlibrary>" + json.dumps(items) + "</mxlibrary>\n")
 
     L = T["layout_mm"]

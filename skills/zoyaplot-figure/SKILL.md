@@ -1,91 +1,84 @@
 ---
 name: zoyaplot-figure
-description: Guides a researcher step by step through making a Nature-level, editable vector journal figure with draw.io (framework), SciencePlots (data panels) and Inkscape (manual polish), using one shared design-token system. Use when the user wants to make, redesign or check a figure for a paper. The workflow stops at every human step and waits for the user's confirmation.
+description: Guide an author through editable scientific figures using one design-token system across draw.io, Matplotlib and Inkscape. Use for new paper figures, method diagrams, data panels, calibrated image panels, redesign and preflight. Optional Marsilea supports aligned composite heatmaps. Preserve author-led decisions, sketches and sign-off.
 ---
 
 # zoyaplot-figure
 
-A 16-step figure workflow. **11 steps are done by the human author** (marked 👤). The agent must never skip, merge or perform a 👤 step on the author's behalf. 🔒 marks a gate: do not continue until the author explicitly approves.
+把作者想表达的科学信息变成可追溯、可编辑的论文图。保留 Step 0 + 16 步主线；新增能力在需要的步骤内启用，不另开一套流程。👤 表示作者操作或判断，🔒 表示作者确认后才能继续；不代替作者完成这些步骤。
 
-Repository files this skill uses (paths relative to the repo root):
-- `tokens/zoya_tokens.json` – the single design source (colours, type, lines, grid)
-- `dist/` – generated tool files; regenerate with `python scripts/build.py`
-- `scripts/check.py` – automated check (step 15)
-- `docs/GUIDE_zh.md` – the same workflow as a human manual (Chinese)
+仓库根目录中的 `tokens/zoya_tokens.json` 是样式唯一来源，`scripts/build.py` 生成 `dist/`。本技能的 `references/` 随整个技能目录一起保留；不能只复制这个文件。运行脚本时使用仓库根目录和该项目的 Python 环境。
 
-## How to run each step
+## 协作方式
 
-For every step, print this block, then act:
+每一步简短说明目标、已准备好的文件、作者要做什么、怎样算完成。已有信息直接沿用，不重复提问。不相关的检查项写“不适用 + 原因”，不要求作者为不存在的数据或图像补材料。
 
-```
-── Step N/16 · <name> · 👤 you / 🤖 agent ──
-Goal:      <one line>
-You need:  <files / tools to open>
-Do:        <numbered actions or checklist>
-Done when: <the acceptance test>
-Reply:     "pass" / "pass with notes: …" / "redo: …"
+```text
+── Step N/16 · 步骤名 · 👤 作者 / 🤖 助手 ──
+目标：
+已准备：
+需要你做：
+完成标准：
+回复：pass / pass with notes: … / redo: …
 ```
 
-At a 👤 step: show the block and **stop**. Wait for the author's reply. Record the reply verbatim, with date, in `CHECK.md` under "Provenance", labelled *author manual judgement*. Anything the agent produced is labelled *model proposal* with the model name. Never label an agent output as the author's decision.
+到 👤 步骤展示准备好的结果并停下。作者回复按原话和日期记入 `CHECK.md`，标为 `author manual judgement`；助手产物标为 `model proposal` 并写模型名。结果只另存 `versions/vNN`，不覆盖旧版本。没有运行、没有看过的图不能写“已验证”。
 
-Keep every version (`versions/vNN`); never overwrite an earlier file.
+## Step 0 · 设计系统 👤🔒（每个课题一次）
 
-## Step 0 · Design system (once per project) 👤🔒
-1. 🤖 Run `python scripts/build.py` and `python scripts/specimen.py`.
-2. 👤 Print `dist/specimen_A4.pdf` at 100 %. Check 5 pt and 6 pt text are readable at arm's length and colours do not look grey on paper.
-3. 👤 Import: draw.io → File › Open Library › `dist/zoya_drawio_library.xml`; Inkscape → copy `dist/zoya_palette.gpl` to the palettes folder and `dist/templates/*.svg` to the templates folder. Confirm colours look the same in all three tools.
-4. 👤 Assign colour semantics (reference / estimator / error) in the tokens if the defaults are wrong.
-5. 🔒 Author approves → tag the tokens as `tokens_v1`. Later changes go into the tokens only, with a version bump.
+助手运行 `python scripts/build.py` 和 `python scripts/specimen.py`。作者将样张按 100% 打印，核对小字、细线、颜色；导入 draw.io 形状库和 Inkscape 色板/模板，确认三端一致。确认 reference / estimator / error 的语义分配，再冻结 tokens。若要用热图，一并检查连续色图和灰度表现；这些是自定义色图，不宣称感知均匀。之后的样式修改只进入 tokens 并升版本。
 
-## Stage 1 · Idea (author-led)
-1. 👤 **Message.** One sentence the reader must remember; who the reader is; one sentence per panel on its role in the argument.
-2. 👤 **Hand sketch.** 2–3 thumbnail layouts on paper or tablet: number of panels, reading order, where the main object sits, what is big and small. Photo it. The sketch is the only basis for the layout; the agent does not invent layouts.
-3. 👤 **Materials.** The author chooses any real images (e.g. cine frames, segmentations, displacement fields) from their own data. The agent never generates or fabricates patient images or data. The author lists elements to keep and elements that may be overturned.
-4. 🤖 **Brief** → 👤🔒. Write `brief.md`: width (90/140/190 mm), panel list, panel types, data files and versions, anything illustrative marked *illustrative*. The author approves or edits.
+## 阶段一 · 先把要讲的事情说清楚
 
-## Stage 2 · Skeleton
-5. 🤖 **draw.io skeleton.** Build from the sketch using only the Zoya library; canvas at the target width in mm; placeholder text. Export a 100 % PDF.
-6. 👤🔒 **Gate 1 · structure.** Structure only, not looks: is the reading order right, with no doubling back? Is the main object the largest element? Do panel sizes reflect importance? The author marks up the PDF or moves boxes in draw.io directly.
+1. 👤 **信息。** 作者用一句话说明读者要记住什么，指定读者，每个 panel 各说一句作用。方法图由助手先核对相关正文、实现与结果版本，读 [方法图](references/method-diagrams.md)，把不确定的科学关系列出来；不以参考图替代证据。
+2. 👤 **草图。** 作者画 2–3 个缩略布局，决定阅读顺序、主体和面积。助手可解释一个合适参考的构图方式，或指出草图中的歧义；正式布局仍以作者草图为依据。旧图改造时，先明确保留哪些部分。
+3. 👤 **素材。** 作者选择真实图像和数据，标出可复用及必须保留的元素。包含 MRI、分割、位移场或其他科学图像时读 [图像面板](references/image-panels.md)，助手整理源文件与显示记录，作者确认选择。禁止生成患者图像或从截图编造测量值。
+4. 🤖 **需求单** → 👤🔒。把已有信息合到一份 `brief.md`：尺寸、panel 及作用、数据/素材版本、布局、保护元素、未确认项和标为 *illustrative* 的示意对象。方法图附科学关系；热图附行列与色标定义；图像附显示政策。只填写适用部分，作者一次确认。
 
-## Stage 3 · Data panels
-7. 🤖 **Panels.** `plt.style.use(['science','nature','no-latex','dist/zoya.mplstyle'])`. One script per panel; the header records data file, version and random seed. Export SVG + PDF.
-8. 👤🔒 **Gate 2 · data.** Every number matches the source data and the text (the agent prepares a comparison table, the author spot-checks); no truncated axes that exaggerate differences; statistics shown match the Methods; the figure does not imply more than the evidence supports.
+## 阶段二 · 从草图搭出能读懂的结构
 
-## Stage 4 · Polish
-9. 🤖 **Critique.** A numbered table (location / problem / suggestion) against: Rougier et al. 2014 ten rules + author rules + tokens. Do not edit files in this step.
-10. 🤖 **Revise.** Mark each item "done / not done + reason"; save a new version each round. Steps 9 ⇄ 10 run at most 3 rounds.
-11. 👤🔒 **Gate 3 · pick a version.** The agent places all versions side by side at the same size. The author picks one, or combines ("a from v02 + b from v03"), and rules on disputed items.
+5. 🤖 **骨架。** 按草图、毫米画布和 Zoya 库搭建原生 draw.io 对象。按科学对象选卡片、特征网格、时序堆叠或分支组件，不把所有东西都塞成方框。新增组件也从 tokens 取样式。保持稳定对象 ID；逐条检查连接起终点、方向和分支，导出实际尺寸 PDF。
+6. 👤🔒 **关卡 1：结构。** 作者确认阅读顺序、视觉重心、面积比例和科学关系；可直接圈改或编辑 `.drawio`。未确定的训练/推理分支、参考来源或条件不能靠排版“补齐”。
 
-## Stage 5 · Manual finishing (author-led)
-12. 🤖 **Assemble.** Place the chosen skeleton and panels into `dist/templates/zoya_<W>mm.svg`: on the grid, on the right layers (background / panels / text / annotations), with text kept live. Save `F*_assembled_vNN.svg`.
-13. 👤 **Inkscape polish (30–60 min).** Tick each item:
-    1. Align: panel edges and panel letters snap to the grid.
-    2. Whitespace: 2 mm between panels, 1 mm around the figure; remove large empty areas.
-    3. Text: wording, terms consistent with the manuscript, sub/superscripts, units.
-    4. Arrows: start and end at edge midpoints; arrows in one column are collinear and equal in length.
-    5. Colour: only from the Zoya palette, never the eyedropper.
-    6. Hierarchy: colour and weight bring the key item forward; everything else recedes.
-    7. Declutter: delete decoration that carries no information.
-    8. Save as `F*_final_manual.svg`. **From now on the agent never edits this file**; it may only comment.
-14. 👤 **Paper and colour-vision check.** Print at 100 % on A4 (smallest text readable? thin lines visible?); print in greyscale (are colour-only distinctions still readable?); colour-blind simulation (Inkscape colour-blindness filters or Color Oracle); cover the caption and say the step-1 message from the figure alone.
+## 阶段三 · 把真实结果放进去
 
-## Stage 6 · Close
-15. 🤖 **Automated check.** `python scripts/check.py F.svg F.pdf`. Checks width, height ≤ 170 mm, font sizes (from SVG), fonts embedded and sans-serif, live text, strokes ≥ 0.25 pt, colours within the tokens, and bold lowercase panel letters. On failure, list the locations and return to step 13. The agent does not fix the author's manual file.
-16. 👤🔒 **Caption, consistency, sign-off.** Draft the caption (each claim stated once); the author edits every sentence. Read figure and caption together: every abbreviation, colour and symbol in the caption is found in the figure. The agent lays out all figures of the manuscript on one overview page; the author checks colour semantics, type and lines are consistent across figures. The author writes "author approved + date" in `CHECK.md`.
+7. 🤖 **面板。** 普通曲线、散点、Bland–Altman 等用 Matplotlib + SciencePlots + `dist/zoya.mplstyle`。需要共享行列的热图、侧边统计和分组注释时才读 [组合数据面板](references/composite-panels.md) 并选 Marsilea；图像按已确认的显示政策处理。每个数据面板保留脚本、源文件/版本、分析单位、预处理和随机种子（有随机过程时），导出 SVG + PDF。只在现有草图内、确有图型选择问题时，用同一份分析展示少量候选，不改变统计方法去追求更好看的差异。
+8. 👤🔒 **关卡 2：数据。** 助手准备图面数值与源数据/正文对照，作者抽查。核对分析单位、配对/重复测量、统计量与区间、轴范围、缺失值、色标范围和方向；图像再核对病例、时相、物理尺度与显示条件。排版与平滑不应暗示超出证据的准确性。
 
-## Delivery
-```
+## 阶段四 · 看实际成图，再做局部修改
+
+9. 🤖 **审图。** 读 [视觉复查](references/visual-review.md)，打开最新实际渲染，先看整体和论文尺寸，再放大密集区、逐条查线。按 Rougier 准则、作者反馈和 tokens 列“对象/位置—观察到的问题—建议”，本步不编辑。
+10. 🤖 **修改。** 只改相关对象，逐项记“已改 / 未改及原因”，保留保护元素与其他人工修改。修改源 → 导出新版本 → 重新打开复查，同时看相邻元素是否受影响。9 ⇄ 10 最多三轮；仍有问题就明确交给作者，不把轮数用完当成通过。
+11. 👤🔒 **关卡 3：选版本。** 同尺寸并排展示候选与剩余问题，作者选择或指定组合。已认可的部分继续保留；选择记录进入 `CHECK.md`。
+
+## 阶段五 · 组装与作者精修
+
+12. 🤖 **组装。** 将选定骨架、数据和图像放入 `dist/templates/zoya_<W>mm.svg`，按背景/面板/文字/标注分层。保留文字、对象 ID、图像尺度和热图色标记录。检查缩放后的真实字号、线宽、panel 间距，保存 `F*_assembled_vNN.svg` 并打开实际渲染。
+13. 👤 **Inkscape 精修。** 作者依次检查：对齐；2 mm panel 间距与 1 mm 外边距；术语/上下标/单位；箭头连接；令牌配色与已经确认的连续色标；视觉层级；无信息装饰。保存 `F*_final_manual.svg`。此后助手只评论该文件，不修改它。
+14. 👤 **纸面与色觉。** 按 100% 打印，检查小字细线；灰度打印与色盲模拟，检查颜色区别；遮住图注，确认仍能读出 Step 1 的信息。缺失值不能只靠与零值相近的颜色表示。
+
+## 阶段六 · 检查、解释与签收
+
+15. 🤖 **自动检查。** 运行 `python scripts/check.py F.svg F.pdf --panel-labels a,b`（列表按本图调整），按 [检查范围](../../docs/CHECKS.md) 解释结果。`PASS` 只表示支持的检查通过；`FAIL` 和 `NOT_CHECKED` 必须逐项列出。需要手调时回 Step 13，再重做受影响的 Step 14 检查；助手不修改人工终稿。绘图软件的实际渲染、数据正确性和完整可编辑性还需要人工验收。
+16. 👤🔒 **图注与签收。** 助手起草图注并生成全稿图总览，作者逐句确认图注、跨图语义色/字体/线宽、缩写与符号一致性。未自动覆盖的项目保留人工验收证据；未解决项不能伪装成自动通过。作者在 `CHECK.md` 写 `author approved + 日期`，再打包。
+
+## 交付
+
+```text
 F3_name/
 ├── brief.md, sketch.jpg
-├── source/    .drawio, panel scripts, tokens version
+├── source/    .drawio、面板脚本、数据/图像来源与显示记录、tokens 版本
 ├── versions/  v01 … vNN
-├── review/    gate mark-ups, critiques, changelog
-├── final/     F3.svg, F3.pdf, F3.png (600 dpi), F3_final_manual.svg
-└── CHECK.md   check output, paper check, provenance, sign-off
+├── review/    关卡批注、实际渲染预览、问题与修改记录
+├── final/     F3.svg、F3.pdf、F3.png (600 dpi)、F3_final_manual.svg
+└── CHECK.md   自动检查、未覆盖项、纸面检查、溯源和签收
 ```
 
-## Hard rules
-- No yellow, orange-yellow or olive. Panel labels bold lowercase a, b, c.
-- Text 5–8 pt, sans-serif, editable; widths 90/140/190 mm; height ≤ 170 mm; lines ≥ 0.25 pt.
-- Read font sizes from SVG or PDF, never from a PNG.
-- Never fabricate data or images; mark schematic content *illustrative*.
+## 样式与真实性
+
+- 不用黄、橙黄或橄榄色。离散颜色用令牌白名单；连续色图用 `dist/colormaps.json` 和明确的区域/范围记录，不全局放开任意颜色。
+- panel 字母粗体小写；正文为可编辑无衬线文字，最终字号 5–8 pt；宽度 90/140/190 mm，高度 ≤170 mm；线宽 ≥0.25 pt。这些是项目默认值，不能冒充期刊通用规定。
+- 字号从 SVG/PDF 及最终物理尺寸核对，不从 PNG 猜测。真实图像允许位图，示意结构、连线和标签保持可编辑。
+- 不编造数据、图片、来源、作者决定或验收结果；示意内容标 *illustrative*。参考图的科学内容和第三方版权不转移到本项目。
+
+设计借鉴与许可边界见仓库 `CREDITS.md`。四份参考文件仅在相应图型/步骤需要时读取。
