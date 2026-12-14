@@ -24,8 +24,8 @@ zoyaplot 用三件东西应对这些问题。第一是一份设计令牌，编�
 
 <table>
 <tr>
-<td width="50%"><img src="examples/out/example.png" alt="两面板示例：Bland–Altman 图与分区 ICC 柱图"></td>
-<td width="50%"><img src="examples/out/composite.png" alt="组合热图示例：病灶宽度 × 应变反差的检测率矩阵，右侧为每行样本数"></td>
+<td width="50%"><img src="docs/assets/examples/example.png" alt="两面板示例：Bland–Altman 图与分区 ICC 柱图"></td>
+<td width="50%"><img src="docs/assets/examples/composite.png" alt="组合热图示例：病灶宽度 × 应变反差的检测率矩阵，右侧为每行样本数"></td>
 </tr>
 <tr>
 <td><b>普通数据面板</b>（90 mm 宽）· Matplotlib + <code>zoya.mplstyle</code>。reference 灰、estimator 蓝、一致性界限用 error 红；panel 字母 8 pt 粗体小写。<br><code>python examples/example_panels.py</code></td>
