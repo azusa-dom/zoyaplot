@@ -214,7 +214,7 @@ def check_svg(path, panel_labels=None):
                 r.add('font sizes', 'PASS' if ok else 'FAIL', f'{loc}: {low:.3g}–{high:.3g} pt ({direct[:40]})')
                 family = state.get('font-family', '')
                 serif = bool(re.search(r'times|roman|(?<!-)\bserif\b|cambria|georgia', family, re.I))
-                sans = bool(re.search(r'arial|helvetica|sans', family, re.I))
+                sans = bool(re.search(r'arial|helvetica|sans|hei|pingfang|yahei|hiragino|gothic|noto|source ?han', family, re.I))
                 r.add('sans-serif family', 'FAIL' if serif else 'PASS' if sans else 'NOT_CHECKED', f'{loc}: {family or "unspecified"}')
                 target = T['type']['size_pt']['panel']
                 selected = (el.get('data-zoya-role') == 'panel-label' or
@@ -275,7 +275,7 @@ def check_pdf(path):
         return [{'name': 'PDF fonts', 'status': 'NOT_CHECKED', 'details': ['no parseable font records; outlined text cannot be verified']}]
     embedded = all(row[-5] == 'yes' for row in rows)
     serif = [row[0] for row in rows if re.search(r'Times|Serif|Roman|CMR|STIX|Computer', row[0], re.I) and 'sans' not in row[0].lower()]
-    known = all(re.search(r'Arial|Helvetica|Sans', row[0], re.I) for row in rows)
+    known = all(re.search(r'Arial|Helvetica|Sans|hei|pingfang|yahei|hiragino|gothic|noto|source ?han', row[0], re.I) for row in rows)
     return [
         {'name': 'PDF fonts embedded', 'status': 'PASS' if embedded else 'FAIL', 'details': [', '.join(row[0] for row in rows)]},
         {'name': 'PDF sans-serif family', 'status': 'FAIL' if serif else 'PASS' if known else 'NOT_CHECKED', 'details': serif or ['font records only; inspect rendered glyphs']},

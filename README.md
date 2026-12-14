@@ -4,7 +4,7 @@
 
 你决定这张图要讲什么、选哪些真实素材、采用哪一版；AI 负责搭骨架、写绘图代码、打开实际成图检查，并整理交付文件。颜色、字号、线宽和版面都从 `tokens/zoya_tokens.json` 生成，改一处，三个软件同步。
 
-[从哪里开始](#从哪里开始) · [图廊](#图廊) · [快速开始](#快速开始) · [完整流程](#逐步说明) · [按图型怎么走](#按图型怎么走) · [设计令牌](#设计令牌) · [检查器](#自动检查器) · [常见问题](#常见问题) · [中文操作手册](docs/GUIDE_zh.md) · [AI Skill](skills/zoyaplot-figure/SKILL.md)
+[作图向导](https://azusa-dom.github.io/zoyaplot/) · [从哪里开始](#从哪里开始) · [图廊](#图廊) · [快速开始](#快速开始) · [完整流程](#逐步说明) · [按图型怎么走](#按图型怎么走) · [设计令牌](#设计令牌) · [检查器](#自动检查器) · [常见问题](#常见问题) · [中文操作手册](docs/GUIDE_zh.md) · [AI Skill](skills/zoyaplot-figure/SKILL.md)
 
 <p align="center">
   <img src="docs/assets/workflow.png" alt="zoyaplot 总览图。a：Step 0 + 16 的矩阵，列出每一步由作者还是 AI 动手、哪几步需要作者签字、使用的工具和留下的文件。b：按实际尺寸绘制的令牌颜色、字号、线宽和版面宽度，以及 build.py 编译出的文件。c：check.py 能判定的项目与留给作者验收的项目。" width="100%">
@@ -16,10 +16,13 @@
 
 | 你想做的事 | 去哪里 | 要做什么 |
 |---|---|---|
-| 先看成图长什么样 | [图廊](#图廊) | 四张示例图，每张附生成命令 |
+| 想被一步步带着做 | [作图向导](https://azusa-dom.github.io/zoyaplot/) | 选图型，复制启动口令，逐步推进 17 步 |
+| 先看成图长什么样 | [图廊](#图廊) | 五张示例图，每张附生成命令 |
 | 让 AI 助手按流程做一张图 | [接入 AI 助手](#接入-ai-助手) | 装插件，用一句话描述需求，每步回复 `pass` 或 `redo: …` |
 | 自己写脚本画数据面板 | [快速开始](#快速开始) | `plt.style.use("dist/zoya.mplstyle")`，用毫米定画布 |
-| 做密集的多面板大图 | [构件库与 recipe](#构件库与-recipe) | 从两份 recipe 里挑一份，换成自己的数据 |
+| 做密集的多面板大图 | [构件库与 recipe](#构件库与-recipe) | 从三份 recipe 里挑一份，换成自己的数据 |
+| 用代码画流程图或总览图 | [构件库与 recipe](#构件库与-recipe) | 从 `recipes/flowchart_strain.py` 起稿，用 `zoyaplot.flow` 的节点和连线 |
+| 用作者论文图的风格 | [recipes.md](skills/zoyaplot-figure/references/recipes.md) | 运行前加 `ZOYAPLOT_PROFILE=paper` |
 | 换成自己的配色和字号 | [recipes.md](skills/zoyaplot-figure/references/recipes.md) | 在 `~/.zoyaplot/profile/tokens.json` 里写要覆盖的键 |
 | 画方法框架图 | [按图型怎么走](#按图型怎么走) | draw.io 搭骨架，Inkscape 组装 |
 | 检查一张已有的 SVG / PDF | [自动检查器](#自动检查器) | `python scripts/check.py figure.svg figure.pdf` |
@@ -33,6 +36,10 @@ zoyaplot 用三件东西应对这些问题。第一是一份设计令牌，编�
 它适合医学影像、方法学和定量分析类论文的方法框架图、数据图、组合热图与图像面板。它不负责替你做统计分析，不生成患者图像，也不保证图“达到某期刊水平”：好看的图最终取决于真实数据、清楚的信息和你在 Inkscape 里的最后精修。
 
 ## 图廊
+
+<p align="center"><img src="docs/assets/recipes/flowchart_strain.png" alt="流程图示例：从电影 CMR 图像到心肌应变。a 为六个编号节点，分属观察、推断、计算三段，下方列出每步的约束和未定项；b 为三个应变方向的构造几何、示意曲线和收缩期符号；c 为各项检查能支持的结论点阵和参考方法对照表" width="100%"></p>
+
+**流程图**（190 mm 宽）· `zoyaplot.flow` 的编号节点、阶段条、证据点阵和文字表；几何与曲线都是构造的，图头已标明。`python recipes/flowchart_strain.py`
 
 <p align="center"><img src="docs/assets/recipes/image_tiles_and_scale.png" alt="密集多面板示例：成组的图像块带标签、比例尺、放大框和着色叠加，各面板共享表头里的色标" width="100%"></p>
 
@@ -53,7 +60,7 @@ zoyaplot 用三件东西应对这些问题。第一是一份设计令牌，编�
 </tr>
 </table>
 
-这四张图都使用构造数据，只演示版式与令牌，不是科研结果；组合热图在图内用小字标明 illustrative。
+这五张图都使用构造数据，只演示版式与令牌，不是科研结果；组合热图在图内用小字标明 illustrative。
 
 ## 快速开始
 
@@ -76,7 +83,7 @@ python scripts/specimen.py               # 生成 dist/specimen_A4.pdf 打印样
 ```bash
 python examples/example_panels.py
 python scripts/check.py examples/out/example.svg examples/out/example.pdf --panel-labels a,b
-python -m unittest discover -s tests      # 25 项回归测试
+python -m unittest discover -s tests      # 30 项回归测试
 ```
 
 正常时检查器输出全为 `PASS`，退出码 0（输出样例见[自动检查器](#自动检查器)）。
@@ -106,9 +113,11 @@ draw.io 中用 `File → Open Library` 打开 `dist/zoya_drawio_library.xml`，�
 ```bash
 python recipes/image_tiles_and_scale.py
 python recipes/small_multiples_and_table.py
+python recipes/flowchart_strain.py
+ZOYAPLOT_PROFILE=paper python recipes/small_multiples_and_table.py   # 套用仓库自带的论文图风格
 ```
 
-两份 recipe 的成图在上方[图廊](#图廊)。
+三份 recipe 的成图在上方[图廊](#图廊)。流程图构件在 `zoyaplot/flow.py`：`node`、`link`、`band`、`dot_matrix`、`text_table`。图内写中文时，主题会自动挂上已安装的标准中文黑体（思源黑体优先，其次系统字体），西文仍用 Arial。
 
 想保留自己的配色、字号和 rcParams 而不改仓库，可以在 `~/.zoyaplot/profile/tokens.json` 里只写要覆盖的键；构件清单和 profile 规则见 [recipes.md](skills/zoyaplot-figure/references/recipes.md)。
 
@@ -123,7 +132,16 @@ Claude Code 可以直接安装插件：
 
 Codex、OpenMausBot 或其他支持 Skill 的助手，需要导入整个 `skills/zoyaplot-figure/` 目录（包括 `references/` 里的五份按需参考），并告诉它仓库所在位置。只复制 `SKILL.md` 不够，因为流程要调用仓库里的 tokens、scripts 和 dist。
 
-之后用自然语言描述需求即可。三种典型说法：
+要让助手走完整的 Step 0 + 16，用这段启动口令开头（[作图向导](https://azusa-dom.github.io/zoyaplot/)会按图型替你生成）：
+
+```text
+用 zoyaplot-figure 技能做一张 190 mm 宽的方法框架图。
+核心信息：……
+走 Step 0 + 16 的正式流程，从 Step 0 开始。每一步用技能里的固定格式写清目标、已准备、需要我做什么、完成标准，然后停下，等我回复 pass / pass with notes / redo。
+三道关卡（Step 6 结构、Step 8 数据、Step 11 选版）和 Step 16 签收，都等我回复后再继续。整张成图放在关卡通过之后。
+```
+
+口令里写明了逐步停下和三道关卡，助手就会先问核心信息和草图，再搭结构。之后用自然语言描述需求即可。三种典型说法：
 
 > 用 zoyaplot-figure 做一张 190 mm 的方法图。我提供论文和手绘草图，先核对训练与推理关系，再搭可编辑骨架。
 
