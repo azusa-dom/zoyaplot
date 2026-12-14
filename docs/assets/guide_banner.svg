@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 150" role="img" aria-label="打开 zoyaplot 作图向导：一页看完启动口令、五种图型的重点和 Step 0 到 16 每一步怎么做">
+  <style>
+    text { font-family: Arial, Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
+  </style>
+  <rect x="1" y="1" width="1198" height="148" fill="#FFFFFF" stroke="#333333" stroke-width="2"/>
+  <rect x="1" y="1" width="14" height="148" fill="#0F4D92"/>
+  <text x="44" y="46" font-size="17" fill="#8C8C8C" letter-spacing="2">START HERE · 从这里开始</text>
+  <text x="44" y="92" font-size="40" font-weight="700" fill="#333333">作图向导</text>
+  <text x="222" y="90" font-size="20" fill="#333333">一页看完：启动口令 · 五种图型的重点 · Step 0–16 每步怎么做</text>
+  <text x="44" y="126" font-size="17" fill="#0F4D92">azusa-dom.github.io/zoyaplot</text>
+  <rect x="946" y="45" width="214" height="60" rx="3" fill="#0F4D92"/>
+  <text x="1053" y="84" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">打开教程 →</text>
+</svg>

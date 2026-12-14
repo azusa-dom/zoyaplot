@@ -2,38 +2,19 @@
 
 > Zoya 的科研作图工具包：一份设计令牌，贯穿 draw.io、Matplotlib 和 Inkscape，把科学内容做成可编辑、可追溯的论文图。
 
-你决定这张图要讲什么、选哪些真实素材、采用哪一版；AI 负责搭骨架、写绘图代码、打开实际成图检查，并整理交付文件。颜色、字号、线宽和版面都从 `tokens/zoya_tokens.json` 生成，改一处，三个软件同步。
-
-[作图向导](https://azusa-dom.github.io/zoyaplot/) · [从哪里开始](#从哪里开始) · [图廊](#图廊) · [快速开始](#快速开始) · [完整流程](#逐步说明) · [按图型怎么走](#按图型怎么走) · [设计令牌](#设计令牌) · [检查器](#自动检查器) · [常见问题](#常见问题) · [中文操作手册](docs/GUIDE_zh.md) · [AI Skill](skills/zoyaplot-figure/SKILL.md)
-
 <p align="center">
-  <img src="docs/assets/workflow.png" alt="zoyaplot 总览图。a：Step 0 + 16 的矩阵，列出每一步由作者还是 AI 动手、哪几步需要作者签字、使用的工具和留下的文件。b：按实际尺寸绘制的令牌颜色、字号、线宽和版面宽度，以及 build.py 编译出的文件。c：check.py 能判定的项目与留给作者验收的项目。" width="100%">
+  <a href="https://azusa-dom.github.io/zoyaplot/"><img src="docs/assets/guide_banner.svg" alt="打开 zoyaplot 作图向导：一页看完启动口令、五种图型的重点和 Step 0 到 16 每一步怎么做" width="100%"></a>
 </p>
 
-这张总览图用 zoyaplot 自己的毫米画布和令牌绘制（190 × 121 mm，源码 [`docs/assets/make_workflow.py`](docs/assets/make_workflow.py)），并通过了仓库自带的 `check.py`。**a** 把 Step 0 + 16 排成一张矩阵：每一步谁动手、哪几步要你签字（带编号的菱形是三道关卡）、用哪个工具、留下什么文件。**b** 按实际尺寸画出令牌里的颜色、字号和线宽，以及 `build.py` 编译出的文件。**c** 列出检查器能判定的项目和留给作者验收的项目。
+**三步开始**
 
-## 从哪里开始
+1. 打开 **[作图向导](https://azusa-dom.github.io/zoyaplot/)**，整套教程都在这一页上。
+2. 按页面第 1 节装好技能，把启动口令贴给你的 AI 助手。
+3. 助手每做完一步会停下，你回复 `pass`、`pass with notes: …` 或 `redo: …`。
 
-| 你想做的事 | 去哪里 | 要做什么 |
-|---|---|---|
-| 想被一步步带着做 | [作图向导](https://azusa-dom.github.io/zoyaplot/) | 选图型，复制启动口令，逐步推进 17 步 |
-| 先看成图长什么样 | [图廊](#图廊) | 五张示例图，每张附生成命令 |
-| 让 AI 助手按流程做一张图 | [接入 AI 助手](#接入-ai-助手) | 装插件，用一句话描述需求，每步回复 `pass` 或 `redo: …` |
-| 自己写脚本画数据面板 | [快速开始](#快速开始) | `plt.style.use("dist/zoya.mplstyle")`，用毫米定画布 |
-| 做密集的多面板大图 | [构件库与 recipe](#构件库与-recipe) | 从三份 recipe 里挑一份，换成自己的数据 |
-| 用代码画流程图或总览图 | [构件库与 recipe](#构件库与-recipe) | 从 `recipes/flowchart_strain.py` 起稿，用 `zoyaplot.flow` 的节点和连线 |
-| 用作者论文图的风格 | [recipes.md](skills/zoyaplot-figure/references/recipes.md) | 运行前加 `ZOYAPLOT_PROFILE=paper` |
-| 换成自己的配色和字号 | [recipes.md](skills/zoyaplot-figure/references/recipes.md) | 在 `~/.zoyaplot/profile/tokens.json` 里写要覆盖的键 |
-| 画方法框架图 | [按图型怎么走](#按图型怎么走) | draw.io 搭骨架，Inkscape 组装 |
-| 检查一张已有的 SVG / PDF | [自动检查器](#自动检查器) | `python scripts/check.py figure.svg figure.pdf` |
+你决定这张图要讲什么、选哪些真实素材、采用哪一版；AI 负责搭骨架、写绘图代码、打开实际成图检查，并整理交付文件。颜色、字号、线宽和版面都从 `tokens/zoya_tokens.json` 生成，改一处，三个软件同步。
 
-## 这个工具包解决什么问题
-
-论文图最常见的问题往往不在“不会画”，而在三个地方：同一篇论文里的图风格不一致，改一个颜色要在三个软件里各改一遍；AI 生成的图看起来像样，但箭头含义、数据来源或物理尺度经不起审稿人追问；最后交出去的只是一张 PNG，半年后返修时已经找不到源文件和当时的数据版本。
-
-zoyaplot 用三件东西应对这些问题。第一是一份设计令牌，编译出 Matplotlib 样式、draw.io 形状库、Inkscape 模板和色板，保证三端一致。第二是一条 Step 0 + 16 步的 AI 协作流程（以 Skill 形式提供），把科学判断留给作者，把重复劳动交给 AI，并在结构、数据、选版三处设置作者关卡。第三是一个 SVG/PDF 检查器，按令牌检查字号、线宽、颜色、字体嵌入和 panel 字母，并且如实报告它检查不了的东西。
-
-它适合医学影像、方法学和定量分析类论文的方法框架图、数据图、组合热图与图像面板。它不负责替你做统计分析，不生成患者图像，也不保证图“达到某期刊水平”：好看的图最终取决于真实数据、清楚的信息和你在 Inkscape 里的最后精修。
+[从哪里开始](#从哪里开始) · [图廊](#图廊) · [快速开始](#快速开始) · [流程总览](#流程总览) · [完整流程](#逐步说明) · [按图型怎么走](#按图型怎么走) · [设计令牌](#设计令牌) · [检查器](#自动检查器) · [常见问题](#常见问题) · [中文操作手册](docs/GUIDE_zh.md) · [AI Skill](skills/zoyaplot-figure/SKILL.md)
 
 ## 图廊
 
@@ -61,6 +42,37 @@ zoyaplot 用三件东西应对这些问题。第一是一份设计令牌，编�
 </table>
 
 这五张图都使用构造数据，只演示版式与令牌，不是科研结果；组合热图在图内用小字标明 illustrative。
+
+## 从哪里开始
+
+| 你想做的事 | 去哪里 | 要做什么 |
+|---|---|---|
+| 想被一步步带着做 | **[作图向导](https://azusa-dom.github.io/zoyaplot/)** | 一页教程：启动口令、图型重点、17 步每步怎么做 |
+| 先看成图长什么样 | [图廊](#图廊) | 五张示例图，每张附生成命令 |
+| 让 AI 助手按流程做一张图 | [接入 AI 助手](#接入-ai-助手) | 装插件，用一句话描述需求，每步回复 `pass` 或 `redo: …` |
+| 自己写脚本画数据面板 | [快速开始](#快速开始) | `plt.style.use("dist/zoya.mplstyle")`，用毫米定画布 |
+| 做密集的多面板大图 | [构件库与 recipe](#构件库与-recipe) | 从三份 recipe 里挑一份，换成自己的数据 |
+| 用代码画流程图或总览图 | [构件库与 recipe](#构件库与-recipe) | 从 `recipes/flowchart_strain.py` 起稿，用 `zoyaplot.flow` 的节点和连线 |
+| 用作者论文图的风格 | [recipes.md](skills/zoyaplot-figure/references/recipes.md) | 运行前加 `ZOYAPLOT_PROFILE=paper` |
+| 换成自己的配色和字号 | [recipes.md](skills/zoyaplot-figure/references/recipes.md) | 在 `~/.zoyaplot/profile/tokens.json` 里写要覆盖的键 |
+| 画方法框架图 | [按图型怎么走](#按图型怎么走) | draw.io 搭骨架，Inkscape 组装 |
+| 检查一张已有的 SVG / PDF | [自动检查器](#自动检查器) | `python scripts/check.py figure.svg figure.pdf` |
+
+## 流程总览
+
+<p align="center">
+  <img src="docs/assets/workflow.png" alt="zoyaplot 总览图。a：Step 0 + 16 的矩阵，列出每一步由作者还是 AI 动手、哪几步需要作者签字、使用的工具和留下的文件。b：按实际尺寸绘制的令牌颜色、字号、线宽和版面宽度，以及 build.py 编译出的文件。c：check.py 能判定的项目与留给作者验收的项目。" width="100%">
+</p>
+
+这张总览图用 zoyaplot 自己的毫米画布和令牌绘制（190 × 121 mm，源码 [`docs/assets/make_workflow.py`](docs/assets/make_workflow.py)），并通过了仓库自带的 `check.py`。**a** 把 Step 0 + 16 排成一张矩阵：每一步谁动手、哪几步要你签字（带编号的菱形是三道关卡）、用哪个工具、留下什么文件。**b** 按实际尺寸画出令牌里的颜色、字号和线宽，以及 `build.py` 编译出的文件。**c** 列出检查器能判定的项目和留给作者验收的项目。
+
+## 这个工具包解决什么问题
+
+论文图最常见的问题往往不在“不会画”，而在三个地方：同一篇论文里的图风格不一致，改一个颜色要在三个软件里各改一遍；AI 生成的图看起来像样，但箭头含义、数据来源或物理尺度经不起审稿人追问；最后交出去的只是一张 PNG，半年后返修时已经找不到源文件和当时的数据版本。
+
+zoyaplot 用三件东西应对这些问题。第一是一份设计令牌，编译出 Matplotlib 样式、draw.io 形状库、Inkscape 模板和色板，保证三端一致。第二是一条 Step 0 + 16 步的 AI 协作流程（以 Skill 形式提供），把科学判断留给作者，把重复劳动交给 AI，并在结构、数据、选版三处设置作者关卡。第三是一个 SVG/PDF 检查器，按令牌检查字号、线宽、颜色、字体嵌入和 panel 字母，并且如实报告它检查不了的东西。
+
+它适合医学影像、方法学和定量分析类论文的方法框架图、数据图、组合热图与图像面板。它不负责替你做统计分析，不生成患者图像，也不保证图“达到某期刊水平”：好看的图最终取决于真实数据、清楚的信息和你在 Inkscape 里的最后精修。
 
 ## 快速开始
 
