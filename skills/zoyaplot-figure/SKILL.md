@@ -1,6 +1,6 @@
 ---
 name: zoyaplot-figure
-description: Guide an author through editable scientific figures using one design-token system across draw.io, Matplotlib and Inkscape. Use for new paper figures, method diagrams, data panels, calibrated image panels, redesign and preflight. Optional Marsilea supports aligned composite heatmaps. Preserve author-led decisions, sketches and sign-off.
+description: Guide an author through editable scientific figures using one design-token system across draw.io, Matplotlib and Inkscape. Use for new paper figures, method diagrams, data panels, calibrated image panels, redesign and preflight. Optional Marsilea supports aligned composite heatmaps. Preserve author-led decisions, sketches and sign-off. Triggers on any request to make, draw or revise a figure with zoyaplot, in Chinese or English (用 zoyaplot 做图, 画流程图, 论文图); one sentence is enough to start.
 ---
 
 # zoyaplot-figure
@@ -11,7 +11,11 @@ description: Guide an author through editable scientific figures using one desig
 
 ## 协作方式
 
-作者只给一句话需求（例如“做个流程图介绍某个主题”）时也从 Step 1 开始：先问核心信息、读者和草图，拿到回复后再动手。每一步简短说明目标、已准备好的文件、作者要做什么、怎样算完成。已有信息直接沿用，不重复提问。不相关的检查项写“不适用 + 原因”，不要求作者为不存在的数据或图像补材料。
+被调用就走正式流程，作者一句话即可启动，不需要在口令里重复规则：从 Step 1 开始（本课题还没冻结样式时先做 Step 0），先问核心信息、读者和草图，拿到回复后再动手；到 👤 步骤停下，三道关卡和签收等作者回复；图型由助手从需求判断并读对应参考；图内文字默认英文；每版另存 `versions/vNN`。
+
+作者明确说“快速出一版”或“先看个样子”时走快速草稿：从最接近的 recipe 起稿，用构件按毫米排版，文字检查清零并打开 PNG 自查后交付，同时列出跳过了哪些作者确认。快速草稿只标为草稿，之后可以从任意一步接回正式流程。
+
+每一步简短说明目标、已准备好的文件、作者要做什么、怎样算完成。已有信息直接沿用，不重复提问。不相关的检查项写“不适用 + 原因”，不要求作者为不存在的数据或图像补材料。
 
 ```text
 ── Step N/16 · 步骤名 · 👤 作者 / 🤖 助手 ──

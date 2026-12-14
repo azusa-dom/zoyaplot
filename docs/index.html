@@ -79,25 +79,17 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 <body>
 <header><div class="wrap">
   <div class="top"><h1>zoyaplot 作图向导<small>FIGURE GUIDE · STEP 0 + 16</small></h1><a href="https://github.com/azusa-dom/zoyaplot">GitHub 仓库</a></div>
-  <p>这一页把正式流程全部摊开：怎样启动，五种图型各自的重点，以及 Step 0 到 16 每一步你要准备什么、会拿到什么、该怎么回复。</p>
+  <p>这一页把正式流程全部摊开：三步启动，五种图型各自的重点，以及 Step 0 到 16 每一步你要准备什么、会拿到什么、该怎么回复。</p>
 </div></header>
 <nav><div class="wrap"><a href="#start"><b>1</b> 三步启动</a><a href="#types"><b>2</b> 按图型</a><a href="#steps"><b>3</b> 十七步</a><a href="#gallery"><b>4</b> 成图</a></div></nav>
 
 <section id="start"><div class="wrap">
-  <h2 class="big"><i>1</i>三步启动<small>装技能 → 贴口令 → 每步回复</small></h2>
+  <h2 class="big"><i>1</i>三步启动<small>装技能 → 说一句话 → 每步回复</small></h2>
   <div class="three">
     <div class="col"><h3><i>1</i>装技能</h3><p>在 Claude Code 里输入这两行，只需一次。</p>
       <div class="code "><button class="cp" type="button" data-copy>复制</button><pre>/plugin marketplace add azusa-dom/zoyaplot</pre></div><div style="height:8px"></div><div class="code "><button class="cp" type="button" data-copy>复制</button><pre>/plugin install zoyaplot@zoyaplot</pre></div>
-      <p style="margin-top:10px">Codex 或其他助手：让它读到整个仓库，口令第一句改成“先完整阅读 skills/zoyaplot-figure/SKILL.md 和它引用的 references/”。</p></div>
-    <div class="col"><h3><i>2</i>贴启动口令</h3><p>改掉图宽、图型和核心信息，再从下面“按图型”挑一句加在后面。</p><div class="code "><button class="cp" type="button" data-copy>复制</button><pre>用 zoyaplot-figure 技能做一张 190 mm 宽的方法框架图。
-
-核心信息：……
-
-走 Step 0 + 16 的正式流程，从 Step 0 开始。每一步用技能里的固定格式写清目标、已准备、需要我做什么、完成标准，然后停下，等我回复 pass / pass with notes / redo。
-
-三道关卡（Step 6 结构、Step 8 数据、Step 11 选版）和 Step 16 签收，都等我回复后再继续。整张成图放在关卡通过之后。
-
-图内文字用英文。每一版另存到 versions/vNN。</pre></div></div>
+      <p style="margin-top:10px">Codex 或其他助手：让它在克隆下来的仓库目录里工作，仓库根目录的 AGENTS.md 会让它按同一套流程走。</p></div>
+    <div class="col"><h3><i>2</i>说一句话</h3><p>就这一句。走哪些步骤、在哪里停下等你、这种图该读哪份参考，都写在技能里。</p><div class="code "><button class="cp" type="button" data-copy>复制</button><pre>用 zoyaplot-figure 做一张心肌应变的流程图。</pre></div><p style="margin-top:12px">可以顺手带上图宽（90 / 140 / 190 mm）、读者要记住的一句话、已有的草图或数据路径，都是可选的。只想先看个样子，换一种说法，助手会直接从 recipe 出一张草稿，并列出跳过了哪些确认：</p><div class="code "><button class="cp" type="button" data-copy>复制</button><pre>用 zoyaplot-figure 快速出一版心肌应变的流程图。</pre></div></div>
     <div class="col"><h3><i>3</i>每一步这样回复</h3>
       <dl><dt>pass</dt><dd>这一步通过，进入下一步。</dd><dt>pass with notes: …</dt><dd>通过，同时记下要带到后面的修改。</dd><dt>redo: …</dt><dd>这一步重做，写明哪里要改。</dd></dl>
       <p style="margin-top:10px">想自己写脚本，直接跑一份 recipe 再改：</p><div class="code "><button class="cp" type="button" data-copy>复制</button><pre>git clone https://github.com/azusa-dom/zoyaplot.git
@@ -112,7 +104,7 @@ python scripts/check.py recipes/out/flowchart_strain.svg --panel-labels a,b,c</p
 
 <section id="types"><div class="wrap">
   <h2><i>2</i>按图型<small>同一条主线，重点步骤不同</small></h2>
-  <table class="types"><thead><tr><th>图型</th><th>重点步骤</th><th>助手会读（references/）</th><th>加进口令的一句</th></tr></thead><tbody><tr><td><b>方法 / 流程图</b></td><td class="c">1 · 5 · 6</td><td><code>method-diagrams.md</code></td><td class="say"><button class="cp" type="button" data-copy>复制</button><span>这是方法图：先把输入输出、训练与推理、参考量与估计量的关系列成清单给我确认，再搭骨架。纯代码出图时从 recipes/flowchart_strain.py 起稿。</span></td></tr><tr><td><b>数据图</b></td><td class="c">7 · 8</td><td><code>design-craft.md · recipes.md</code></td><td class="say"><button class="cp" type="button" data-copy>复制</button><span>这是数据图：多面板时从最接近的 recipe 起稿，save() 的文字检查清零后再给我看。</span></td></tr><tr><td><b>组合热图</b></td><td class="c">7</td><td><code>composite-panels.md</code></td><td class="say"><button class="cp" type="button" data-copy>复制</button><span>这是组合热图：第 7 步用 Marsilea，行列顺序固定，色标范围和中心写明。</span></td></tr><tr><td><b>医学图像面板</b></td><td class="c">3 · 8 · 12</td><td><code>image-panels.md</code></td><td class="say"><button class="cp" type="button" data-copy>复制</button><span>这是图像面板：只用我提供的真实图像，组图前核对物理尺度、时相和显示窗宽。</span></td></tr><tr><td><b>修改旧图</b></td><td class="c">2 · 9 · 10</td><td><code>visual-review.md</code></td><td class="say"><button class="cp" type="button" data-copy>复制</button><span>这是旧图修改：先让我说明哪些可以换、哪些必须保留，之后只改我点名的对象。</span></td></tr></tbody></table>
+  <table class="types"><thead><tr><th>图型</th><th>重点步骤</th><th>助手会读（references/）</th><th>想更稳，可以补一句（可选）</th></tr></thead><tbody><tr><td><b>方法 / 流程图</b></td><td class="c">1 · 5 · 6</td><td><code>method-diagrams.md</code></td><td class="say"><button class="cp" type="button" data-copy>复制</button><span>这是方法图：先把输入输出、训练与推理、参考量与估计量的关系列成清单给我确认，再搭骨架。纯代码出图时从 recipes/flowchart_strain.py 起稿。</span></td></tr><tr><td><b>数据图</b></td><td class="c">7 · 8</td><td><code>design-craft.md · recipes.md</code></td><td class="say"><button class="cp" type="button" data-copy>复制</button><span>这是数据图：多面板时从最接近的 recipe 起稿，save() 的文字检查清零后再给我看。</span></td></tr><tr><td><b>组合热图</b></td><td class="c">7</td><td><code>composite-panels.md</code></td><td class="say"><button class="cp" type="button" data-copy>复制</button><span>这是组合热图：第 7 步用 Marsilea，行列顺序固定，色标范围和中心写明。</span></td></tr><tr><td><b>医学图像面板</b></td><td class="c">3 · 8 · 12</td><td><code>image-panels.md</code></td><td class="say"><button class="cp" type="button" data-copy>复制</button><span>这是图像面板：只用我提供的真实图像，组图前核对物理尺度、时相和显示窗宽。</span></td></tr><tr><td><b>修改旧图</b></td><td class="c">2 · 9 · 10</td><td><code>visual-review.md</code></td><td class="say"><button class="cp" type="button" data-copy>复制</button><span>这是旧图修改：先让我说明哪些可以换、哪些必须保留，之后只改我点名的对象。</span></td></tr></tbody></table>
 </div></section>
 
 <section id="steps"><div class="wrap">
