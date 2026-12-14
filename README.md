@@ -4,13 +4,25 @@
 
 你决定这张图要讲什么、选哪些真实素材、采用哪一版；AI 负责搭骨架、写绘图代码、打开实际成图检查，并整理交付文件。颜色、字号、线宽和版面都从 `tokens/zoya_tokens.json` 生成，改一处，三个软件同步。
 
-[快速开始](#快速开始) · [完整流程](#逐步说明) · [按图型怎么走](#按图型怎么走) · [设计令牌](#设计令牌) · [检查器](#自动检查器) · [常见问题](#常见问题) · [中文操作手册](docs/GUIDE_zh.md) · [AI Skill](skills/zoyaplot-figure/SKILL.md)
+[从哪里开始](#从哪里开始) · [图廊](#图廊) · [快速开始](#快速开始) · [完整流程](#逐步说明) · [按图型怎么走](#按图型怎么走) · [设计令牌](#设计令牌) · [检查器](#自动检查器) · [常见问题](#常见问题) · [中文操作手册](docs/GUIDE_zh.md) · [AI Skill](skills/zoyaplot-figure/SKILL.md)
 
 <p align="center">
-  <img src="docs/assets/workflow.svg" alt="zoyaplot 工作流：Step 0 设计令牌，1–4 讲清楚，5–6 搭结构，7–8 放结果，9–11 看图改图，12–14 组装精修，15–16 检查签收；作者与 AI 分两条泳道，三道作者关卡分别审结构、数据和版本" width="100%">
+  <img src="docs/assets/workflow.png" alt="zoyaplot 总览图。a：Step 0 + 16 的矩阵，列出每一步由作者还是 AI 动手、哪几步需要作者签字、使用的工具和留下的文件。b：按实际尺寸绘制的令牌颜色、字号、线宽和版面宽度，以及 build.py 编译出的文件。c：check.py 能判定的项目与留给作者验收的项目。" width="100%">
 </p>
 
-上面这张图本身就用 zoyaplot 的令牌配色绘制，源码在 [`docs/assets/make_workflow.py`](docs/assets/make_workflow.py)。上方泳道是你做的事，下方是 AI 做的事；三个菱形是必须由你点头才能继续的关卡，红色虚线表示自动检查发现问题后回到第 13 步手工修改。
+这张总览图用 zoyaplot 自己的毫米画布和令牌绘制（190 × 121 mm，源码 [`docs/assets/make_workflow.py`](docs/assets/make_workflow.py)），并通过了仓库自带的 `check.py`。**a** 把 Step 0 + 16 排成一张矩阵：每一步谁动手、哪几步要你签字（带编号的菱形是三道关卡）、用哪个工具、留下什么文件。**b** 按实际尺寸画出令牌里的颜色、字号和线宽，以及 `build.py` 编译出的文件。**c** 列出检查器能判定的项目和留给作者验收的项目。
+
+## 从哪里开始
+
+| 你想做的事 | 去哪里 | 要做什么 |
+|---|---|---|
+| 先看成图长什么样 | [图廊](#图廊) | 四张示例图，每张附生成命令 |
+| 让 AI 助手按流程做一张图 | [接入 AI 助手](#接入-ai-助手) | 装插件，用一句话描述需求，每步回复 `pass` 或 `redo: …` |
+| 自己写脚本画数据面板 | [快速开始](#快速开始) | `plt.style.use("dist/zoya.mplstyle")`，用毫米定画布 |
+| 做密集的多面板大图 | [构件库与 recipe](#构件库与-recipe) | 从两份 recipe 里挑一份，换成自己的数据 |
+| 换成自己的配色和字号 | [recipes.md](skills/zoyaplot-figure/references/recipes.md) | 在 `~/.zoyaplot/profile/tokens.json` 里写要覆盖的键 |
+| 画方法框架图 | [按图型怎么走](#按图型怎么走) | draw.io 搭骨架，Inkscape 组装 |
+| 检查一张已有的 SVG / PDF | [自动检查器](#自动检查器) | `python scripts/check.py figure.svg figure.pdf` |
 
 ## 这个工具包解决什么问题
 
@@ -20,7 +32,15 @@ zoyaplot 用三件东西应对这些问题。第一是一份设计令牌，编�
 
 它适合医学影像、方法学和定量分析类论文的方法框架图、数据图、组合热图与图像面板。它不负责替你做统计分析，不生成患者图像，也不保证图“达到某期刊水平”：好看的图最终取决于真实数据、清楚的信息和你在 Inkscape 里的最后精修。
 
-## 示例输出
+## 图廊
+
+<p align="center"><img src="docs/assets/recipes/image_tiles_and_scale.png" alt="密集多面板示例：成组的图像块带标签、比例尺、放大框和着色叠加，各面板共享表头里的色标" width="100%"></p>
+
+**图像块与共享色标**（190 mm 宽）· 毫米画布 `Fig` 加图像块标注构件，保存时自动检查小字、出界和文字重叠。`python recipes/image_tiles_and_scale.py`
+
+<p align="center"><img src="docs/assets/recipes/small_multiples_and_table.png" alt="密集多面板示例：一排小多图曲线带直接标注和双向箭头，下方是按列对齐的指标表" width="100%"></p>
+
+**小多图与对齐的指标表**（190 mm 宽）· 曲线直接标注，指标表的列与上方面板逐列对齐。`python recipes/small_multiples_and_table.py`
 
 <table>
 <tr>
@@ -33,7 +53,7 @@ zoyaplot 用三件东西应对这些问题。第一是一份设计令牌，编�
 </tr>
 </table>
 
-两张示例都使用构造数据，只演示版式与令牌，不是科研结果；组合热图在图内用小字标明 illustrative。
+这四张图都使用构造数据，只演示版式与令牌，不是科研结果；组合热图在图内用小字标明 illustrative。
 
 ## 快速开始
 
@@ -56,7 +76,7 @@ python scripts/specimen.py               # 生成 dist/specimen_A4.pdf 打印样
 ```bash
 python examples/example_panels.py
 python scripts/check.py examples/out/example.svg examples/out/example.pdf --panel-labels a,b
-python -m unittest discover -s tests      # 19 项回归测试
+python -m unittest discover -s tests      # 25 项回归测试
 ```
 
 正常时检查器输出全为 `PASS`，退出码 0（输出样例见[自动检查器](#自动检查器)）。
@@ -88,9 +108,7 @@ python recipes/image_tiles_and_scale.py
 python recipes/small_multiples_and_table.py
 ```
 
-| | |
-|---|---|
-| ![image tiles and scale](docs/assets/recipes/image_tiles_and_scale.png) | ![small multiples and table](docs/assets/recipes/small_multiples_and_table.png) |
+两份 recipe 的成图在上方[图廊](#图廊)。
 
 想保留自己的配色、字号和 rcParams 而不改仓库，可以在 `~/.zoyaplot/profile/tokens.json` 里只写要覆盖的键；构件清单和 profile 规则见 [recipes.md](skills/zoyaplot-figure/references/recipes.md)。
 
@@ -292,7 +310,7 @@ F3_name/
 
 **组合热图示例报 Marsilea 未安装？** 先运行 `pip install -r requirements-composite.txt`。Marsilea 是可选依赖，不装也不影响其他功能。
 
-**想改流程图？** 编辑 `docs/assets/make_workflow.py` 后运行 `python docs/assets/make_workflow.py`，它从 tokens 读取配色并重新生成 `workflow.svg`。
+**想改流程图？** 编辑 `docs/assets/make_workflow.py` 后运行 `python docs/assets/make_workflow.py`，它从 tokens 读取配色并重新生成 `workflow.png`、`workflow.svg` 和 `workflow.pdf`，并在终端报告文字检查结果。
 
 ## 扩展与来源
 
