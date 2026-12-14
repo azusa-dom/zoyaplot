@@ -16,6 +16,8 @@ os.environ['ZOYAPLOT_PROFILE'] = 'none'
 import zoyaplot  # noqa: E402
 from zoyaplot import Fig, Theme, metric_table  # noqa: E402
 from zoyaplot.theme import load_tokens  # noqa: E402
+import importlib  # noqa: E402
+theme_mod = importlib.import_module("zoyaplot.theme")
 
 
 class ProfileTests(unittest.TestCase):
@@ -72,3 +74,54 @@ class CanvasTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class BundledProfileTests(unittest.TestCase):
+    def test_profile_named_in_env_resolves_to_the_shipped_directory(self):
+        with patch.dict(os.environ, {'ZOYAPLOT_PROFILE': 'paper'}):
+            self.assertEqual(theme_mod.profile_dir(), ROOT / 'profiles' / 'paper')
+            t = theme_mod.Theme(theme_mod.load_tokens())
+        self.assertEqual(t.K, '#000000')
+        self.assertIn('ecc', t.tokens['color']['cmaps'])
+
+    def test_cjk_fallback_is_an_installed_font_or_none(self):
+        from matplotlib import font_manager
+        have = {f.name for f in font_manager.fontManager.ttflist}
+        self.assertIsNone(theme_mod.cjk_font(['No Such Font 12345']))
+        picked = theme_mod.cjk_font(theme_mod.load_tokens()['type']['family_cjk'])
+        self.assertTrue(picked is None or picked in have)
+
+
+class FlowTests(unittest.TestCase):
+    def setUp(self):
+        from zoyaplot import Fig
+        self.F = Fig(120, 40)
+
+    def tearDown(self):
+        import matplotlib.pyplot as plt
+        plt.close('all')
+
+    def test_columns_fill_the_span_with_equal_gaps(self):
+        from zoyaplot import cols
+        xs = cols(10, 110, 4, gap=4)
+        self.assertEqual(len(xs), 4)
+        self.assertAlmostEqual(xs[0][0], 10)
+        self.assertAlmostEqual(xs[-1][0] + xs[-1][1], 110)
+        self.assertAlmostEqual(xs[1][0] - (xs[0][0] + xs[0][1]), 4)
+
+    def test_node_anchors_are_edge_midpoints_and_links_join_them(self):
+        from zoyaplot import node, link
+        a = node(self.F, 10, 8, 30, 20, 'One', ['first line'], num=1)
+        b = node(self.F, 50, 8, 30, 20, 'Two', ['first line'], num=2)
+        self.assertEqual((a.r, b.l, a.t, a.b), ((40, 18), (50, 18), (25, 8), (25, 28)))
+        arrow = link(self.F, a.r, b.l)
+        self.assertEqual(tuple(arrow.xy), (50, 18))
+        self.assertEqual(self.F.check(), [])
+
+    def test_dot_matrix_draws_one_mark_per_entry_and_returns_its_bottom(self):
+        from zoyaplot import dot_matrix
+        before = len(self.F.o.lines)
+        y = dot_matrix(self.F, 5, 115, 10, 4, ['row one', 'row two'], [(90, 'x'), (105, 'y')], [{0: 'full'}, {0: 'open', 1: 'full'}])
+        self.assertEqual(y, 18)
+        marks = [l for l in self.F.o.lines[before:] if l.get_marker() == 'o']
+        self.assertEqual(len(marks), 3)

@@ -1,13 +1,18 @@
 """Active style: repo tokens, overridden by a personal profile when one is present.
 
 Lookup order for the profile directory (it must contain tokens.json):
-  1. $ZOYAPLOT_PROFILE   ("none" disables any profile)
+  1. $ZOYAPLOT_PROFILE   a directory, or the name of a profile shipped in profiles/ (e.g. "paper");
+                         "none" disables any profile
   2. ~/.zoyaplot/profile
   3. no profile: tokens/zoya_tokens.json as shipped
 A profile's tokens.json is merged key by key over the shipped tokens. Extra keys it may set:
   base_style  false = start from Matplotlib defaults instead of dist/zoya.mplstyle
   rc          Matplotlib rcParams applied last
   color.cmaps named colour maps, each a list of hex stops or [position, hex] pairs
+
+Chinese, Japanese and Korean text: the first installed font in tokens type.family_cjk is added as a
+glyph fallback behind the Latin family, so Latin text stays in Arial and CJK text gets a standard
+sans (Noto Sans CJK / Source Han Sans, then the platform's system font).
 """
 import json
 import os
@@ -24,7 +29,7 @@ def profile_dir():
     env = os.environ.get("ZOYAPLOT_PROFILE")
     if env == "none":
         return None
-    for d in ([Path(env).expanduser()] if env else []) + [Path.home() / ".zoyaplot" / "profile"]:
+    for d in ([Path(env).expanduser(), ROOT / "profiles" / env] if env else []) + [Path.home() / ".zoyaplot" / "profile"]:
         if (d / "tokens.json").is_file():
             return d
     return None
@@ -50,6 +55,13 @@ def blend(c0, c1, f):
     """Colour a fraction f of the way from c0 to c1."""
     a, b = (mpl.colors.to_rgba_array(c)[0, :3] for c in (c0, c1))
     return to_hex(a + (b - a) * f)
+
+
+def cjk_font(names):
+    """First of `names` that Matplotlib can find, or None."""
+    from matplotlib import font_manager
+    have = {f.name for f in font_manager.fontManager.ttflist}
+    return next((n for n in names if n in have), None)
 
 
 class Theme:
@@ -79,6 +91,10 @@ class Theme:
         if self.tokens.get("base_style", True):
             plt.style.use(str(ROOT / "dist/zoya.mplstyle"))
         mpl.rcParams.update({"pdf.fonttype": 42, "svg.fonttype": "none", **self.tokens.get("rc", {})})
+        self.cjk = cjk_font(self.tokens["type"].get("family_cjk", []))
+        if self.cjk:
+            fam = mpl.rcParams["font.family"]
+            mpl.rcParams["font.family"] = [f for f in fam if f != self.cjk] + [self.cjk]
         return self
 
 

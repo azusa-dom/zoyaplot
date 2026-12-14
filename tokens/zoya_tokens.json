@@ -81,6 +81,7 @@
       "Arial",
       "Helvetica"
     ],
+    "family_cjk": ["Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Source Han Sans CN", "PingFang SC", "Hiragino Sans GB", "Heiti SC", "STHeiti", "Microsoft YaHei", "SimHei"],
     "size_pt": {
       "panel": 8,
       "title": 7,
