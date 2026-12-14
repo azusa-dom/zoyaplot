@@ -26,11 +26,15 @@ section { padding: 30px 0 6px; }
 h2 { font-size: 19px; font-weight: 700; display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
 h2 i { font-style: normal; font-weight: 700; color: var(--navy); }
 h2 small { font-size: 13px; font-weight: 400; color: var(--grey); }
+h2.big { font-size: 28px; } h2.big small { font-size: 15px; }
 figure { margin: 0; } figure img { width: 100%; display: block; border: 1px solid var(--rule); }
 figcaption { font-size: 13px; color: var(--grey); margin-top: 6px; }
-.three { display: grid; grid-template-columns: 1.15fr 1.55fr 1.3fr; gap: 18px; align-items: start; }
-.col h3 { margin: 0 0 6px; font-size: 15px; } .col h3 i { font-style: normal; color: var(--navy); margin-right: 6px; }
-.col p { font-size: 14px; margin-bottom: 8px; }
+.three { border-top: 2px solid var(--k); }
+.col { position: relative; padding: 24px 0 24px 112px; border-bottom: 1px solid var(--rule); }
+.col h3 { margin: 0 0 8px; font-size: 26px; line-height: 1.25; } .col h3 i { position: absolute; left: 4px; top: 12px; font: 700 84px/1 Arial, Helvetica, sans-serif; color: var(--navy); }
+.col p { font-size: 16.5px; margin-bottom: 10px; max-width: 46em; }
+.col .code { max-width: 860px; } .col .code pre { font-size: 14.5px; }
+.col dl { font-size: 16.5px; } .col dt { font-size: 16px; font-weight: 700; margin-top: 8px; }
 .code { position: relative; border: 1px solid var(--rule); border-left: 3px solid var(--navy); background: #fff; }
 .code pre { margin: 0; padding: 12px 62px 12px 14px; white-space: pre-wrap; word-break: break-word; font: 13px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, "PingFang SC", monospace; }
 .code .cp { position: absolute; top: 8px; right: 8px; }
@@ -56,11 +60,12 @@ td.say { width: 27%; } td.say span { display: block; font-size: 13px; color: var
 td.say { position: relative; } td.say .cp { position: absolute; top: 8px; right: 6px; }
 .legend { display: flex; gap: 18px; font-size: 13px; margin-bottom: 10px; flex-wrap: wrap; align-items: center; }
 .gal { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.gal figure:first-child { grid-column: 1 / -1; }
+.gal figure.wide { grid-column: 1 / -1; }
 footer { margin-top: 34px; border-top: 1px solid var(--k); padding: 14px 0 30px; font-size: 13px; color: var(--grey); }
 footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 @media (max-width: 900px) {
-  .three, .gal { grid-template-columns: 1fr; }
+  .gal { grid-template-columns: 1fr; }
+  .col { padding-left: 64px; } .col h3 i { font-size: 52px; top: 20px; } .col h3 { font-size: 22px; }
   .steps thead { display: none; }
   .steps tr { display: block; border-bottom: 1px solid var(--k); padding: 6px 0; }
   .steps td { display: block; border: 0; padding: 3px 10px; width: auto !important; text-align: left !important; }
@@ -76,20 +81,15 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   <div class="top"><h1>zoyaplot 作图向导<small>FIGURE GUIDE · STEP 0 + 16</small></h1><a href="https://github.com/azusa-dom/zoyaplot">GitHub 仓库</a></div>
   <p>这一页把正式流程全部摊开：怎样启动，五种图型各自的重点，以及 Step 0 到 16 每一步你要准备什么、会拿到什么、该怎么回复。</p>
 </div></header>
-<nav><div class="wrap"><a href="#start"><b>1</b> 启动</a><a href="#types"><b>2</b> 按图型</a><a href="#steps"><b>3</b> 十七步</a><a href="#gallery"><b>4</b> 成图</a></div></nav>
-
-<section><div class="wrap">
-  <figure><img src="assets/workflow.png" alt="zoyaplot 总览图：Step 0 + 16 的矩阵、令牌与编译产物、检查器覆盖范围">
-  <figcaption>总览：a 每一步谁动手、哪几步要作者签字、用哪个工具、留下什么文件；b 令牌与编译出的文件；c 检查器能判定的项目。</figcaption></figure>
-</div></section>
+<nav><div class="wrap"><a href="#start"><b>1</b> 三步启动</a><a href="#types"><b>2</b> 按图型</a><a href="#steps"><b>3</b> 十七步</a><a href="#gallery"><b>4</b> 成图</a></div></nav>
 
 <section id="start"><div class="wrap">
-  <h2><i>1</i>启动<small>三件事</small></h2>
+  <h2 class="big"><i>1</i>三步启动<small>装技能 → 贴口令 → 每步回复</small></h2>
   <div class="three">
-    <div class="col"><h3><i>①</i>装技能</h3><p>在 Claude Code 里输入这两行，只需一次。</p>
+    <div class="col"><h3><i>1</i>装技能</h3><p>在 Claude Code 里输入这两行，只需一次。</p>
       <div class="code "><button class="cp" type="button" data-copy>复制</button><pre>/plugin marketplace add azusa-dom/zoyaplot</pre></div><div style="height:8px"></div><div class="code "><button class="cp" type="button" data-copy>复制</button><pre>/plugin install zoyaplot@zoyaplot</pre></div>
       <p style="margin-top:10px">Codex 或其他助手：让它读到整个仓库，口令第一句改成“先完整阅读 skills/zoyaplot-figure/SKILL.md 和它引用的 references/”。</p></div>
-    <div class="col"><h3><i>②</i>贴启动口令</h3><p>改掉图宽、图型和核心信息，再从第 2 节挑一句图型说明加在后面。</p><div class="code "><button class="cp" type="button" data-copy>复制</button><pre>用 zoyaplot-figure 技能做一张 190 mm 宽的方法框架图。
+    <div class="col"><h3><i>2</i>贴启动口令</h3><p>改掉图宽、图型和核心信息，再从下面“按图型”挑一句加在后面。</p><div class="code "><button class="cp" type="button" data-copy>复制</button><pre>用 zoyaplot-figure 技能做一张 190 mm 宽的方法框架图。
 
 核心信息：……
 
@@ -98,7 +98,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 三道关卡（Step 6 结构、Step 8 数据、Step 11 选版）和 Step 16 签收，都等我回复后再继续。整张成图放在关卡通过之后。
 
 图内文字用英文。每一版另存到 versions/vNN。</pre></div></div>
-    <div class="col"><h3><i>③</i>每一步这样回复</h3>
+    <div class="col"><h3><i>3</i>每一步这样回复</h3>
       <dl><dt>pass</dt><dd>这一步通过，进入下一步。</dd><dt>pass with notes: …</dt><dd>通过，同时记下要带到后面的修改。</dd><dt>redo: …</dt><dd>这一步重做，写明哪里要改。</dd></dl>
       <p style="margin-top:10px">想自己写脚本，直接跑一份 recipe 再改：</p><div class="code "><button class="cp" type="button" data-copy>复制</button><pre>git clone https://github.com/azusa-dom/zoyaplot.git
 cd zoyaplot
@@ -147,9 +147,11 @@ python scripts/check.py recipes/out/flowchart_strain.svg --panel-labels a,b,c</p
 </div></section>
 
 <section id="gallery"><div class="wrap">
-  <h2><i>4</i>成图<small>三份 recipe 的输出，内容均为构造</small></h2>
+  <h2><i>4</i>成图<small>流程总览和三份 recipe 的输出，内容均为构造</small></h2>
   <div class="gal">
-    <figure><img src="assets/recipes/flowchart_strain.png" alt="流程图示例：从电影 CMR 到心肌应变" loading="lazy"><figcaption>流程图 · <code>python recipes/flowchart_strain.py</code></figcaption></figure>
+    <figure class="wide"><img src="assets/workflow.png" alt="zoyaplot 总览图：Step 0 + 16 的矩阵、令牌与编译产物、检查器覆盖范围">
+  <figcaption>总览：a 每一步谁动手、哪几步要作者签字、用哪个工具、留下什么文件；b 令牌与编译出的文件；c 检查器能判定的项目。</figcaption></figure>
+    <figure class="wide"><img src="assets/recipes/flowchart_strain.png" alt="流程图示例：从电影 CMR 到心肌应变" loading="lazy"><figcaption>流程图 · <code>python recipes/flowchart_strain.py</code></figcaption></figure>
     <figure><img src="assets/recipes/image_tiles_and_scale.png" alt="图像块与共享色标示例" loading="lazy"><figcaption>图像块与共享色标 · <code>python recipes/image_tiles_and_scale.py</code></figcaption></figure>
     <figure><img src="assets/recipes/small_multiples_and_table.png" alt="小多图与指标表示例" loading="lazy"><figcaption>小多图与指标表 · <code>python recipes/small_multiples_and_table.py</code></figcaption></figure>
   </div>
