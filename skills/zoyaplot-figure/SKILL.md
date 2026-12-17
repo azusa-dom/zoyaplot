@@ -7,9 +7,11 @@ description: Guide an author through editable scientific figures using one desig
 
 把作者想表达的科学信息变成可追溯、可编辑的论文图。保留 Step 0 + 16 步主线；新增能力在需要的步骤内启用，不另开一套流程。👤 表示作者操作或判断，🔒 表示作者确认后才能继续；不代替作者完成这些步骤。
 
-仓库根目录中的 `tokens/zoya_tokens.json` 是样式唯一来源，`scripts/build.py` 生成 `dist/`。本技能的 `references/` 随整个技能目录一起保留；不能只复制这个文件。运行脚本时使用仓库根目录和该项目的 Python 环境。
+样式来自 `tokens/zoya_tokens.json` 与当前 profile 的令牌，`scripts/build.py` 生成 `dist/`。本技能的 `references/` 随整个技能目录一起保留；不能只复制这个文件。运行脚本时使用仓库根目录和该项目的 Python 环境。
 
 ## 协作方式
+
+**人和 AI 必须一起做。** 先读 [中文协作实战](../../docs/COAUTHOR_zh.md) 或 [English guide](../../docs/COAUTHOR_en.md)。作者决定证据、主次、比较、图面风格与授权；助手负责可复现地生成和核对，不代替作者拍板。**每次出新图或修改稿后**，给实际渲染及可编辑源；需要选版时把新旧版本同宽对比，在 600/660/800 px 查看字号、密度和留白。等作者确认或给有对象的返工意见再推进，不把“脚本通过”“自己看过”或无回复当作终稿签收。没人确认时，保留“草稿/待作者审核”。任何版式修改都不能擅改数据、单位、轴限、色标、引用或科学关系。
 
 被调用就走正式流程，作者一句话即可启动，不需要在口令里重复规则：从 Step 1 开始（本课题还没冻结样式时先做 Step 0），先问核心信息、读者和草图，拿到回复后再动手；到 👤 步骤停下，三道关卡和签收等作者回复；图型由助手从需求判断并读对应参考；图内文字默认英文；每版另存 `versions/vNN`。
 
@@ -30,7 +32,7 @@ description: Guide an author through editable scientific figures using one desig
 
 ## Step 0 · 设计系统 👤🔒（每个课题一次）
 
-助手运行 `python scripts/build.py` 和 `python scripts/specimen.py`。作者将样张按 100% 打印，核对小字、细线、颜色；导入 draw.io 形状库和 Inkscape 色板/模板，确认三端一致。确认 reference / estimator / error 的语义分配，再冻结 tokens。若要用热图，一并检查连续色图和灰度表现；这些是自定义色图，不宣称感知均匀。之后的样式修改只进入 tokens 并升版本。
+助手运行 `python scripts/build.py` 和 `python scripts/specimen.py`。作者在目标显示宽度核对字号、密度和留白；投稿图另外按最终栏宽、100% 打印核对小字、细线、颜色；导入 draw.io 形状库和 Inkscape 色板/模板，确认三端一致。确认 reference / estimator / error 的语义分配，再冻结 tokens。若要用热图，一并检查连续色图和灰度表现；这些是自定义色图，不宣称感知均匀。之后的样式修改只进入 tokens 并升版本。
 
 ## 阶段一 · 先把要讲的事情说清楚
 
@@ -41,7 +43,7 @@ description: Guide an author through editable scientific figures using one desig
 
 ## 阶段二 · 从草图搭出能读懂的结构
 
-5. 🤖 **骨架。** 按草图、毫米画布和 Zoya 库搭建原生 draw.io 对象。按科学对象选卡片、特征网格、时序堆叠或分支组件，不把所有东西都塞成方框。新增组件也从 tokens 取样式。保持稳定对象 ID；逐条检查连接起终点、方向和分支，导出实际尺寸 PDF。 需要直接用代码出流程图或总览图时，读 [构件库与 recipe](references/recipes.md)，从 `recipes/flowchart_strain.py` 起稿，用 `zoyaplot.flow` 的节点、连线、阶段条和点阵按毫米排版，同样先交结构给作者确认。
+5. 🤖 **骨架。** 按草图、毫米画布和 Zoya 库搭建原生 draw.io 对象。按科学对象选卡片、特征网格、时序堆叠或分支组件，不把所有东西都塞成方框。新增组件也从 tokens 取样式。保持稳定对象 ID；逐条检查连接起终点、方向和分支，导出实际尺寸 PDF。 需要直接用代码出流程图或总览图时，读 [构件库与 recipe](references/recipes.md)，从 `recipes/flowchart_strain.py` 起稿，用 `zoyaplot.flow` 的节点、连线、阶段条和点阵按毫米排版，同样先交结构给作者确认。需由 Graphviz 自动走线时，先确认节点和边的科学含义，再读 [Graphviz 后端](../../docs/GRAPHVIZ.md) 并运行对应 recipe。
 6. 👤🔒 **关卡 1：结构。** 作者确认阅读顺序、视觉重心、面积比例和科学关系；可直接圈改或编辑 `.drawio`。未确定的训练/推理分支、参考来源或条件不能靠排版“补齐”。
 
 ## 阶段三 · 把真实结果放进去
@@ -51,14 +53,14 @@ description: Guide an author through editable scientific figures using one desig
 
 ## 阶段四 · 看实际成图，再做局部修改
 
-9. 🤖 **审图。** 读 [视觉复查](references/visual-review.md) 与 [版面与审美规则](references/design-craft.md)，先过一遍其中的 7 条检查表，打开最新实际渲染，先看整体和论文尺寸，再放大密集区、逐条查线。按 Rougier 准则、作者反馈和 tokens 列“对象/位置—观察到的问题—建议”，本步不编辑。
+9. 🤖 **审图。** 读 [视觉复查](references/visual-review.md) 与 [版面与审美规则](references/design-craft.md)，先过一遍其中的 7 条检查表，打开最新实际渲染，在 600、660、800 px 分别用同宽 PNG 比较，并查看实际稿件栏宽，再放大密集区、逐条查线。需要实际缩图用 `scripts/preview_widths.py`。按 Rougier 准则、作者反馈和 tokens 列“对象/位置—观察到的问题—建议”，本步不编辑。
 10. 🤖 **修改。** 只改相关对象，逐项记“已改 / 未改及原因”，保留保护元素与其他人工修改。修改源 → 导出新版本 → 重新打开复查，同时看相邻元素是否受影响。9 ⇄ 10 最多三轮；仍有问题就明确交给作者，不把轮数用完当成通过。
 11. 👤🔒 **关卡 3：选版本。** 同尺寸并排展示候选与剩余问题，作者选择或指定组合。已认可的部分继续保留；选择记录进入 `CHECK.md`。
 
 ## 阶段五 · 组装与作者精修
 
 12. 🤖 **组装。** 将选定骨架、数据和图像放入 `dist/templates/zoya_<W>mm.svg`，按背景/面板/文字/标注分层。保留文字、对象 ID、图像尺度和热图色标记录。检查缩放后的真实字号、线宽、panel 间距，保存 `F*_assembled_vNN.svg` 并打开实际渲染。
-13. 👤 **Inkscape 精修。** 作者依次检查：对齐；2 mm panel 间距与 1 mm 外边距；术语/上下标/单位；箭头连接；令牌配色与已经确认的连续色标；视觉层级；无信息装饰。保存 `F*_final_manual.svg`。此后助手只评论该文件，不修改它。
+13. 👤 **Inkscape 精修。** 作者依次检查：对齐；当前 profile 的面板间距与外边距（以不遮挡、不裁剪为前提）；术语/上下标/单位；箭头连接；令牌配色与已经确认的连续色标；视觉层级；无信息装饰。保存 `F*_final_manual.svg`。此后助手只评论该文件，不修改它。
 14. 👤 **纸面与色觉。** 按 100% 打印，检查小字细线；灰度打印与色盲模拟，检查颜色区别；遮住图注，确认仍能读出 Step 1 的信息。缺失值不能只靠与零值相近的颜色表示。
 
 ## 阶段六 · 检查、解释与签收
@@ -81,7 +83,7 @@ F3_name/
 ## 样式与真实性
 
 - 不用黄、橙黄或橄榄色。离散颜色用令牌白名单；连续色图用 `dist/colormaps.json` 和明确的区域/范围记录，不全局放开任意颜色。
-- panel 字母粗体小写；正文为可编辑无衬线文字，最终字号 5–8 pt；宽度 90/140/190 mm，高度 ≤170 mm；线宽 ≥0.25 pt。这些是项目默认值，不能冒充期刊通用规定。
+- panel 字母粗体小写，正文为可编辑无衬线文字。默认 `zoya-screen` 用大字紧排（正文 9.4 pt，面板字母 12 pt），以当前令牌与实际显示宽度验收。小字号出版样式 `zoya-paper` / `paper` 只在作者明确需要时采用；按期刊的实际版心与字号要求验证。旧参考文档中的小字号和固定间距是出版示例，不替代这一默认规则。
 - 字号从 SVG/PDF 及最终物理尺寸核对，不从 PNG 猜测。真实图像允许位图，示意结构、连线和标签保持可编辑。
 - 不编造数据、图片、来源、作者决定或验收结果；示意内容标 *illustrative*。参考图的科学内容和第三方版权不转移到本项目。
 
