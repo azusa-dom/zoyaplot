@@ -19,19 +19,19 @@
 - **曲线标注** `span`（双向箭头，标宽度/幅度/延迟）、`dot`、`tag`（直接标注，替代图例，可带引线）、`key`（手工图例）。
 - **指标表** `metric_table`：与上方小多图列对齐的文字表，强调格用强调色，其余按行内幅度套令牌浅色。
 - **流程图**（`zoyaplot/flow.py`）`cols`（等宽列）、`node`（带编号的圆角节点，返回带 `l r t b` 边中点锚点的 `Box`）、`link`（锚点之间的箭头，`via` 走折线）、`band`（阶段条）、`cell`（令牌浅色格）、`gate`（关卡菱形）、`dot_matrix`（行标签 × 列的实心/空心点阵）、`text_table`（文字表）。节点里每行文字控制在节点宽度以内，放不下就拆成下方的矩阵行。
-- **主题** `K NAVY RED TEAL GREY PALE FS`、`TH.cmap('seq' | 'div')`、`TH.size`。
+- **主题** `K NAVY RED TEAL GREY PALE FS`、`TH.cmap('seq' | 'div')`（seq 白→蓝，反向主动用 `seq_r`）、`TH.size`。
 
 `save()` 打印的文字检查覆盖三类问题：小于最小字号、超出画布、文字互相重叠。`0 issues` 只说明这三类没有命中；数值、配色语义和整体观感仍要打开 PNG 看。
 
 ## 个人 profile
 
-主题按这个顺序找配置：`$ZOYAPLOT_PROFILE`（一个目录，或仓库 `profiles/` 里的名字）→ `~/.zoyaplot/profile/` → 仓库自带的 `tokens/zoya_tokens.json`。profile 目录里放一份 `tokens.json`，只写要覆盖的键，其余沿用仓库默认值。它还可以设：
+默认 `zoya-screen`。用 `$ZOYAPLOT_PROFILE` 选择仓库预设或一个目录；`personal` 才读取本机 `~/.zoyaplot/profile/`，`none` 是早期基础令牌。profile 目录里放一份 `tokens.json`，只写要覆盖的键，其余沿用仓库默认值。它还可以设：
 
 - `base_style: false`，不加载 `dist/zoya.mplstyle`，从 Matplotlib 默认值起；
 - `rc`，最后应用的 rcParams；
 - `color.cmaps`，命名色图，值为 hex 列表或 `[位置, hex]` 列表。
 
-同一份 recipe 因此可以出两种外观。`ZOYAPLOT_PROFILE=none` 强制使用仓库默认值。`scripts/check.py` 的颜色白名单按仓库 tokens 判定，套用个人 profile 的图需要用自己的白名单另行核对。
+同一份 recipe 因此可以出两种外观。`ZOYAPLOT_PROFILE=none` 保留早期投稿示例；新图默认大字号与紧凑排版。生成样式和检查时选择同一个 profile，如 `python scripts/build.py --profile paper --out /tmp/zoyaplot-paper-style` 与 `python scripts/check.py --profile paper figure.svg --panel-labels a,b`。把 profile 和软件版本一同记录；不要把本机私有配置或路径打入公开包。
 
 仓库自带一份 `profiles/paper/`：作者论文图的风格，黑色文字、刻度朝内的闭合坐标框、9 / 7.4 / 6 pt 字号和 `ecc`、`displacement` 等命名色图。用 `ZOYAPLOT_PROFILE=paper python recipes/…` 套用；recipe 的版面数字按默认令牌调好，换 profile 后看一眼 `save()` 的文字检查再微调。
 

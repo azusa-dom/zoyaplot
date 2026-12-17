@@ -1,25 +1,26 @@
 """Optional plotting helpers. Colours come from generated token maps, never a global exemption."""
-import json
 import math
+import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "zoyaplot"))
+from _config import canonical_map, compile_maps, load_tokens, map_spec
 
 
-def tokens():
-    return json.loads((ROOT / 'tokens/zoya_tokens.json').read_text())
+def tokens(profile=None):
+    return load_tokens(profile)
 
 
-def colormap(role='sequential'):
+def colormap(role='sequential', *, profile=None):
     from matplotlib.colors import ListedColormap
-    config = json.loads((ROOT / 'dist/colormaps.json').read_text())['maps'][role]
+    config = map_spec(compile_maps(load_tokens(profile)), role)
     cmap = ListedColormap(['#'+c for c in config['colors']], name=config['name'])
-    cmap.set_bad('#'+config['bad'])
-    return cmap
+    return cmap.with_extremes(bad='#'+config['bad'])
 
 
-def annotate_svg(path, regions, panel_ids=()):
+def annotate_svg(path, regions, panel_ids=(), *, profile=None):
     """Attach explicit map contracts to named artist groups, preserving editable SVG text.
 
     regions = {'heatmap_cells': {'role':'sequential', 'vmin':0, 'vmax':1, 'norm':'linear'}}
@@ -31,12 +32,12 @@ def annotate_svg(path, regions, panel_ids=()):
     ET.register_namespace('xlink', 'http://www.w3.org/1999/xlink')
     root = ET.parse(path).getroot()
     ids = {el.get('id'): el for el in root.iter() if el.get('id')}
-    maps = json.loads((ROOT / 'dist/colormaps.json').read_text())['maps']
+    maps = compile_maps(load_tokens(profile))
     for ident, spec in regions.items():
         if ident not in ids:
             raise ValueError('missing SVG group: '+ident)
-        role = spec['role']
-        kind = maps[role]['kind']
+        role = canonical_map(spec['role'])
+        kind = map_spec(maps, role)['kind']
         lo, hi = float(spec['vmin']), float(spec['vmax'])
         if not (math.isfinite(lo) and math.isfinite(hi) and lo < hi):
             raise ValueError('invalid colormap bounds')

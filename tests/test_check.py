@@ -16,10 +16,10 @@ BASE = '<g font-family="Arial"><text id="panel" x="10" y="20" style="font-size:8
 
 
 class SVGChecks(unittest.TestCase):
-    def rows(self, content, head=HEAD):
+    def rows(self, content, head=HEAD, profile='none'):
         with tempfile.TemporaryDirectory() as td:
             p = Path(td)/'figure.svg'; p.write_text(head+content+'</svg>')
-            return {row['name']:row for row in check.check_svg(p, ['a'])}
+            return {row['name']:row for row in check.check_svg(p, ['a'], rules=check.Rules(profile))}
 
     def test_baseline(self):
         self.assertTrue(all(row['status']=='PASS' for row in self.rows(BASE).values()))
@@ -70,7 +70,8 @@ class SVGChecks(unittest.TestCase):
         self.assertEqual(self.rows(BASE+'<rect fill="url(#gradient)"/>')['colours']['status'], 'NOT_CHECKED')
 
     def test_map_scoped_to_data_fill(self):
-        c = next(c for c in check.CMAPS['sequential']['colors'] if c not in check.ALLOWED)
+        rules = check.Rules('none')
+        c = next(c for c in rules.maps['sequential']['colors'] if c not in rules.allowed)
         rect = f'<rect fill="#{c}"/>'
         self.assertEqual(self.rows(BASE+rect)['colours']['status'],'FAIL')
         group = '<g data-zoya-cmap="sequential" data-zoya-vmin="0" data-zoya-vmax="1" data-zoya-norm="linear">'

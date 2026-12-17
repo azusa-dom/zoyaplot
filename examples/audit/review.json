@@ -1,0 +1,7 @@
+{
+  "author_review": [
+    {"panel": "a", "origin": "schematic", "roles": ["training", "inference", "reference"]},
+    {"panel": "b", "origin": "simulated"},
+    {"panel": "c", "origin": "clinical"}
+  ]
+}

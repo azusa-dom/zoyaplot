@@ -13,3 +13,7 @@
 怀疑重复放图时，先比较文件哈希、来源和已记录裁剪；只有有实际需要才增加图像相似性检测。同一参考图被多种方法共用、cine 相邻帧相似可以合理；相似性只提示复核，不能当作造假或错误结论。
 
 来源：借鉴 [polish-sci-figures](https://github.com/zhoy0409-debug/polish-sci-figures/blob/main/adapters/portable-skill/SKILL.md) 的校准/来源记录原则；MRI 字段为 zoyaplot 的领域扩展，未集成其图像处理或重复检测引擎。
+
+## 确保物理比例和比例尺一致
+
+`Fig.img()` 默认保留 x、y 的等比显示，面板比例不合时留白而不拉伸。用 `pixel_spacing_mm=(行间距, 列间距)` 从原始像素边缘建立毫米坐标，或用 `ext=(left, right, bottom, top)` 传已经校准的范围，两者不要同时传。例：`F.img(5, 8, 40, 30, image, pixel_spacing_mm=(1.4, 0.9), origin="upper")`。裁剪范围和 `scale_bar()` 在同一坐标单位下解释；只有确认单位是毫米时才能写 “mm”。来源缺少可信像素间距时，不添加物理比例尺。可显式使用 `aspect="auto"` 绘制非空间数据，不用于已校准的医学图。裁剪或重采样后仍要检查坐标和实际导出图。

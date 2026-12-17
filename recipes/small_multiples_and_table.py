@@ -4,10 +4,13 @@ Layout family: (a) one field shown as a profile, a space-time map and time cours
 per case with an error map and two overlays, and a metric table aligned under the columns.
 To reuse: replace the block marked DATA, keep the layout numbers, re-run, read the text check.
 """
+import os
 import sys
 from pathlib import Path
 import matplotlib as mpl; mpl.use("Agg")
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+# This archived layout was drawn at the legacy figure sizes.
+os.environ.setdefault("ZOYAPLOT_PROFILE","none")
 from zoyaplot import *
 
 # ---------------------------------------------------------------- DATA (constructed)
@@ -26,7 +29,7 @@ r0 = read(ref); err = {n: np.r_[np.sqrt(np.mean((f - ref) ** 2)), read(f) - r0] 
 names = ("RMSE", "depth", "location (mm)", "width (mm)", "extra regions", "delay (ms)"); fmts = ("{:.3f}", "{:+.2f}", "{:+.0f}", "{:+.0f}", "{:+.0f}", "{:+.0f}")
 
 # ---------------------------------------------------------------- a
-F = Fig(190, 119); M = TH.margin; SQ, DV = TH.cmap("seq").reversed(), TH.cmap("div")
+F = Fig(190, 119); M = TH.margin; SQ, DV = TH.cmap("seq"), TH.cmap("div")
 F.head(3.6, "a", "One feature, read as depth, location, width and delay", right="constructed field, illustrative"); ya, hp, hm, X0, WA = 5.4, 15.5, 18.5, 11.0, 88.0
 p = ref[:, TP]; a = F.ax(X0, ya, WA, hp); a.fill_between(x, p, 1, color=RED, alpha=.14, lw=0); a.axhline(1, color=K, lw=.5, ls=DASH); a.plot(x, p, color=K, lw=1.4); dot(a, 75, p[ix], RED)
 h = 1 - r0[0] / 2; span(a, (65, h), (85, h), TEAL); tag(a, 58, h, "width\n20 mm", TEAL, ha="right", linespacing=1.1); span(a, (97, p[ix]), (97, 1), RED); a.plot([75, 97], [p[ix]] * 2, color=K, lw=.5, ls=":"); tag(a, 99.5, h, f"depth\n{r0[0]:.2f}", RED, linespacing=1.1)

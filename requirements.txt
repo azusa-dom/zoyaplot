@@ -1,4 +1,4 @@
+# Source-tree examples. Install with "python -m pip install .[examples]" for the package.
 matplotlib>=3.8
+numpy>=1.23
 SciencePlots>=2.1
-cmcrameri>=1.9
-pdfminer.six>=20231228

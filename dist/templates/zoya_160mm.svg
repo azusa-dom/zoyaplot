@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- zoyaplot 1.1.0: 160 mm wide, max height 170 mm; grid 1 mm, margin 1.7 mm, gutter 3.05 mm -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+     width="160mm" height="170mm" viewBox="0 0 160 170">
+  <sodipodi:namedview id="namedview" inkscape:document-units="mm" showgrid="true" showguides="true">
+    <inkscape:grid id="grid1" type="xygrid" units="mm" spacingx="1" spacingy="1" empspacing="15.25"/>
+    <sodipodi:guide position="1.7,0" orientation="1,0" inkscape:label="margin"/><sodipodi:guide position="158.3,0" orientation="1,0" inkscape:label="margin"/>
+  </sodipodi:namedview>
+  <g inkscape:groupmode="layer" id="layer_1_background" inkscape:label="1_background"/><g inkscape:groupmode="layer" id="layer_2_panels" inkscape:label="2_panels"/><g inkscape:groupmode="layer" id="layer_3_text" inkscape:label="3_text"/><g inkscape:groupmode="layer" id="layer_4_annotations" inkscape:label="4_annotations"/>
+</svg>

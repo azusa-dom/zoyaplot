@@ -3,6 +3,9 @@
     python examples/example_panels.py     # writes examples/out/example.{svg,pdf,png}
 """
 from pathlib import Path
+import sys
+import os
+os.environ.setdefault("ZOYAPLOT_PROFILE","none")
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -10,10 +13,14 @@ import matplotlib.pyplot as plt
 import scienceplots  # noqa: F401  registers 'science', 'nature'
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from zoyaplot import Theme
+from zoyaplot._config import load_tokens
 OUT = ROOT / "examples/out"
 OUT.mkdir(parents=True, exist_ok=True)
 MM = 1 / 25.4
-plt.style.use(["science", "nature", "no-latex", str(ROOT / "dist/zoya.mplstyle")])
+plt.style.use(["science", "nature", "no-latex"])
+Theme(load_tokens("none")).apply()
 
 rng = np.random.default_rng(0)
 ref = rng.normal(-18, 4, 60)

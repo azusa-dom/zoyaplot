@@ -1,0 +1,11 @@
+{
+  "counts": [
+    {"panel": "a", "source": "records.csv", "plotted": {"global": 3, "combined": 1, "segmental": 0}}
+  ],
+  "heatmaps": [
+    {"group": "strain", "panels": [
+      {"panel": "b", "unit": "%", "vmin": -20, "vmax": 10, "cmap": "zoya_diverging", "norm": "two-slope", "center": 0},
+      {"panel": "c", "unit": "fraction", "vmin": -0.2, "vmax": 0.1, "cmap": "zoya_diverging", "norm": "two-slope", "center": 0}
+    ]}
+  ]
+}
