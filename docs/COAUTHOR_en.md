@@ -1,8 +1,10 @@
-# Make scientific figures with zoyaplot: a human–AI workflow
+# Detailed reference: make scientific figures with zoyaplot
 
 **If you use AI to help make a figure, work on it together.** AI can render a neat plot without noticing that the comparison is wrong or that the reader doesn't know where to look. You decide the claim, evidence, visual priorities, permissions and final figure. AI can write and rerun code, propose arrangements, and check repeated details. zoyaplot needs no AI to run.
 
-[完整中文指南：两套可复现实例](COAUTHOR_zh.md) · [README](../README.en.md)
+New here? Follow the [five-minute visual walkthrough](FIRST_FIGURE_en.md) before using this reference.
+
+[中文参考：两套可复现实例](COAUTHOR_zh.md) · [README](../README.en.md)
 
 ## Start with a brief
 
@@ -16,7 +18,7 @@ Do not change the axis, colour scale, units, ordering, sample or statistic witho
 Render with zoya-screen. Keep the editable sources and show before/after at equal widths.
 ```
 
-Use the [quick start](../README.en.md#quick-start) from this branch. `zoya-screen` is the default with larger text and compact shared gaps. Use `paper` or `zoya-paper` explicitly for manuscript artwork and review at its final physical size. Use the same profile for plotting and checking.
+Use the [quick start](TOOLS_en.md#quick-start) from this branch. `zoya-screen` is the default with larger text and compact shared gaps. Use `paper` or `zoya-paper` explicitly for manuscript artwork and review at its final physical size. Use the same profile for plotting and checking.
 
 ## Example A: a scientific count plot
 

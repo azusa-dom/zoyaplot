@@ -8,7 +8,8 @@ import os
 from pathlib import Path
 import shutil
 
-from zoyaplot import Fig
+from zoyaplot import Fig, Theme
+from zoyaplot._config import load_tokens
 from zoyaplot.audit import audit, capture_bars
 
 
@@ -18,8 +19,11 @@ CATEGORIES = ["global", "combined", "segmental"]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--demo-error", action="store_true",
-                        help="intentionally swap two plotted groups; expect exit 1")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--demo-error", action="store_true",
+                      help="intentionally swap two plotted groups; expect exit 1")
+    mode.add_argument("--draft-layout", action="store_true",
+                      help="simulate the loose first draft; draw exactly the same data")
     args = parser.parse_args()
     out = Path(os.environ.get("ZOYAPLOT_OUT", Path(__file__).parent / "out" / "coauthor"))
     out.mkdir(exist_ok=True, parents=True)
@@ -33,14 +37,25 @@ def main():
     if args.demo_error:
         plotted[1], plotted[2] = plotted[2], plotted[1]
 
-    fig = Fig()
-    th = fig.th
-    if th.tokens.get("profile") == "zoya-screen":
-        ax = fig.content_ax()
+    if args.draft_layout:
+        # Deliberately loose draft for teaching. The public default is unchanged.
+        tokens = load_tokens("zoya-screen")
+        tokens["type"]["size_pt"].update(
+            panel=8.2, title=7.0, body=6.5, label=6.5, note=6.5, head_note=6.5,
+        )
+        tokens["type"]["min_pt"] = 6.0
+        tokens["rc"].update({"axes.labelsize": 6.5, "xtick.labelsize": 6.3, "ytick.labelsize": 6.3})
+        fig = Fig(160, 82, th=Theme(tokens).apply())
+        ax = fig.ax(24, 24, 112, 34)
+        top, left, right = 16, 12, 148
     else:
-        ax = fig.ax(15, 14, fig.w - 20, fig.h - 25)
+        fig = Fig()
+        ax = (fig.content_ax() if fig.th.tokens.get("profile") == "zoya-screen"
+              else fig.ax(15, 14, fig.w - 20, fig.h - 25))
+        top, left, right = 6, None, None
+    th = fig.th
     title = "Training example with a wrong category" if args.demo_error else "Record counts by reporting category"
-    fig.head(6, "a", title, right="Synthetic example")
+    fig.head(top, "a", title, x=left, right="Synthetic example", rx=right)
     ax.set_axisbelow(True)
     ax.grid(axis="y", color=th.RULE)
     shade = [th.NAVY, th.GREY, th.NAVY]
@@ -48,7 +63,8 @@ def main():
     ax.bar_label(bars, padding=4, fontsize=th.size["label"])
     ax.set(ylabel="Records", ylim=(0, 3.8), yticks=range(4))
 
-    name = "coauthor_counts_bad" if args.demo_error else "coauthor_counts"
+    suffix = "_bad" if args.demo_error else "_draft" if args.draft_layout else ""
+    name = f"coauthor_counts{suffix}"
     manifest = out / f"{name}.audit.json"
     manifest.write_text(json.dumps({"counts": [{
         "panel": "a", "source": source.name,

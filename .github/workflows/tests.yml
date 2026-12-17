@@ -62,6 +62,8 @@ jobs:
           ZOYAPLOT_PROFILE: zoya-screen
         run: |
           python examples/coauthor_counts.py
+          python examples/coauthor_counts.py --draft-layout
+          cmp examples/out/coauthor/coauthor_counts.audit.json examples/out/coauthor/coauthor_counts_draft.audit.json
           python -m zoyaplot.audit examples/out/coauthor/coauthor_counts.audit.json
           python scripts/check.py --profile zoya-screen --panel-labels a \
             examples/out/coauthor/coauthor_counts.svg examples/out/coauthor/coauthor_counts.pdf
