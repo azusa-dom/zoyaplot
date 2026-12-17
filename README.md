@@ -1,17 +1,72 @@
 # zoyaplot
 
-[English](README.en.md)
+[可视化作图向导 · 网页版](https://azusa-dom.github.io/zoyaplot/) · [English](README.en.md)
 
 用 zoyaplot 做科研图：让 Python 统计图、框架图和手工编辑的矢量图共用一套样式。默认白底、大字、紧排，少留没用的空白。
 
 **如果用 AI 作图，请把它当合作者，不要让它一次包办。** 你决定图要说明什么、数字靠不靠谱、哪里应该先被看到；AI 画初稿、按你的反馈改、复跑和检查。好看和正确都需要你亲眼确认。
 
-- [先看改前改后](#before-after)
+- [三步启动](#start) · [先看改前改后](#before-after)
 - [六轮实战：从读表到签收](#practice)
 - [安装与运行](#setup) · [换成自己的数据](#your-data)
-- [科研框架图](#framework) · [样式与跨工具编辑](#styles)
+- [科研框架图](#framework) · [图廊](#gallery) · [样式与跨工具编辑](#styles)
 - [同宽审图](#review) · [导出与验收](#signoff)
 - [完整 Step 0–16](#workflow) · [常见问题](#troubleshoot)
+
+<a id="start"></a>
+
+## 三步启动
+
+
+<p align="center">
+  <img src="docs/assets/start_steps.svg" alt="三步启动：1 装技能，在 Claude Code 里输入两行命令；2 说一句话，流程由技能负责；3 每步回复 pass、pass with notes 或 redo" width="100%">
+</p>
+
+### 1. 装技能
+
+在 Claude Code 里输入这两行，只需一次：
+
+```text
+/plugin marketplace add azusa-dom/zoyaplot
+/plugin install zoyaplot@zoyaplot
+```
+
+> 使用 Codex 或其他助手：让它在克隆下来的仓库目录里工作即可。根目录的 `AGENTS.md` 会让它按同一套流程走，同样一句话启动。
+
+### 2. 说一句话
+
+```text
+用 zoyaplot-figure 做一张心肌应变的流程图。
+```
+
+就这一句。走哪些步骤、在哪里停下等你、这种图该读哪份参考，都写在技能里，助手会从 Step 1 开始问你核心信息和草图。
+
+想说得更具体，可以顺手带上**图宽（90 / 140 / 190 mm）**、**读者要记住的一句话**、**已有草图或数据路径**（都是可选的）：
+
+- *方法图*：`用 zoyaplot-figure 做一张 190 mm 的方法图。我提供论文和手绘草图，先核对训练与推理关系，再搭可编辑骨架。`
+- *组合热图*：`把这张检测率矩阵做成带样本数注释的热图。保持病灶宽度顺序，所有面板共享色标，不重新计算统计分析。`
+- *局部修改*：`修改现有 Figure 3，只调整 panel a 的箭头，保留 panel b 的数据、坐标轴和文字。`
+
+如果只想先看个样子，换一种说法：
+
+```text
+用 zoyaplot-figure 快速出一版心肌应变的流程图。
+```
+
+助手会从最接近的 recipe 直接出一张草稿，并告诉你跳过了哪些需要你确认的步骤；满意再接回正式流程。
+
+### 3. 每步回复
+
+助手每做完一步会停下，按固定格式告诉你目标、已准备的文件、需要你做什么和完成标准。你只需用以下三种回复之一推进：
+
+| 你回复 | 含义 |
+|---|---|
+| `pass` | 这一步通过，进入下一步 |
+| `pass with notes: …` | 通过，同时记下要带到后面的修改 |
+| `redo: …` | 这一步重做，写明哪里要改 |
+
+已经给过的信息不会被重复追问。你的原话和日期记入 `CHECK.md` 并标为作者判断，AI 的产物标为 *model proposal*，两者不会混在一起。
+
 
 <a id="before-after"></a>
 
@@ -315,6 +370,45 @@ python scripts/check.py --profile zoya-paper --panel-labels a,b,c recipes/out/zo
 
 打开 `examples/out/review/framework/zoya_screen_graphviz_framework-660px.png`。遮住图注，能否只靠图看出“LGE 划区域而不是量应变”？再忽略颜色看一遍。检查每条箭头落到哪个节点、有没有穿过文字、什么空隙刚好能分隔路径，什么纯属浪费。优先调整节点预留宽度与列关系，不要直接压到 5 pt。有效反馈例如：“**panel a｜660 px｜右边空一整行，但输入和输出仍容易混。共享匹配条件只放一处，保留三条不同的输入，不加第四列。给同宽前后图并逐条复查箭头。**”
 
+<a id="gallery"></a>
+
+## 图廊
+
+下面五张示例图都使用构造数据，只演示版式与令牌，不是科研结果（组合热图在图内用小字标明了 *illustrative*）。
+
+<p align="center">
+  <img src="docs/assets/recipes/flowchart_strain.png" alt="流程图示例：从电影 CMR 图像到心肌应变。a 为六个编号节点，分属观察、推断、计算三段，下方列出每步的约束和未定项；b 为三个应变方向的构造几何、示意曲线和收缩期符号；c 为各项检查能支持的结论点阵和参考方法对照表" width="100%">
+</p>
+
+**流程图**（190 mm 宽）· `zoyaplot.flow` 的编号节点、阶段条、证据点阵和文字表；几何与曲线都是构造的，图头已标明。
+复现命令：`python recipes/flowchart_strain.py`
+
+<p align="center">
+  <img src="docs/assets/recipes/image_tiles_and_scale.png" alt="密集多面板示例：成组的图像块带标签、比例尺、放大框和着色叠加，各面板共享表头里的色标" width="100%">
+</p>
+
+**图像块与共享色标**（190 mm 宽）· 毫米画布 `Fig` 加图像块标注构件，保存时自动检查小字、出界和文字重叠。
+复现命令：`python recipes/image_tiles_and_scale.py`
+
+<p align="center">
+  <img src="docs/assets/recipes/small_multiples_and_table.png" alt="密集多面板示例：一排小多图曲线带直接标注和双向箭头，下方是按列对齐的指标表" width="100%">
+</p>
+
+**小多图与对齐的指标表**（190 mm 宽）· 曲线直接标注，指标表的列与上方面板逐列对齐。
+复现命令：`python recipes/small_multiples_and_table.py`
+
+<table>
+<tr>
+<td width="50%"><img src="docs/assets/examples/example.png" alt="两面板示例：Bland–Altman 图与分区 ICC 柱图"></td>
+<td width="50%"><img src="docs/assets/examples/composite.png" alt="组合热图示例：病灶宽度 × 应变反差的检测率矩阵，右侧为每行样本数"></td>
+</tr>
+<tr>
+<td><b>普通数据面板</b>（90 mm 宽）· Matplotlib + <code>zoya.mplstyle</code>。图中保留原版字号，用于对照历史出图样式。<br><code>python -m pip install ".[examples]"</code><br><code>python examples/example_panels.py</code></td>
+<td><b>组合热图</b> · Marsilea 后端。矩阵、侧边样本数和色条共享行列与毫米间距，深色格子自动换白字。<br><code>python -m pip install ".[composite]"</code><br><code>python examples/example_composite.py</code></td>
+</tr>
+</table>
+
+
 <a id="styles"></a>
 
 ## 切换样式与跨工具编辑
@@ -395,6 +489,37 @@ redo: panel ___，在 ___ px 时，___（具体的字、箭头或空隙）有问
 ## 完整 Step 0–16：做一组正式科研图
 
 六轮练习适合第一张图；要把多个面板组装到稿件里，就用下面的流程。作者在结构、数据、选版和签收几个节点停下来判断，不等到导出才一次性重做。
+
+<p align="center">
+  <img src="docs/assets/workflow.png" alt="zoyaplot 总览图。a：Step 0 + 16 的矩阵，列出每一步由作者还是 AI 动手、哪几步需要作者签字、使用的工具和留下的文件。b：按实际尺寸绘制的令牌颜色、字号、线宽和版面宽度，以及 build.py 编译出的文件。c：check.py 能判定的项目与留给作者验收的项目。" width="100%">
+</p>
+
+这张总览图用 zoyaplot 自己的毫米画布和令牌绘制（190 × 121 mm，源码 [`docs/assets/make_workflow.py`](docs/assets/make_workflow.py)）：
+- **a**：Step 0 + 16 矩阵——每一步谁动手、哪几步要你签字（带编号的菱形是三道关卡）、用哪个工具、留下什么文件；
+- **b**：原版示例的令牌颜色、字号和线宽，以及 `build.py` 编译出的文件；
+- **c**：检查器能判定的项目与留给作者验收的项目。
+
+### Step 0 + 16 速查表
+
+| 阶段 | 步骤 | 谁来做 | 你需要提供 | 你会拿到 |
+|---|---|---|---|---|
+| **准备** | **0** 设计令牌 | 👤 作者确认 | 配色语义、打印样张反馈 | 冻结的 tokens 版本与 `dist/` |
+| **定内容** | **1** 信息 | 👤 作者 | 一句核心信息、读者、各 panel 作用 | 方法图的科学关系待确认清单 |
+| | **2** 草图 | 👤 作者 | 2–3 张手绘缩略布局 | 草图歧义说明，可选参考构图 |
+| | **3** 素材 | 👤 作者 | 真实数据与图像、必须保留的元素 | 来源、版本与图像显示参数记录 |
+| | **4** 需求单 | 🤖 → 👤 确认 | 一次确认 | `brief.md` |
+| **搭骨架** | **5** 骨架 | 🤖 AI | — | 原生 draw.io 骨架与实尺 PDF |
+| | **6** 关卡 ① 结构 | 👤 作者 | 圈改或直接改 `.drawio` | 已确认的结构 |
+| **出数据** | **7** 面板 | 🤖 AI | — | 每个面板的脚本、SVG、PDF |
+| | **8** 关卡 ② 数据 | 👤 作者 | 抽查结果 | 图面数值与源数据的对照表 |
+| **审与改** | **9** 审图 | 🤖 AI | — | 对象级问题清单（本步不改图） |
+| | **10** 局部修改 | 🤖 AI | — | 新版本与“已改 / 未改及原因” |
+| | **11** 关卡 ③ 选版 | 👤 作者 | 选一版或指定组合 | 选版记录 |
+| **精修交付** | **12** 组装 | 🤖 AI | — | `F*_assembled_vNN.svg` |
+| | **13** 精修 | 👤 作者 | Inkscape 中手工调整 | `F*_final_manual.svg` |
+| | **14** 纸面与色觉 | 👤 作者 | 100% 打印、灰度、色盲模拟结果 | 人工验收记录 |
+| | **15** 自动检查 | 🤖 AI | — | 检查报告，失败与未覆盖项清单 |
+| | **16** 图注与签收 | 🤖 → 👤 签收 | 逐句确认图注 | 图注草稿、全稿图总览、交付包 |
 
 ### Step 0 · 确认设计系统
 
