@@ -72,6 +72,14 @@ jobs:
             test -s "$RUNNER_TEMP/review/counts/coauthor_counts-${width}px.png"
           done
           exit_code=0
+          python examples/coauthor_counts.py --practice-draft || exit_code=$?
+          test "$exit_code" -eq 1
+          exit_code=0
+          python -m zoyaplot.audit examples/out/coauthor/coauthor_counts_practice_draft.audit.json || exit_code=$?
+          test "$exit_code" -eq 1
+          python scripts/preview_widths.py examples/out/coauthor/coauthor_counts_practice_draft.png --out "$RUNNER_TEMP/review/counts"
+          test -s "$RUNNER_TEMP/review/counts/coauthor_counts_practice_draft-660px.png"
+          exit_code=0
           python examples/coauthor_counts.py --demo-error || exit_code=$?
           test "$exit_code" -eq 1
           exit_code=0

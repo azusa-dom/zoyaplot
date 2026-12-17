@@ -1,24 +1,23 @@
 # zoyaplot
 
-[English](README.en.md) · [第一次用：跟着图做](docs/FIRST_FIGURE_zh.md) · [安装与示例](docs/TOOLS_zh.md)
+[English](README.en.md) · [全流程代练](docs/PRACTICE_zh.md) · [5 分钟图解](docs/FIRST_FIGURE_zh.md) · [安装与示例](docs/TOOLS_zh.md)
 
-用 zoyaplot 和 AI 一起做科研图。**你决定图要讲什么、好不好读，AI 帮你画和改。** 如果一版图不好看，不用重来。指出哪里字小、哪里太空，再告诉它哪些数据不能动。
+用 zoyaplot 和 AI 一起做科研图。**AI 可以画，你来判断它画得对不对、读起来顺不顺。**
 
-![四条模拟记录分三组，柱顶直接写着 3、0、1。](docs/assets/examples/coauthor_counts_660.png)
+## 跟练一张图，从初稿到签收
 
-上面是同一份练习数据改完后的样子。字放大了，画布收紧了，**3、0、1 没变**。
+**[开始全流程代练 →](docs/PRACTICE_zh.md)**。先下载一张合成练习表，让 AI 每次只带你做一轮。你会先批草图，再从一张故意画错的初稿里找出数据问题；最后亲眼看同宽对照、复跑、检查文件，决定能不能交。每关的参考答案都折叠起来。
 
-## 第一次用，先试这一句
+[拿练习表：records.csv](examples/audit/records.csv) · [看版式参考](docs/assets/examples/first_figure_screen.png)
 
-复制下面的话给你平时用的 Codex 或 AI：
+复制下面这段给平时用的 Codex 或 AI：
 
 ```text
-我第一次用 zoyaplot。照这个例子带我画一张科研图：
-https://github.com/azusa-dom/zoyaplot/blob/zoya/readable-defaults/docs/FIRST_FIGURE_zh.md
-先问我要画什么、数据从哪里来、图用在哪里。先给我一版看，不改数据。
-如果你不能运行代码，请告诉我；先出草稿说明，不要说已经生成了图。
+请当我的 zoyaplot 作图陪练，按这个练习一轮一轮来：
+https://github.com/azusa-dom/zoyaplot/blob/zoya/readable-defaults/docs/PRACTICE_zh.md
+不要一次给我成品。先问我第一个问题，等我答；给我先批草图、再找初稿的错误。
+修完和我一起核数据、看同宽图、重跑并保存。我说通过后才能叫终稿。
+如果你不能运行代码，就用页面里的现成图陪我练，不要说已生成新文件。
 ```
 
-**[跟着图走一遍：打开初稿、发一句修改意见、保存改好的图 →](docs/FIRST_FIGURE_zh.md)**。看示例不用安装。只有实际生成新图才需要能运行代码的助手或本机 Python；这个 GitHub 页面展示样例，不在线作图。
-
-想自己跑？[安装与一条出图命令](docs/TOOLS_zh.md#快速上手) · [科研流程图](docs/GRAPHVIZ.md) · [详细操作参考](docs/COAUTHOR_zh.md) · [来源与许可](CREDITS.md)
+只是想先看样子？[5 分钟看一次改图](docs/FIRST_FIGURE_zh.md)。想自己运行？[安装和命令](docs/TOOLS_zh.md#快速上手) · [流程图](docs/GRAPHVIZ.md) · [详细参考](docs/COAUTHOR_zh.md)

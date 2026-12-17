@@ -57,4 +57,4 @@ https://github.com/azusa-dom/zoyaplot/blob/zoya/readable-defaults/docs/FIRST_FIG
 
 实际用自己的数据时，让能出图的助手把 **改稿 PNG、用过的源表版本、可重跑的脚本** 放一起。还要在 Inkscape 里挪字或换标签，再请它保留 **SVG**（可编辑的图）。改完以后确认最后发出去的正是你看过的那版。
 
-看懂这一轮就够入门了。要自己运行示例再看[安装](TOOLS_zh.md#快速上手)和[复现这两张图的命令](TOOLS_zh.md#first-figure-run)；要画统计图、流程图或做投稿检查，再查[详细操作参考](COAUTHOR_zh.md)。
+看懂这一轮就够入门了。想自己找错、改图、复跑和签收？去做[全流程代练](PRACTICE_zh.md)。要自己运行示例再看[安装](TOOLS_zh.md#快速上手)和[复现这两张图的命令](TOOLS_zh.md#first-figure-run)；要画统计图、流程图或做投稿检查，再查[详细操作参考](COAUTHOR_zh.md)。

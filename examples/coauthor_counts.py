@@ -24,7 +24,10 @@ def main():
                       help="intentionally swap two plotted groups; expect exit 1")
     mode.add_argument("--draft-layout", action="store_true",
                       help="simulate the loose first draft; draw exactly the same data")
+    mode.add_argument("--practice-draft", action="store_true",
+                      help="teaching challenge with both loose layout and a count error; expect exit 1")
     args = parser.parse_args()
+    wrong_counts = args.demo_error or args.practice_draft
     out = Path(os.environ.get("ZOYAPLOT_OUT", Path(__file__).parent / "out" / "coauthor"))
     out.mkdir(exist_ok=True, parents=True)
 
@@ -34,10 +37,10 @@ def main():
     with source.open(newline="", encoding="utf-8") as stream:
         counts = Counter(row["category"] for row in csv.DictReader(stream))
     plotted = [counts[k] for k in CATEGORIES]
-    if args.demo_error:
+    if wrong_counts:
         plotted[1], plotted[2] = plotted[2], plotted[1]
 
-    if args.draft_layout:
+    if args.draft_layout or args.practice_draft:
         # Deliberately loose draft for teaching. The public default is unchanged.
         tokens = load_tokens("zoya-screen")
         tokens["type"]["size_pt"].update(
@@ -55,7 +58,8 @@ def main():
         top, left, right = 6, None, None
     th = fig.th
     title = "Training example with a wrong category" if args.demo_error else "Record counts by reporting category"
-    fig.head(top, "a", title, x=left, right="Synthetic example", rx=right)
+    fig.head(top, "a", title, x=left,
+             right="PRACTICE ONLY: CONTAINS AN ERROR" if args.practice_draft else "Synthetic example", rx=right)
     ax.set_axisbelow(True)
     ax.grid(axis="y", color=th.RULE)
     shade = [th.NAVY, th.GREY, th.NAVY]
@@ -63,7 +67,8 @@ def main():
     ax.bar_label(bars, padding=4, fontsize=th.size["label"])
     ax.set(ylabel="Records", ylim=(0, 3.8), yticks=range(4))
 
-    suffix = "_bad" if args.demo_error else "_draft" if args.draft_layout else ""
+    suffix = ("_practice_draft" if args.practice_draft else "_bad" if args.demo_error
+              else "_draft" if args.draft_layout else "")
     name = f"coauthor_counts{suffix}"
     manifest = out / f"{name}.audit.json"
     manifest.write_text(json.dumps({"counts": [{
