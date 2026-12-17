@@ -50,6 +50,6 @@ Both images are **660 pixels wide**. The revised one is shorter, with larger let
 
 ## 5. Save the revision
 
-Open the [revised PNG](assets/examples/coauthor_counts_660.png) and save it. Use PNG to view a figure or place it in a draft. For your own data, keep the final image with the plotting script and the source data version. Ask for an SVG if you want to edit the labels or shapes later.
+Open the [revised PNG](assets/examples/coauthor_counts_660.png) and click the download icon at the upper right of the image page (`Download raw file`). It saves `coauthor_counts_660.png`. Use PNG to view a figure or place it in a draft. For your own data, keep the final image with the plotting script and the source data version. Ask for an SVG if you want to edit the labels or shapes later.
 
 [Set up the tools](TOOLS_en.md#quick-start) · [Render these exact examples](TOOLS_en.md#first-figure-run) · [Read the detailed plotting and review reference](COAUTHOR_en.md)

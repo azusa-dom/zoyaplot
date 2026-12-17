@@ -53,7 +53,7 @@ https://github.com/azusa-dom/zoyaplot/blob/zoya/readable-defaults/docs/FIRST_FIG
 
 ## 5. 保存这版
 
-现在可以打开[改稿 PNG](assets/examples/coauthor_counts_660.png)，在浏览器里把它存下来。PNG 就是你能在聊天里直接看、放进文档的图片。
+打开[改稿 PNG](assets/examples/coauthor_counts_660.png)，点 GitHub 图片页右上角的下载图标（悬停文字为 `Download raw file`），就会保存 `coauthor_counts_660.png`。PNG 就是你能在聊天里直接看、放进文档的图片。
 
 实际用自己的数据时，让能出图的助手把 **改稿 PNG、用过的源表版本、可重跑的脚本** 放一起。还要在 Inkscape 里挪字或换标签，再请它保留 **SVG**（可编辑的图）。改完以后确认最后发出去的正是你看过的那版。
 
