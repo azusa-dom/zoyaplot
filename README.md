@@ -1,8 +1,19 @@
 # zoyaplot
 
-[English](README.en.md) · [快速上手](#快速上手) · [图廊](#图廊) · [核对图中数据](#核对图中数据) · [作图向导](https://azusa-dom.github.io/zoyaplot/) · [作者手册](docs/GUIDE_zh.md)
+[English](README.en.md) · [完整使用指南](docs/COAUTHOR_zh.md) · [快速上手](#快速上手) · [统计图实战](docs/COAUTHOR_zh.md#counts) · [框架图实战](docs/COAUTHOR_zh.md#framework) · [审图](docs/COAUTHOR_zh.md#review)
 
-**按论文的实际尺寸画图，核对图上的分组、色标和排版。** 用 Python 生成 SVG、PDF 和 PNG，或把同一套配色和字号带到 draw.io 与 Inkscape。可以单独用绘图和检查工具，也可以让 [AI 助手](#三步启动)按你的草图协助排版。
+**想用 AI 做出好看、又讲得对的科研图，人和 AI 必须一起做。** AI 能写代码、排版、出十版草稿，但不能替你决定证据支持哪句话、读者该先看哪里、哪段留白需要收紧。作者先定主张和证据，再逐版看真实预览，指明哪些地方要改、哪些绝对不能动。单独使用 Python 工具不需要 AI。
+
+**[从这里开始：一套统计图、一套 Graphviz 框架图，跟着做完整流程 →](docs/COAUTHOR_zh.md)** 两套示例都包括可复制的提问、可跑的命令、实际渲染、怎样反馈，以及发布前应该由谁核对什么。
+
+| 关卡 | 作者来做什么 | AI 和工具来做什么 |
+|---|---|---|
+| 出图前 | 确认主张、比较、源数据与构图参考 | 复述图意、列面板与待核点，先让你确认 |
+| 出初稿 | 确定统计、轴限、分母、图例语义；确认每条箭头 | 用默认 **zoya-screen** 画大字紧排版；交脚本、SVG/PDF/PNG |
+| 审与改 | **在同样的 600 / 660 / 800 px 宽度下**看字号、密度和留白，圈出具体问题 | 保留上一版，只改批准的对象，重跑外观检查与图中数据核对 |
+| 发布 | 签收图注、实际栏宽、来源许可与隐私 | 保存能重跑的交接包，保留失败和未核项目 |
+
+AI 不造数据、结果或原图，也不为了画得好看偷偷裁轴或改组别。要投稿时再显式切换 `zoya-paper`，按目标栏宽另审。第一次来，试下面的快速上手。
 
 ![同一个模拟圆环：左图为填满画框而拉伸成椭圆，右图按像素间距恢复等比显示。](docs/assets/examples/geometry_comparison.png)
 
@@ -10,10 +21,10 @@
 
 ## 快速上手
 
-用 Python 3.10 或更高版本。以下命令适用于 macOS 和 Linux。已经下载源码包？在解压后的项目根目录打开终端，从第三行开始。
+用 Python 3.10 或更高版本。命令适用于 macOS 和 Linux。已解压此版本的源码，从第三行开始。GitHub 仓库首页若显示旧版，请切到 `zoya/readable-defaults`；下列命令会直接检出它。
 
 ```bash
-git clone https://github.com/azusa-dom/zoyaplot.git
+git clone --branch zoya/readable-defaults https://github.com/azusa-dom/zoyaplot.git
 cd zoyaplot
 python3 -m venv .venv
 source .venv/bin/activate
@@ -29,6 +40,8 @@ python scripts/check.py examples/out/first_figure.svg --panel-labels a
 | 接下来想做什么 | 在项目根目录运行 |
 |---|---|
 | 复现上面的圆环对比 | `python examples/geometry_comparison.py` |
+| 跟着作者–AI 协作流程画一张统计图 | `python examples/coauthor_counts.py` · [完整步骤](docs/COAUTHOR_zh.md#counts) |
+| 按 600/660/800 px 看同一张图 | `python scripts/preview_widths.py examples/out/first_figure.png --out examples/out/review` |
 | 对照 CSV 核对各组计数 | `python -m zoyaplot.audit examples/audit/pass.json` |
 | 直接检查一张已有的图 | `python scripts/check.py figure.svg figure.pdf --panel-labels a,b` |
 | 用论文风格、做方法图或图像组合 | [切换样式](#切换样式) · [示例脚本](#图廊) · [协作流程](#三步启动) |
@@ -140,48 +153,28 @@ python scripts/build.py --profile paper --out examples/out/paper-style
 
 ## 三步启动
 
-想让 AI 协助作图时，再安装技能。你负责决定科学内容、选择素材并确认结构、数据和版本。详细步骤见[网页版向导](https://azusa-dom.github.io/zoyaplot/)。
+请先看[完整的人 + AI 协作指南](docs/COAUTHOR_zh.md)。AI 交初稿、你给明确反馈、再重跑，不能替代作者的把关。已有网页版向导展示旧流程，请以本分支的文档与文件为准。
 
-<p align="center">
-  <img src="docs/assets/start_steps.svg" alt="三步启动：1 装技能，在 Claude Code 里输入两行命令；2 说一句话，流程由技能负责；3 每步回复 pass、pass with notes 或 redo" width="100%">
-</p>
+### 1. 把项目和约束交给助手
 
-### 1. 装技能
+请助手读取本项目里的 [AGENTS.md](AGENTS.md) 和 [作图技能](skills/zoyaplot-figure/SKILL.md)，告知它可访问的数据和参考图。安装 Python 包并不会安装 AI 技能。不用 AI 也能手动运行所有示例。
 
-在 Claude Code 里输入这两行，只需一次：
+### 2. 确认后再画、看过后再改
 
-```text
-/plugin marketplace add azusa-dom/zoyaplot
-/plugin install zoyaplot@zoyaplot
-```
-
-> 使用 Codex 或其他助手：在项目目录中指定 [AGENTS.md](AGENTS.md) 和 [作图技能](skills/zoyaplot-figure/SKILL.md)，让助手逐步执行。安装 Python 包不会自动安装 AI 技能。
-
-### 2. 说一句话
+别只交一句“画得高级点”。例如这条可以直接用，再换成自己的研究：
 
 ```text
-用 zoyaplot-figure 做一张心肌应变的流程图。
+用 zoyaplot-figure 帮我画科研图。先将主张、证据、需要比较的量、
+每个面板的作用和不能动的条件写出来，等我确认后再排版。
+默认大字紧排，把 SVG、Python 源和 600 / 660 / 800 px 预览一起交给我。
+不要改数据、单位、轴限或统计。修改时只动我指出的对象，保留之前的版本。
 ```
 
-就这一句。走哪些步骤、在哪里停下等你、这种图该读哪份参考，都写在技能里，助手会从 Step 1 开始问你核心信息和草图。
-
-想说得更具体，可以顺手带上**图宽（90 / 140 / 190 mm）**、**读者要记住的一句话**、**已有草图或数据路径**（都是可选的）：
-
-- *方法图*：`用 zoyaplot-figure 做一张 190 mm 的方法图。我提供论文和手绘草图，先核对训练与推理关系，再搭可编辑骨架。`
-- *组合热图*：`把这张检测率矩阵做成带样本数注释的热图。保持病灶宽度顺序，所有面板共享色标，不重新计算统计分析。`
-- *局部修改*：`修改现有 Figure 3，只调整 panel a 的箭头，保留 panel b 的数据、坐标轴和文字。`
-
-如果只想先看个样子，换一种说法：
-
-```text
-用 zoyaplot-figure 快速出一版心肌应变的流程图。
-```
-
-助手会从最接近的 recipe 直接出一张草稿，并告诉你跳过了哪些需要你确认的步骤；满意再接回正式流程。
+[看统计图的完整提问和验收](docs/COAUTHOR_zh.md#counts) · [看 Graphviz 框架图的完整提问和验收](docs/COAUTHOR_zh.md#framework)
 
 ### 3. 每步回复
 
-助手每做完一步会停下，按固定格式告诉你目标、已准备的文件、需要你做什么和完成标准。你只需用以下三种回复之一推进：
+助手每做完一步会停下，应汇报目标、已准备的文件、需你决策的事项和完成标准。可以用以下三种回复推进：
 
 | 你回复 | 含义 |
 |---|---|

@@ -57,6 +57,24 @@ jobs:
           python scripts/build.py --profile paper --out "$RUNNER_TEMP/paper-style"
           python scripts/build.py --profile zoya-screen
           git diff --exit-code -- dist/
+      - name: Reproduce the human–AI worked example
+        env:
+          ZOYAPLOT_PROFILE: zoya-screen
+        run: |
+          python examples/coauthor_counts.py
+          python -m zoyaplot.audit examples/out/coauthor/coauthor_counts.audit.json
+          python scripts/check.py --profile zoya-screen --panel-labels a \
+            examples/out/coauthor/coauthor_counts.svg examples/out/coauthor/coauthor_counts.pdf
+          python scripts/preview_widths.py examples/out/coauthor/coauthor_counts.png --out "$RUNNER_TEMP/review/counts"
+          for width in 600 660 800; do
+            test -s "$RUNNER_TEMP/review/counts/coauthor_counts-${width}px.png"
+          done
+          exit_code=0
+          python examples/coauthor_counts.py --demo-error || exit_code=$?
+          test "$exit_code" -eq 1
+          exit_code=0
+          python -m zoyaplot.audit examples/out/coauthor/coauthor_counts_bad.audit.json || exit_code=$?
+          test "$exit_code" -eq 1
       - name: Render optional examples
         if: matrix.python == '3.12'
         run: |

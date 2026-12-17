@@ -1,8 +1,10 @@
 # zoyaplot
 
-[中文](README.md) · [Quick start](#quick-start) · [Examples](#examples) · [Check the data](#check-the-data) · [Sources](CREDITS.md)
+[中文](README.md) · [Human–AI workflow](docs/COAUTHOR_en.md) · [Quick start](#quick-start) · [Examples](#examples) · [Sources](CREDITS.md)
 
-**Draw scientific figures at their final print size.** Lay out Matplotlib panels in millimetres, export SVG, PDF and PNG, and bring the same colours and typography into draw.io and Inkscape. Check category counts and heatmap settings separately from the exported artwork. No AI assistant is required.
+**You can run zoyaplot without AI. If you use AI, make the figure together.** AI can write reproducible code and propose layouts quickly. The author must decide what the evidence supports and what the reader should notice first, then judge the real exports. An automatic check cannot tell whether the figure is persuasive, readable, or scientifically honest.
+
+**[Follow the working count and Graphviz examples →](docs/COAUTHOR_en.md)** Start with an approved claim and comparison rules. Ask for editable sources. Compare revisions at 600, 660 and 800 px, at the same width. Give feedback about individual labels, crowding and empty areas. Lock data, units, axes and the meaning of arrows before making style changes. For manuscripts, opt into `zoya-paper` and review at the actual column width.
 
 ![A synthetic ring stretches into an ellipse on the left. Calibrated row and column spacing preserves the circle on the right.](docs/assets/examples/geometry_comparison.png)
 
@@ -10,10 +12,10 @@
 
 ## Quick start
 
-Use Python 3.10 or later. On macOS or Linux, run the following commands. If you already have the source archive, open its root directory and start at line three.
+Use Python 3.10 or later. On macOS or Linux, run the following commands. If you already have the source archive from this branch, open its root and start at line three. Select the `zoya/readable-defaults` branch on GitHub to find the files in this guide.
 
 ```bash
-git clone https://github.com/azusa-dom/zoyaplot.git
+git clone --branch zoya/readable-defaults https://github.com/azusa-dom/zoyaplot.git
 cd zoyaplot
 python3 -m venv .venv
 source .venv/bin/activate
@@ -66,12 +68,13 @@ For a spatial image, use verified row and column spacing or a calibrated extent.
 
 ## Examples
 
-All examples use synthetic data. The first four need only the core package.
+All examples use synthetic data. The examples without extras need only the core package.
 
 [![Method diagram showing how observations, motion estimates and strain calculations relate to validation.](docs/assets/recipes/flowchart_strain.png)](recipes/flowchart_strain.py)
 
 | Example | Run from the checkout |
 |---|---|
+| [Author–AI count example](docs/COAUTHOR_en.md#example-a-a-scientific-count-plot) | `python examples/coauthor_counts.py` |
 | [Image calibration](examples/geometry_comparison.py) | `python examples/geometry_comparison.py` |
 | [Method diagram](recipes/flowchart_strain.py) | `python recipes/flowchart_strain.py` |
 | [Image tiles and scale bars](recipes/image_tiles_and_scale.py) | `python recipes/image_tiles_and_scale.py` |
@@ -101,7 +104,7 @@ Run `python scripts/build.py --profile zoya-screen` after editing the default to
 
 ## Optional AI workflow and development
 
-The [figure skill](skills/zoyaplot-figure/SKILL.md) starts with the reader, main message and author’s sketch. The author confirms structure, data and version before signing off on the final artwork. Keep the sources, profile, exported figures and review notes together. [Workflow overview](docs/assets/workflow.pdf) · [Author guide in Chinese](docs/GUIDE_zh.md).
+The [figure skill](skills/zoyaplot-figure/SKILL.md) starts with the reader, main message and author’s sketch. The author confirms structure, data and version before signing off on the final artwork. Keep the sources, profile, exported figures and review notes together. [Workflow overview](docs/assets/workflow.pdf) · [Practical guide in English](docs/COAUTHOR_en.md) · [完整中文实战](docs/COAUTHOR_zh.md).
 
 ```bash
 python -m unittest discover -s tests -v
