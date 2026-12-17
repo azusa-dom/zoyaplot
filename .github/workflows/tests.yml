@@ -1,0 +1,96 @@
+name: Figure checks and package
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12"]
+    env:
+      MPLBACKEND: Agg
+      ZOYAPLOT_PROFILE: none
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install PDF font inspector
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends poppler-utils
+      - name: Build the wheel from the source archive
+        run: |
+          python -m pip install build
+          python -m build --outdir wheelhouse
+          python -m pip install wheelhouse/*.whl
+          python -m pip check
+      - name: Run the installed package outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: |
+          python -I -m zoyaplot.audit "$GITHUB_WORKSPACE/examples/audit/pass.json"
+          for profile in zoya-screen none paper; do
+            export ZOYAPLOT_PROFILE="$profile"
+            export ZOYAPLOT_OUT="$RUNNER_TEMP/$profile"
+            python -I "$GITHUB_WORKSPACE/examples/first_figure.py"
+            test -s "$ZOYAPLOT_OUT/first_figure.png"
+            python "$GITHUB_WORKSPACE/scripts/check.py" --profile "$profile" --panel-labels a \
+              "$ZOYAPLOT_OUT/first_figure.svg" "$ZOYAPLOT_OUT/first_figure.pdf"
+          done
+      - name: Install optional Graphviz test backend
+        if: matrix.python == '3.12'
+        run: npm ci --prefix optional/graphviz --ignore-scripts --no-audit --no-fund
+      - name: Run the source tests and quick start
+        run: |
+          python -m unittest discover -s tests -v
+          env -u ZOYAPLOT_PROFILE python examples/first_figure.py
+          env -u ZOYAPLOT_PROFILE python scripts/check.py examples/out/first_figure.svg --panel-labels a
+          python -m zoyaplot.audit examples/audit/pass.json
+          python scripts/build.py --profile paper --out "$RUNNER_TEMP/paper-style"
+          python scripts/build.py --profile zoya-screen
+          git diff --exit-code -- dist/
+      - name: Reproduce the human–AI worked example
+        env:
+          ZOYAPLOT_PROFILE: zoya-screen
+        run: |
+          python examples/coauthor_counts.py
+          python examples/coauthor_counts.py --draft-layout
+          cmp examples/out/coauthor/coauthor_counts.audit.json examples/out/coauthor/coauthor_counts_draft.audit.json
+          python -m zoyaplot.audit examples/out/coauthor/coauthor_counts.audit.json
+          python scripts/check.py --profile zoya-screen --panel-labels a \
+            examples/out/coauthor/coauthor_counts.svg examples/out/coauthor/coauthor_counts.pdf
+          python scripts/preview_widths.py examples/out/coauthor/coauthor_counts.png --out "$RUNNER_TEMP/review/counts"
+          for width in 600 660 800; do
+            test -s "$RUNNER_TEMP/review/counts/coauthor_counts-${width}px.png"
+          done
+          exit_code=0
+          python examples/coauthor_counts.py --practice-draft || exit_code=$?
+          test "$exit_code" -eq 1
+          exit_code=0
+          python -m zoyaplot.audit examples/out/coauthor/coauthor_counts_practice_draft.audit.json || exit_code=$?
+          test "$exit_code" -eq 1
+          python scripts/preview_widths.py examples/out/coauthor/coauthor_counts_practice_draft.png --out "$RUNNER_TEMP/review/counts"
+          test -s "$RUNNER_TEMP/review/counts/coauthor_counts_practice_draft-660px.png"
+          exit_code=0
+          python examples/coauthor_counts.py --demo-error || exit_code=$?
+          test "$exit_code" -eq 1
+          exit_code=0
+          python -m zoyaplot.audit examples/out/coauthor/coauthor_counts_bad.audit.json || exit_code=$?
+          test "$exit_code" -eq 1
+      - name: Render optional examples
+        if: matrix.python == '3.12'
+        run: |
+          python -m pip install -r requirements-composite.txt
+          python -m pip check
+          python examples/example_panels.py
+          python examples/example_composite.py
+          python scripts/check.py examples/out/example.svg examples/out/example.pdf --panel-labels a,b
+          python scripts/check.py examples/out/composite.svg examples/out/composite.pdf --panel-labels a

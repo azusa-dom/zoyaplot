@@ -5,7 +5,7 @@
     {
       "name": "zoyaplot",
       "source": "./",
-      "description": "Human-in-the-loop workflow for Nature-level editable vector figures."
+      "description": "Author-led workflow for editable scientific figures and evidence checks."
     }
   ]
 }

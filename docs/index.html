@@ -92,13 +92,13 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     <div class="col"><h3><i>2</i>说一句话</h3><p>就这一句。走哪些步骤、在哪里停下等你、这种图该读哪份参考，都写在技能里。</p><div class="code "><button class="cp" type="button" data-copy>复制</button><pre>用 zoyaplot-figure 做一张心肌应变的流程图。</pre></div><p style="margin-top:12px">可以顺手带上图宽（90 / 140 / 190 mm）、读者要记住的一句话、已有的草图或数据路径，都是可选的。只想先看个样子，换一种说法，助手会直接从 recipe 出一张草稿，并列出跳过了哪些确认：</p><div class="code "><button class="cp" type="button" data-copy>复制</button><pre>用 zoyaplot-figure 快速出一版心肌应变的流程图。</pre></div></div>
     <div class="col"><h3><i>3</i>每一步这样回复</h3>
       <dl><dt>pass</dt><dd>这一步通过，进入下一步。</dd><dt>pass with notes: …</dt><dd>通过，同时记下要带到后面的修改。</dd><dt>redo: …</dt><dd>这一步重做，写明哪里要改。</dd></dl>
-      <p style="margin-top:10px">想自己写脚本，直接跑一份 recipe 再改：</p><div class="code "><button class="cp" type="button" data-copy>复制</button><pre>git clone https://github.com/azusa-dom/zoyaplot.git
+      <p style="margin-top:10px">想自己写脚本？用 Python 3.10 以上画一条模拟曲线，再试一份独立的计数核对示例：</p><div class="code "><button class="cp" type="button" data-copy>复制</button><pre>git clone https://github.com/azusa-dom/zoyaplot.git
 cd zoyaplot
 python3 -m venv .venv &amp;&amp; source .venv/bin/activate
-pip install -r requirements.txt
-python scripts/build.py
-python recipes/flowchart_strain.py
-python scripts/check.py recipes/out/flowchart_strain.svg --panel-labels a,b,c</pre></div></div>
+python -m pip install .
+python examples/first_figure.py
+python scripts/check.py examples/out/first_figure.svg --panel-labels a
+python -m zoyaplot.audit examples/audit/pass.json</pre></div></div>
   </div>
 </div></section>
 
@@ -143,7 +143,8 @@ python scripts/check.py recipes/out/flowchart_strain.svg --panel-labels a,b,c</p
   <div class="gal">
     <figure class="wide"><img src="assets/workflow.png" alt="zoyaplot 总览图：Step 0 + 16 的矩阵、令牌与编译产物、检查器覆盖范围">
   <figcaption>总览：a 每一步谁动手、哪几步要作者签字、用哪个工具、留下什么文件；b 令牌与编译出的文件；c 检查器能判定的项目。</figcaption></figure>
-    <figure class="wide"><img src="assets/recipes/flowchart_strain.png" alt="流程图示例：从电影 CMR 到心肌应变" loading="lazy"><figcaption>流程图 · <code>python recipes/flowchart_strain.py</code></figcaption></figure>
+    <figure class="wide"><img src="assets/recipes/graphviz_framework_screen.png" alt="大字版科研验证框架图" loading="lazy"><figcaption>可选 Graphviz 框架图 · <code>python recipes/zoya_paper_graphviz_framework.py</code> · <a href="GRAPHVIZ.md">复现说明</a></figcaption></figure>
+    <figure class="wide"><img src="assets/examples/geometry_comparison.png" alt="大字版等比例图像示例" loading="lazy"><figcaption>物理尺度对照；圆环数据为模拟。</figcaption></figure>
     <figure><img src="assets/recipes/image_tiles_and_scale.png" alt="图像块与共享色标示例" loading="lazy"><figcaption>图像块与共享色标 · <code>python recipes/image_tiles_and_scale.py</code></figcaption></figure>
     <figure><img src="assets/recipes/small_multiples_and_table.png" alt="小多图与指标表示例" loading="lazy"><figcaption>小多图与指标表 · <code>python recipes/small_multiples_and_table.py</code></figcaption></figure>
   </div>

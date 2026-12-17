@@ -7,14 +7,14 @@ import json
 import math
 import re
 import subprocess
+import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-T = json.loads((ROOT / 'tokens/zoya_tokens.json').read_text())
-ALLOWED = set(json.loads((ROOT / 'dist/allowed_colors.json').read_text())['allowed']) | {'000000', 'FFFFFF'}
-CF = ROOT / 'dist/colormaps.json'
-CMAPS = json.loads(CF.read_text())['maps'] if CF.exists() else {}
+sys.path.insert(0, str(ROOT / "zoyaplot"))
+from _config import colour_whitelist, compile_maps, load_tokens, map_spec
+
 NUM = r'[-+]?(?:\d*\.\d+|\d+\.?\d*)(?:[eE][-+]?\d+)?'
 I = (1., 0., 0., 1., 0., 0.)
 DRAW = {'path', 'line', 'polyline', 'polygon', 'rect', 'circle', 'ellipse'}
@@ -110,7 +110,16 @@ class Report:
         return list(self.items.values())
 
 
-def check_svg(path, panel_labels=None):
+class Rules:
+    def __init__(self, profile=None):
+        self.tokens = load_tokens(profile)
+        self.allowed = set(colour_whitelist(self.tokens)["allowed"]) | {"000000", "FFFFFF"}
+        self.maps = compile_maps(self.tokens)
+
+
+def check_svg(path, panel_labels=None, *, rules=None):
+    rules = Rules() if rules is None else rules
+    T = rules.tokens
     r = Report()
     try:
         text = Path(path).read_text()
@@ -182,9 +191,10 @@ def check_svg(path, panel_labels=None):
             try:
                 lo, hi = float(el.attrib['data-zoya-vmin']), float(el.attrib['data-zoya-vmax'])
                 norm = el.attrib['data-zoya-norm']
-                if cmap not in CMAPS or not (math.isfinite(lo) and math.isfinite(hi) and lo < hi):
+                if not (math.isfinite(lo) and math.isfinite(hi) and lo < hi):
                     raise ValueError('unknown map or invalid limits')
-                kind = CMAPS[cmap]['kind']
+                spec = map_spec(rules.maps, cmap)
+                kind = spec['kind']
                 if norm != ('linear' if kind == 'sequential' else 'two-slope'):
                     raise ValueError('normalization does not match map kind')
                 if norm == 'two-slope' and not lo < float(el.attrib['data-zoya-center']) < hi:
@@ -232,9 +242,10 @@ def check_svg(path, panel_labels=None):
                     value = state.get('color', 'black')
                 try:
                     c = color(value)
-                    permitted = ALLOWED
+                    permitted = rules.allowed
                     if prop=='fill' and cmap and tag in DRAW:
-                        permitted = permitted | set(CMAPS[cmap]['colors'])
+                        spec = map_spec(rules.maps, cmap)
+                        permitted = permitted | set(spec['colors']) | {spec['bad']}
                     if c:
                         r.add('colours', 'PASS' if c in permitted else 'FAIL', f'{loc}: {prop}=#{c}')
                 except ValueError as e:
@@ -287,14 +298,19 @@ def main(argv=None):
     parser.add_argument('files', nargs='+', type=Path)
     parser.add_argument('--panel-labels', help='expected labels, e.g. a,b')
     parser.add_argument('--json', action='store_true')
+    parser.add_argument('--profile', help='paper, none, or a directory containing tokens.json')
     args = parser.parse_args(argv)
+    try:
+        rules = Rules(args.profile)
+    except (OSError, TypeError, ValueError, KeyError) as exc:
+        parser.error(str(exc))
     expected = args.panel_labels.split(',') if args.panel_labels else None
     output = []
     for path in args.files:
         if not path.is_file():
             checks = [{'name': 'input', 'status': 'FAIL', 'details': ['file does not exist']}]
         elif path.suffix.lower() == '.svg':
-            checks = check_svg(path, expected)
+            checks = check_svg(path, expected, rules=rules)
         elif path.suffix.lower() == '.pdf':
             checks = check_pdf(path)
         else:

@@ -11,115 +11,36 @@ Outputs (dist/):
   palette_report.md           which published colours were kept or dropped, and why
 Standard library only.
 """
-import colorsys, json, math, html
+import argparse
+import html
+import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DIST = ROOT / "dist"
-T = json.loads((ROOT / "tokens/zoya_tokens.json").read_text())
-SRC = json.loads((ROOT / "palettes/sources.json").read_text())
-C = T["color"]
+sys.path.insert(0, str(ROOT / "zoyaplot"))
+from _config import DEFAULT_PROFILE, colour_whitelist, compile_maps, load_tokens, palette, rgb, tint
 
 
-def rgb(h):
-    return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
-
-
-def lab(h):
-    def lin(c):
-        return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
-    r, g, b = map(lin, rgb(h))
-    x = (0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047
-    y = 0.2126 * r + 0.7152 * g + 0.0722 * b
-    z = (0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883
-    f = lambda t: t ** (1 / 3) if t > 0.008856 else 7.787 * t + 16 / 116
-    return 116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z))
-
-
-def de(a, b):
-    return math.dist(lab(a), lab(b))
-
-
-def forbidden(h):
-    hh, l, s = colorsys.rgb_to_hls(*rgb(h))
-    deg = hh * 360
-    return s >= C["forbidden_min_saturation"] and 0.08 < l < 0.95 and any(
-        lo <= deg <= hi for lo, hi in C["forbidden_hue_ranges_deg"])
-
-
-def tint(h, a):  # mix with white
-    return "".join(f"{round(255 - (255 - v * 255) * a):02X}" for v in rgb(h))
-
-
-def build_palette():
-    core = [v["hex"] for v in C["core"].values()]
-    chosen, report = list(core), []
-    # round-robin across published palettes so no single source dominates
-    pals = [(n, p["colors"]) for n, p in SRC["palettes"].items() if n != "zoya_core"]
-    order = [(n, cols[i]) for i in range(max(len(c) for _, c in pals)) for n, cols in pals if i < len(cols)]
-    for name, h in order:
-        if True:
-            if h in ("000000", "FFFFFF"):
-                continue
-            if forbidden(h):
-                report.append((name, h, "dropped", "yellow / orange-yellow / olive hue"))
-                continue
-            if colorsys.rgb_to_hls(*rgb(h))[2] > 0.9:
-                report.append((name, h, "dropped", "over-saturated for the restrained style"))
-                continue
-            if name == "okabe_ito":
-                report.append((name, h, "reference only", "colour-blind check, not used as palette"))
-                continue
-            near = min(chosen, key=lambda c: de(c, h))
-            d = de(near, h)
-            if d < 22:
-                report.append((name, h, "merged", f"too close to {near} (dE={d:.0f})"))
-            elif len(chosen) >= 12:
-                report.append((name, h, "not needed", "extended palette full (12)"))
-            else:
-                chosen.append(h)
-                report.append((name, h, "added", f"nearest kept {near} (dE={d:.0f})"))
-    return core, chosen[len(core):], report
-
-
-def main():
-    DIST.mkdir(exist_ok=True)
+def build(tokens, dist):
+    T, DIST = tokens, Path(dist)
+    C = T["color"]
+    core, extra, report = palette(T)
+    maps = compile_maps(T)
+    whitelist = colour_whitelist(T, core, extra)
+    DIST.mkdir(parents=True, exist_ok=True)
     (DIST / "templates").mkdir(exist_ok=True)
-    core, extra, report = build_palette()
-    # Compile separate continuous maps; do not add their samples to the categorical whitelist.
-    def resolve(key):
-        section, role = key.split(".")
-        value = C[section][role]
-        return value["hex"] if isinstance(value, dict) else value
-    maps = {}
-    for role, spec in C["maps"].items():
-        stops = [resolve(k) for k in spec["stops"]]
-        samples = []
-        for i in range(256):
-            x = i / 255 * (len(stops) - 1)
-            left = min(int(x), len(stops) - 2)
-            alpha = x - left
-            samples.append("".join(f"{round(255*(a*(1-alpha)+b*alpha)):02X}"
-                                   for a, b in zip(rgb(stops[left]), rgb(stops[left+1]))))
-        if any(forbidden(h) for h in samples):
-            raise ValueError(f"{role}: continuous map crosses a forbidden hue; revise its stops")
-        maps[role] = {"name": spec["name"], "kind": spec["kind"], "colors": samples, "bad": resolve(spec["bad"])}
     (DIST / "colormaps.json").write_text(json.dumps({"tokens_version": T["version"], "maps": maps}, indent=2) + "\n")
-    neutral = list(dict.fromkeys(C["neutral"].values()))
-    tints = [tint(h, a) for h in core for a in C["tints"]]
-    allowed = sorted(set(core + extra + neutral + tints))
-    (DIST / "allowed_colors.json").write_text(json.dumps(
-        {"core": core, "extended": extra, "neutral": neutral, "tints": tints, "allowed": allowed}, indent=1))
-
+    (DIST / "allowed_colors.json").write_text(json.dumps(whitelist, indent=1))
     ty, ln = T["type"], T["line_pt"]
     s = ty["size_pt"]
-    (DIST / "zoya.mplstyle").write_text(f"""# zoyaplot {T['version']} — generated from tokens/zoya_tokens.json, do not edit by hand
+    style = f"""# zoyaplot {T['version']} — generated from tokens/zoya_tokens.json, do not edit by hand
 # use: plt.style.use(['science', 'nature', 'no-latex', 'dist/zoya.mplstyle'])
 font.family: sans-serif
 font.sans-serif: {', '.join(ty['family'])}, Liberation Sans, DejaVu Sans
 font.size: {s['body']}
 axes.titlesize: {s['title']}
-axes.labelsize: {s['body']}
+axes.labelsize: {s.get('label', s['body'])}
 xtick.labelsize: {s['body']}
 ytick.labelsize: {s['body']}
 legend.fontsize: {s['body']}
@@ -149,12 +70,26 @@ savefig.dpi: 600
 svg.fonttype: none
 pdf.fonttype: 42
 ps.fonttype: 42
-""")
+"""
+    rc = T.get("rc", {})
+    if rc:
+        lines = [line for line in style.splitlines() if line.split(":", 1)[0].strip() not in rc]
+        for key, value in rc.items():
+            if isinstance(value, (list, tuple)):
+                value = ", ".join(map(str, value))
+            value = str(value)
+            if "\n" in key + value or "\r" in key + value:
+                raise ValueError("multiline style overrides are not supported")
+            if "#" in value:
+                value = '"' + value + '"'
+            lines.append(f"{key}: {value}")
+        style = "\n".join(lines) + "\n"
+    (DIST / "zoya.mplstyle").write_text(style, encoding="utf-8")
 
     gpl = ["GIMP Palette", "Name: zoyaplot", "Columns: 6", "#"]
     names = {v["hex"]: k for k, v in C["core"].items()}
-    for h in [*core, *extra, *neutral, *tints]:
-        r, g, b = (round(v * 255) for v in rgb(h))
+    for h in dict.fromkeys(core + extra + whitelist["neutral"] + whitelist["tints"] + whitelist["allowed"]):
+        r, g, b = rgb(h)
         gpl.append(f"{r:3d} {g:3d} {b:3d}\t{names.get(h, '')} #{h}".rstrip())
     (DIST / "zoya_palette.gpl").write_text("\n".join(gpl) + "\n")
 
@@ -238,13 +173,39 @@ ps.fonttype: 42
 
     lines = ["# Palette integration report", "",
              f"Generated by scripts/build.py from palettes/sources.json (tokens {T['version']}).", "",
-             f"Core ({len(core)}): " + ", ".join(core), f"Extended ({len(extra)}): " + ", ".join(extra) or "none", "",
+             f"Core ({len(core)}): " + ", ".join(core), f"Extended ({len(extra)}): " + (", ".join(extra) or "none"), "",
              "| source | colour | result | reason |", "|---|---|---|---|"]
     lines += [f"| {a} | #{b} | {c} | {d} |" for a, b, c, d in report]
     (DIST / "palette_report.md").write_text("\n".join(lines) + "\n")
-    print(f"core {len(core)} + extended {len(extra)}; allowed {len(allowed)}; written to {DIST}")
+    print(f"core {len(core)} + extended {len(extra)}; allowed {len(whitelist['allowed'])}; written to {DIST}")
     for a, b, c, d in report:
         print(f"  {a:10s} #{b} {c:15s} {d}")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--profile", help="zoya-screen (default), zoya-paper, paper, none, or a profile directory")
+    parser.add_argument("--out", type=Path, help="output directory (required for a custom profile)")
+    args = parser.parse_args(argv)
+    try:
+        tokens = load_tokens(args.profile)
+        out = args.out
+        path = Path(tokens["_profile"]).resolve() if tokens["_profile"] else None
+        canonical = path == ROOT / "profiles" / DEFAULT_PROFILE
+        if out is None:
+            if canonical:
+                out = ROOT / "dist"
+            elif path is None:
+                out = ROOT / "dist/profiles/legacy"
+            elif path.parent == ROOT / "profiles":
+                out = ROOT / "dist/profiles" / path.name
+            else:
+                parser.error("use --out to choose a separate directory for a custom profile")
+        if not canonical and out.resolve() == ROOT / "dist":
+            parser.error(f"dist/ is reserved for the {DEFAULT_PROFILE} default; select a separate --out")
+        build(tokens, out)
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        parser.error(str(exc))
 
 
 if __name__ == "__main__":

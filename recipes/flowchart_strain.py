@@ -8,11 +8,14 @@ c  which check is evidence for which claim, and what the reference methods encod
 
 Everything drawn here is constructed: the contours are ellipses and the curves are a formula. No patient data.
 """
+import os
 import sys
 from pathlib import Path
 
 import matplotlib as mpl; mpl.use("Agg")
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+# This archived layout was drawn at the legacy figure sizes.
+os.environ.setdefault("ZOYAPLOT_PROFILE","none")
 from zoyaplot import *
 
 F = Fig(190, 106); M = TH.margin; L = 18.0; note = TH.size["note"]

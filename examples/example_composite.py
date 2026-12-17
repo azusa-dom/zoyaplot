@@ -6,6 +6,8 @@ All displayed values and labels are saved to a recipe alongside SVG/PDF/PNG.
 import json
 import sys
 from pathlib import Path
+import os
+os.environ.setdefault("ZOYAPLOT_PROFILE","none")
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
@@ -22,7 +24,11 @@ from plot_support import tokens, colormap, annotate_svg
 T = tokens()
 OUT = ROOT / 'examples/out'
 OUT.mkdir(parents=True, exist_ok=True)
-plt.style.use(['science', 'nature', 'no-latex', str(ROOT / 'dist/zoya.mplstyle')])
+plt.style.use(['science', 'nature', 'no-latex'])
+sys.path.insert(0,str(ROOT))
+from zoyaplot import Theme
+from zoyaplot._config import load_tokens
+Theme(load_tokens('none')).apply()
 # Constructed matrix for layout verification only. No estimator was evaluated.
 widths = np.array([2, 4, 6, 8, 10])
 contrasts = np.array([1, 2, 3, 4])

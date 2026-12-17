@@ -2,16 +2,29 @@
 
 | Resource | Used for | Reference |
 |---|---|---|
-| SciencePlots (J. D. Garrett) | Base matplotlib style | https://github.com/garrettj403/SciencePlots |
+| SciencePlots (J. D. Garrett) | Style layers in the panel and composite examples | https://github.com/garrettj403/SciencePlots |
 | ggsci NPG palette (N. Xiao) | Candidate colours, inspired by *Nature Reviews Cancer* | https://search.r-project.org/CRAN/refmans/ggsci/html/pal_npg.html |
 | Paul Tol, *Colour Schemes*, SRON/EPS/TN/09-002 | Colour-blind-safe candidate colours | https://sronpersonalpages.nl/~pault/data/colourschemes.pdf |
 | Okabe & Ito, Color Universal Design; Wong B. (2011) *Nat Methods* 8:441 | Colour-blind reference | https://jfly.uni-koeln.de/color/ |
-| Crameri F., Shephard G. E., Heron P. J. (2020) *Nat Commun* 11:5444 | Sequential / diverging colour maps via `cmcrameri` (MIT) | https://pypi.org/project/cmcrameri/ |
+| Crameri F., Shephard G. E., Heron P. J. (2020) *Nat Commun* 11:5444 | Background on colour maps; optional external `cmcrameri`, not installed by default | https://pypi.org/project/cmcrameri/ |
 | Rougier N. P., Droettboom M., Bourne P. E. (2014) Ten Simple Rules for Better Figures. *PLoS Comput Biol* 10:e1003833 | Critique checklist | https://doi.org/10.1371/journal.pcbi.1003833 |
-| ChenLiu-1996/figures4papers (CC BY-NC 4.0) | Inspiration for the restrained core palette (colour values only) | https://github.com/ChenLiu-1996/figures4papers |
+| ChenLiu-1996/figures4papers (CC BY-NC 4.0) | Core palette provenance; see the [upstream licence](https://github.com/ChenLiu-1996/figures4papers/blob/main/LICENSE) | https://github.com/ChenLiu-1996/figures4papers |
 | Anthropic skill-creator (Apache-2.0) | Tool used to create and test skills; not bundled | https://github.com/anthropics/skills |
 
-Palette status in `palettes/sources.json`: "verified" values were checked against a source on 2026-12-12; "recalled" values should be re-checked against the original before a release.
+## What a release needs to verify
+
+The MIT licence covers the original zoyaplot code and workflow. It does not
+relicense upstream material, fonts, datasets or figures. The palette inventory
+(`palettes/sources.json` in Git, `zoyaplot/_assets/palettes/sources.json` in the wheel)
+describes the core palette as derived from figures4papers. That project identifies
+its licence as CC BY-NC 4.0. Review the provenance and intended use before
+redistributing the palette. If permission is unclear, seek it or replace the
+affected palette and regenerate the styles, examples and previews.
+
+The inventory records an earlier source check (2026-12-12). Some candidate
+values are explicitly labelled “recalled” or only partially checked. Verify those
+entries against the original references before a release. A successful build
+tests neither colour provenance nor accessibility.
 
 ## Workflow additions in 0.2.0
 
@@ -32,3 +45,7 @@ behavior. See `docs/CHECKS.md` for the actual checker scope. The default continu
 maps are custom interpolations of Zoya token colours, not Crameri maps, and are not
 claimed to be perceptually uniform. cmcrameri remains an available external dependency
 for separately evaluated author-selected mappings; it is not the default heatmap path.
+
+## Optional Graphviz diagram backend
+
+[Graphviz](https://graphviz.org/license/) supplies graph layout under the Eclipse Public License 2.0. The optional pinned [Viz.js JavaScript wrapper](https://github.com/mdaines/viz-js/blob/v3/LICENSE) is MIT; its Graphviz engine retains upstream terms. No optional executable, WASM bundle, clinical images or upstream icons are distributed with this project.

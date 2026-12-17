@@ -2,3 +2,19 @@ examples/out/
 __pycache__/
 .DS_Store
 recipes/out/
+
+# Local development and Python packaging. dist/ also stores tracked styles.
+.venv/
+*.egg-info/
+.pytest_cache/
+build/
+wheelhouse/
+dist/*.whl
+dist/*.tar.gz
+dist/profiles/
+
+# Local Graphviz (WASM) install
+optional/graphviz/node_modules/
+
+# Generated local specimen
+dist/specimen_A4_screen.pdf

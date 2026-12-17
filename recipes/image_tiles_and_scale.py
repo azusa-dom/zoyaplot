@@ -4,10 +4,13 @@ Layout family: (a) image tiles on one field of view, an enlarged native-pixel ti
 profile; (b) one field overlaid on the image at five scales, with the summary plots underneath.
 To reuse: replace the block marked DATA, keep the layout numbers, re-run, read the text check.
 """
+import os
 import sys
 from pathlib import Path
 import matplotlib as mpl; mpl.use("Agg")
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+# This archived layout was drawn at the legacy figure sizes.
+os.environ.setdefault("ZOYAPLOT_PROFILE","none")
 from zoyaplot import *
 
 # ---------------------------------------------------------------- DATA (constructed)

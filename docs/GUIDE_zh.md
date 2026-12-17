@@ -1,6 +1,6 @@
 # zoyaplot · 作者操作手册
 
-这份手册和 [AI Skill](../skills/zoyaplot-figure/SKILL.md) 使用同一条 Step 0 + 16 步主线。你负责科学信息、草图、素材选择、关键判断与人工终稿；AI 准备文件、作图、检查和记录。完整流程图在 [README](../README.md#逐步说明)。
+这份手册和 [AI Skill](../skills/zoyaplot-figure/SKILL.md) 使用同一条 Step 0 + 16 步主线。你负责科学信息、草图、素材选择、关键判断与人工终稿；AI 准备文件、作图、检查和记录。完整流程图在 [工具参考](TOOLS_zh.md#逐步说明)。
 
 ## 开始前：设计系统只确认一次
 
