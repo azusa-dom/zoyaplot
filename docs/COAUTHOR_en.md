@@ -1,6 +1,6 @@
 # Detailed reference: make scientific figures with zoyaplot
 
-**If you use AI to help make a figure, work on it together.** AI can render a neat plot without noticing that the comparison is wrong or that the reader doesn't know where to look. You decide the claim, evidence, visual priorities, permissions and final figure. AI can write and rerun code, propose arrangements, and check repeated details. zoyaplot needs no AI to run.
+You decide the claim, evidence, visual priorities, permissions and final version. The assistant prepares drafts, reruns the code and checks each revision. At each decision point, it shows the relevant material and waits for your reply. For a table, review a header and a few rows at manuscript width before checking the populated table against the source.
 
 New here? Follow the [five-minute visual walkthrough](FIRST_FIGURE_en.md) before using this reference.
 

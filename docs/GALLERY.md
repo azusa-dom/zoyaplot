@@ -2,6 +2,8 @@
 
 [中文图册](../README.md) · [Gallery in English](../README.en.md) · [绘图代码 / Code](../examples/gallery) · [图表合订版 / Paired PDF](assets/gallery/plates.pdf) · [Tables · LaTeX](assets/gallery/gallery-tables.tex) · [Tables · PDF](assets/gallery/gallery-tables.pdf)
 
+本页记录[图表样例](../README.md#gallery)的模拟设定与数值。制作自己的论文图表时，请从[作者和 AI 的协作流程](../README.md#start)开始。
+
 三组实验都由公式或固定种子的伪随机数生成。示例中的毫米、阈值和参数用于解释模拟模型，没有使用患者影像或真实研究记录。下文的结果只适用于给定的模型和取样条件。
 
 These examples use analytic signals and seeded noise. They illustrate measurement and layout choices. The thresholds have no clinical interpretation.
@@ -39,7 +41,7 @@ The undeformed annulus has radii 16 and 29 mm. A 360 × 360 grid spans 68 mm per
 
 $$u(\theta,t) = [2 + 6\exp(-4\ln(2)(\theta/w)^2)]\sin^2(\pi t)\ \mathrm{mm}.$$
 
-At peak phase, the point maximum is 8 mm. For a sector average centred at offset δ, the retained fraction is the mean excess above 2 mm divided by 6 mm. Integrating the Gaussian with the error function gives the table values. At w = 30°, a centred 15° window retains 94.5% of the excess. With 20° miscentring it retains 31.5%. A narrower sector can be more sensitive to position.
+At peak phase, the point maximum is 8 mm. For a sector average centred at offset δ, the retained fraction is the mean excess above 2 mm divided by 6 mm. Integrating the Gaussian with the error function gives the table values. At w = 30°, a centred 15° window retains 94.5% of the excess. With 20° miscentring it retains 31.5%. A centred 120° window retains 26.6%. A narrower sector can be more sensitive to position.
 
 <a id="agreement"></a>
 
@@ -57,7 +59,7 @@ For each of 240 evenly spaced bin midpoints x between 4 and 20 mm, the three est
 | Compression | `12 + 0.72(x − 12) + 0.85z` |
 | Rising noise | `x + [0.25 + 0.15(x − 4)]z` |
 
-Errors are estimate minus target. Each 4 mm interval contains 60 targets. Pearson’s r measures linear association. The empirical cumulative distribution at threshold c counts absolute errors ≤ c divided by 240. The table reports the complementary count at 2 mm. P5 and P95 are empirical percentiles. Pooled metrics are recomputed from the 240 errors for each mechanism. The three estimates of a given target are paired.
+Errors are estimate minus target. Each 4 mm interval contains 60 targets. Pearson’s r measures linear association. The empirical cumulative distribution at threshold c counts absolute errors ≤ c divided by 240. The table reports the complementary count at 2 mm. P5 and P95 are empirical percentiles. Pooled metrics are recomputed from the 240 errors for each mechanism. The three estimates of a given target are paired. For compression, r = 0.967. The pooled mean error is +0.05 mm, compared with +1.56 mm and −1.76 mm in the lowest and highest strata.
 
 <a id="temporal"></a>
 
@@ -69,7 +71,7 @@ Errors are estimate minus target. Each 4 mm interval contains 60 targets. Pearso
 
 The 80-frame reference is the sum of Gaussian peaks with centres 30 and 50, standard deviations 4 and 7 frames, and amplitudes 1 and 0.36. A fixed 96 × 80 standard normal array (seed 391) is scaled to each noise level and reused across windows. All windows are centred circular moving averages. Width 1 is the raw signal. Panel a uses noise SD 0.12 and a common signed error scale from −0.65 to +0.65. Panel b covers every odd width from 1 to 23 frames.
 
-Waveform RMSE is computed within each trial before averaging. Peak amplitude error is the difference of sampled maxima. Timing error uses the absolute difference between their frame indices, with the first occurrence used for ties. MAE denotes mean absolute error. Across the examples SD uses n − 1, and quantiles use linear interpolation.
+Waveform RMSE is computed within each trial before averaging. Peak amplitude error is the difference of sampled maxima. Timing error uses the absolute difference between their frame indices, with the first occurrence used for ties. MAE denotes mean absolute error. At noise SD 0.24, extending the window from 5 to 11 frames changes mean RMSE from 0.107 to 0.099 and peak MAE from 0.083 to 0.231. Across the examples SD uses n − 1, and quantiles use linear interpolation.
 
 ## 自检与迁移 · Check before reuse
 

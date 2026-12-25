@@ -108,17 +108,24 @@ class Gallery(unittest.TestCase):
             self.assertNotIn(r"\input{", source)
             self.assertEqual(source, (ASSETS / "gallery-tables.tex").read_text(encoding="utf8"))
 
-    def test_readme_results(self):
+    def test_documented_simulation_values(self):
         x, y = agreement.simulate()
         rows = temporal.sweep(0.24)
+        text = (ROOT / "docs/GALLERY.md").read_text(encoding="utf8")
+        labels = [f"{100*spatial.retention(s):.1f}%" for s in (15, 120)]
+        labels.extend([f"{np.corrcoef(x,y[1])[0,1]:.3f}", f"{(y[1]-x).mean():+.2f}"])
+        labels.extend(f"{abs((y[1]-x)[sl].mean()):.2f}" for sl in (slice(60), slice(-60, None)))
+        labels.extend(f"{v:.3f}" for v in rows[[2, 5], :2].flat)
+        for value in labels:
+            self.assertIn(value, text)
+
+    def test_readme_guides_link_the_workflow_and_examples(self):
         for lang in ("README.md", "README.en.md"):
             text = (ROOT / lang).read_text(encoding="utf8")
-            labels = [f"{100*spatial.retention(s):.1f}%" for s in (15, 120)]
-            labels.extend([f"{np.corrcoef(x,y[1])[0,1]:.3f}", f"{(y[1]-x).mean():+.2f}"])
-            labels.extend(f"{abs((y[1]-x)[sl].mean()):.2f}" for sl in (slice(60), slice(-60, None)))
-            labels.extend(f"{v:.3f}" for v in rows[[2, 5], :2].flat)
-            for value in labels:
-                self.assertIn(value, text)
+            for guide in ("zoyaplot-figure", "compact-paper"):
+                self.assertIn(f"skills/{guide}/SKILL.md", text)
+            self.assertLess(text.index('id="review"'), text.index('id="gallery"'))
+            self.assertLess(text.index('id="gallery"'), text.index('id="setup"'))
             for name in ("spatial", "agreement", "temporal", "table-1", "table-2", "table-3"):
                 self.assertIn(f"assets/gallery/{name}.png", text)
             self.assertNotRegex(text, r"v10[78]")

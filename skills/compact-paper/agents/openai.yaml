@@ -1,4 +1,4 @@
 interface:
   display_name: "紧凑科研图表 · Compact Paper"
-  short_description: "根据研究问题排版多面板科研图和可编辑学术表格"
-  default_prompt: "请用 $compact-paper 根据原稿的科学问题和数据结构逐图逐表设计，采用紧凑的对照图与黑白表格，保留证据并检查最终版面。"
+  short_description: "和作者逐轮确认科研图表的内容、布局和最终版本"
+  default_prompt: "请用 $compact-paper 读原稿和数据，先给我看实际栏宽的图表样张，等我确认内容和风格再排整版。保留数据和全部面板，每轮展示修改稿，等我选版并明确确认后再定稿。"

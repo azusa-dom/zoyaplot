@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>zoyaplot · 科研图表与可复现实例</title>
-<meta name="description" content="用模拟实验演示多面板科学图、分组学术表格和可复现的 Matplotlib 与 LaTeX 工作流。">
+<title>zoyaplot · 与 AI 协作制作科研图表</title>
+<meta name="description" content="作者和 AI 从原稿、草图与数据出发，逐轮确认论文图表的内容和风格。附可复现的多面板图与 LaTeX 表格。">
 <style>
 :root { --k: #11171E; --navy: #165C9C; --red: #A12234; --teal: #42949E; --grey: #414B56; --rule: #BCC5D2; --navy15: #DBE4EF; --red15: #F4E3E3; --g15: #EEEEEE; }
 * { box-sizing: border-box; }
@@ -74,13 +74,12 @@ header small {color:var(--navy)}
 .wrap {padding-inline:clamp(12px, 3vw, 26px)}
 nav .wrap {gap:6px 20px}
 section, tr[id], #gallery {scroll-margin-top:78px}
-#gallery {padding-block:10px 6px}
 .choose, .options, .files, .resources {display:flex;align-items:center;flex-wrap:wrap;gap:5px 16px}
 .choose {justify-content:space-between;padding-bottom:9px;border-bottom:1px solid var(--rule)}
 .options button {color:var(--grey);font:inherit;font-size:14px;background:white;cursor:pointer;
   padding:5px 0;border:0;border-bottom:2px solid transparent}
 .options button[aria-pressed=true] {color:var(--navy);font-weight:bold;border-color:var(--navy)}
-.study h2 {display:block;margin:12px 0 4px}
+
 .study figure {max-width:898px;margin:10px auto}
 .study img {border:0}
 .study p {font-size:14px}
@@ -88,8 +87,18 @@ section, tr[id], #gallery {scroll-margin-top:78px}
 .study {margin-bottom:10px}
 a {text-underline-offset:3px}
 h3 {margin:10px 0 4px}
-#start .code {margin-top:10px}
-#start p {margin-top:8px}
+#start .code, #setup .code {margin-top:10px}
+#start p, #review p, #setup p {margin-top:8px}
+#gallery {padding-top:22px}
+#gallery>.resources {font-size:14px;margin-bottom:10px}
+section.wrap {padding-block:18px 6px}
+@media(min-width:901px) {
+  #review td:first-child {width:15%}
+  #review td:nth-child(2) {width:42%}
+}
+#review .steps .stage {font-weight:600}
+.study h3 {font-size:17px}
+#review details p {padding-left:12px;border-left:2px solid var(--rule)}
 summary {font-weight:bold;cursor:pointer;margin:10px 0;color:var(--navy)}
 button:focus-visible, summary:focus-visible {outline:2px solid var(--navy);outline-offset:3px}
 td {overflow-wrap:anywhere}
@@ -104,10 +113,10 @@ h2 {flex-wrap:wrap}
   nav .wrap a {padding-block:3px}
   h1 {font-size:25px}
   header p, .study .files {font-size:13px}
-  .study h2 {font-size:17px}
+
   .choose {gap:1px}
   .choose .options {width:100%;justify-content:space-between}
-  .study h2 {margin-top:8px}
+
   .steps tbody, .types tbody {display:block}
   .steps tr.ph em {float:none;display:block}
 }
@@ -117,19 +126,47 @@ h2 {flex-wrap:wrap}
 <header><div class="wrap">
   <div class="top"><h1>zoyaplot<small>Scientific figures &amp; tables</small></h1>
   <div class="resources"><a href="https://github.com/azusa-dom/zoyaplot/">GitHub</a><a href="https://github.com/azusa-dom/zoyaplot/blob/main/README.en.md" lang="en">English</a></div></div>
-  <p>按毫米排版多面板科研图，从同一组模拟数据生成可编辑的 LaTeX 表格。点击图表查看原尺寸文件。</p>
+  <p>和 AI 一起制作、审阅和修改论文图表。作者决定要表达的内容和采用的风格，AI 负责试排、核对数据和按批注改稿。每次需要你判断时，助手会停下来等你回复。</p>
 </div></header>
 <nav aria-label="本页导航"><div class="wrap">
-  <a href="#gallery">模拟图册</a><a href="assets/gallery/plates.pdf">图册 PDF</a><a href="#start">安装与复现</a><a href="#more">更多示例</a>
-  <a href="#types">图型选择</a><a href="#steps">作者流程</a>
+  <a href="#start">开始协作</a><a href="#review">逐轮审核</a><a href="#gallery">图表样例</a><a href="#setup">本地复现</a><a href="#types">图型选择</a><a href="#steps">完整流程</a>
 </div></nav>
 <main>
-<section id="gallery" class="wrap" aria-label="模拟图册">
+<section id="start" class="wrap">
+  <h2>开始协作</h2>
+  <p>用 Codex 打开 <a href="https://github.com/azusa-dom/zoyaplot">zoyaplot 仓库</a>的本地副本，或在 Claude Code 中<a href="https://github.com/azusa-dom/zoyaplot/blob/main/docs/COMPACT_PAPER.md#claude-code">安装插件</a>。准备好正文段落、数据和变量说明。新图可以从一张手绘草图开始，改稿时可以直接在原图或原表上批注。</p>
+  <div class="code"><button class="cp" type="button" data-copy>复制</button><pre>用 zoyaplot 帮我修改图 3 和表 2。正文在 results.tex，数据在 results.csv。
+先读正文和图表注释，列出各面板、各列对应的数据，以及你不确定的地方。
+按我在原稿上的批注，先试排两个面板，表格先排表头和前几行。等我看过样张再排整版。
+保留原始数据和全部面板。每轮都给我看实际修改结果，等我回复后再继续。</pre></div>
+  <p>只做一张图或一份表格时，保留对应的材料和要求即可。第一次合作，先按论文的实际栏宽试排一小段，确定哪些样式需要全篇统一。拿不准时，可以让助手把同一份数据按两种方式分组，放在一起比较。</p>
+</section>
+<section id="review" class="wrap">
+  <h2>从草稿到定稿</h2>
+  <table class="steps"><thead><tr><th>阶段</th><th>AI 提供</th><th>作者确认</th></tr></thead>
+    <tbody>
+      <tr><td class="stage">确定内容</td><td data-l="AI 提供">原文、图表和源数据的对应关系，尚未明确的定义</td><td data-l="作者确认">主要比较、分析单位和不能省略的内容</td></tr>
+      <tr><td class="stage">试排样张</td><td data-l="AI 提供">实际栏宽下的代表性面板或带表头的几行样表</td><td data-l="作者确认">字体、颜色、线型、间距和全篇沿用的规则</td></tr>
+      <tr><td class="stage">确认布局</td><td data-l="AI 提供">面板草图、行列分组、图例与表注的位置</td><td data-l="作者确认">阅读顺序、哪些结果需要放在一起比较</td></tr>
+      <tr><td class="stage">核对数据</td><td data-l="AI 提供">完整图表及数值与来源的对照</td><td data-l="作者确认">分母、单位、区间、缺失值、坐标轴和色标</td></tr>
+      <tr><td class="stage">选择版本</td><td data-l="AI 提供">同宽的新旧稿、逐项改动和待核事项</td><td data-l="作者确认">用哪一版，以及还需要修改的地方</td></tr>
+      <tr><td class="stage">确认定稿</td><td data-l="AI 提供">最终尺寸的 PDF、图表注、可编辑源文件和检查记录</td><td data-l="作者确认">科学含义、版式和具体提交版本</td></tr>
+    </tbody></table>
+  <p>确认草图后，助手可以制作初稿。填入数据后再看一次整版，核对图表和正文。<strong>只有作者明确同意的版本才能定稿。</strong> 批注、版本选择和定稿意见保存在 <code>CHECK.md</code>。</p>
+  <details><summary>看一轮改稿对话</summary>
+  <p><b>作者</b>　图里的 b、c 贴近一点，横轴对齐，图例能共用就共用。表里把样本量放到组名旁边。</p>
+  <p><b>AI</b>　我核对了图注。b 里蓝色表示方法 A，c 里蓝色表示对照组。合用图例会把两个含义混在一起。另外，表里同一组的两个指标，有效样本量不一样。</p>
+  <p><b>作者</b>　那就先保留两套图例，横轴对齐。把每个指标的有效样本量写在对应列里。新旧两版按相同栏宽排在一起给我看。</p>
+  </details>
+</section>
+<section id="gallery" class="wrap" aria-label="图表样例">
+  <h2>图表样例<small>三组示例均使用模拟数据。点击图表可查看原尺寸。</small></h2>
+  <div class="resources"><a href="assets/gallery/plates.pdf">图表合订 PDF</a><a href="assets/gallery/gallery-tables.tex">可编辑 LaTeX 表格</a><a href="#more">更多示例</a></div>
   <div class="choose" id="controls" hidden>
-    <div class="options" role="group" aria-label="选择实验">
-      <button data-demo="spatial">01　空间平均</button>
-      <button data-demo="agreement">02　分层误差</button>
-      <button data-demo="temporal">03　时序平滑</button>
+    <div class="options" role="group" aria-label="选择示例">
+      <button data-demo="spatial">01 图像与剖面</button>
+      <button data-demo="agreement">02 配对比较</button>
+      <button data-demo="temporal">03 时间序列</button>
     </div>
     <div class="options" role="group" aria-label="选择内容">
       <button data-mode="pair">图和表</button>
@@ -139,7 +176,7 @@ h2 {flex-wrap:wrap}
   </div>
   <div aria-live="polite">
     <article class="study" id="spatial">
-      <h2>空间平均会掩盖多少局部变化？</h2><p>固定特征宽度为 30°。扇区从 15° 扩大到 120°，保留的局部对比度从 94.5% 降到 26.6%。表中还列出了取样偏移的影响。</p>
+      <h3>影像面板、局部剖面与分组曲线</h3><p>左侧的图像和剖面共用取样位置，右侧按组对齐曲线。图像的物理比例、取样范围和色标可以在同一页核对。</p>
       <figure data-view="chart"><a href="assets/gallery/spatial.png">
         <img src="assets/gallery/spatial.png" alt="模拟环形网格、位移场、共轴剖面、时间曲线与保留率等高线" loading="eager"></a></figure>
       <figure data-view="table"><a href="assets/gallery/gallery-tables.pdf#page=1">
@@ -155,7 +192,7 @@ h2 {flex-wrap:wrap}
       </div>
     </article>
     <article class="study" id="agreement">
-      <h2>相关性很高，误差还会随目标值变化吗？</h2><p>压缩模型的相关系数为 0.967。平均误差在最低组为 +1.56 mm，在最高组为 −1.76 mm，合并后仅为 +0.05 mm。</p>
+      <h3>配对散点图、误差分布与区间图</h3><p>每列对应一种方法，估计值和误差上下对齐。表中保留各分组和总体结果，便于查阅样本量、分位数和超出给定范围的计数。</p>
       <figure data-view="chart"><a href="assets/gallery/agreement.png">
         <img src="assets/gallery/agreement.png" alt="配对散点、误差分布及分层均值和标准差" loading="lazy"></a></figure>
       <figure data-view="table"><a href="assets/gallery/gallery-tables.pdf#page=2">
@@ -171,7 +208,7 @@ h2 {flex-wrap:wrap}
       </div>
     </article>
     <article class="study" id="temporal">
-      <h2>波形误差更小，峰值也更准吗？</h2><p>噪声标准差为 0.24，窗口从 5 帧加宽到 11 帧，波形 RMSE 从 0.107 降至 0.099，峰值幅度 MAE 从 0.083 升至 0.231。</p>
+      <h3>时间序列、误差热图与参数比较</h3><p>每列的曲线与热图沿时间轴对齐。不同条件下的热图共用色标，三个汇总指标各自保留纵轴和单位。</p>
       <figure data-view="chart"><a href="assets/gallery/temporal.png">
         <img src="assets/gallery/temporal.png" alt="四种平滑窗口下的波形、逐次误差和三项性能指标" loading="lazy"></a></figure>
       <figure data-view="table"><a href="assets/gallery/gallery-tables.pdf#page=3">
@@ -189,7 +226,7 @@ h2 {flex-wrap:wrap}
 
   </div>
 </section>
-<section id="start" class="wrap">
+<section id="setup" class="wrap">
   <h2>本地复现 <small>Python 3.10+ · macOS / Linux</small></h2>
   <p>从干净的工作目录运行。成图、数据和表格源码保存在 <code>examples/out/gallery/</code>。重复运行请用 <code>--out</code> 指定一个新目录。</p>
   <div class="code"><button class="cp" type="button" data-copy>复制</button><pre>git clone https://github.com/azusa-dom/zoyaplot.git
@@ -216,7 +253,7 @@ python -m examples.gallery</pre></div>
   </details>
 </section>
 <section id="types"><div class="wrap">
-  <h2>按图型选择检查重点<small>可选协作流程</small></h2>
+  <h2>按图型选择检查重点</h2>
   <table class="types"><thead><tr><th>图型</th><th>重点步骤</th><th>助手会读（references/）</th><th>可复制到对话中的说明</th></tr></thead><tbody><tr><td><b>方法 / 流程图</b></td><td class="c">1 · 5 · 6</td><td><code>method-diagrams.md</code></td><td class="say"><button class="cp" type="button" data-copy>复制</button><span>这是方法图：先把输入输出、训练与推理、参考量与估计量的关系列成清单给我确认，再搭骨架。纯代码出图时从 recipes/flowchart_strain.py 起稿。</span></td></tr><tr><td><b>数据图</b></td><td class="c">7 · 8</td><td><code>design-craft.md · recipes.md</code></td><td class="say"><button class="cp" type="button" data-copy>复制</button><span>这是数据图：根据需要比较的量确定版式，save() 的文字检查清零后再给我看。</span></td></tr><tr><td><b>组合热图</b></td><td class="c">7</td><td><code>composite-panels.md</code></td><td class="say"><button class="cp" type="button" data-copy>复制</button><span>这是组合热图：需要联动行列时可用 Marsilea，行列顺序固定，色标范围和中心写明。</span></td></tr><tr><td><b>医学图像面板</b></td><td class="c">3 · 8 · 12</td><td><code>image-panels.md</code></td><td class="say"><button class="cp" type="button" data-copy>复制</button><span>这是图像面板：只用我提供的真实图像，组图前核对物理尺度、时相和显示窗宽。</span></td></tr><tr><td><b>修改旧图</b></td><td class="c">2 · 9 · 10</td><td><code>visual-review.md</code></td><td class="say"><button class="cp" type="button" data-copy>复制</button><span>这是旧图修改：先让我说明哪些可以换、哪些必须保留，之后只改我点名的对象。</span></td></tr></tbody></table>
 </div></section>
 
@@ -225,7 +262,7 @@ python -m examples.gallery</pre></div>
   <div class="legend"><span class="tag au">作者</span>你来做<span class="tag ai">助手</span>助手来做<span class="tag gate">作者确认</span>你回复后才继续</div>
   <table class="steps"><thead><tr><th>#</th><th>步骤</th><th>这一步发生什么</th><th>你准备</th><th>你拿到</th><th>这样说</th></tr></thead><tbody>
 <tr class="ph"><th colspan="6"><span>每个课题一次</span>样式<em>Step 0</em></th></tr>
-<tr class="gate" id="step-0"><td class="n">0</td><td class="nm"><b>设计令牌</b><span class="tag gate">作者确认</span></td><td data-l="这一步">助手编译样式并出一张 A4 样张，你打印出来确认颜色语义、小字和细线。</td><td data-l="你准备">配色语义、打印样张的反馈</td><td data-l="你拿到">冻结的 tokens 版本和 dist/ 样式文件</td><td class="say" data-l="这样说"><button class="cp" type="button" data-copy>复制</button><span>运行 scripts/build.py 和 scripts/specimen.py，把样张路径给我。我打印核对后回复你。</span></td></tr>
+<tr class="gate" id="step-0"><td class="n">0</td><td class="nm"><b>确认样式</b><span class="tag gate">作者确认</span></td><td data-l="这一步">助手编译样式并出一张 A4 样张，你打印出来确认颜色语义、小字和细线。</td><td data-l="你准备">配色语义、打印样张的反馈</td><td data-l="你拿到">冻结的 tokens 版本和 dist/ 样式文件</td><td class="say" data-l="这样说"><button class="cp" type="button" data-copy>复制</button><span>运行 scripts/build.py 和 scripts/specimen.py，把样张路径给我。我打印核对后回复你。</span></td></tr>
 <tr class="ph"><th colspan="6"><span>阶段一</span>把要讲的事说清楚<em>Step 1–4</em></th></tr>
 <tr class="au" id="step-1"><td class="n">1</td><td class="nm"><b>信息</b><span class="tag au">作者</span></td><td data-l="这一步">你用一句话说清读者要记住什么，再给每个 panel 说一句作用。</td><td data-l="你准备">一句核心信息、读者是谁、每个 panel 的作用</td><td data-l="你拿到">方法图：一份待你确认的科学关系清单</td><td class="say" data-l="这样说"><button class="cp" type="button" data-copy>复制</button><span>核心信息是「……」。读者是……。panel a 讲……，panel b 讲……。把你看到的歧义列出来。</span></td></tr>
 <tr class="au" id="step-2"><td class="n">2</td><td class="nm"><b>草图</b><span class="tag au">作者</span></td><td data-l="这一步">你画 2–3 个缩略布局，决定阅读顺序、主角和面积。</td><td data-l="你准备">2–3 张手绘缩略布局，拍照即可</td><td data-l="你拿到">草图歧义说明，可选一个参考构图</td><td class="say" data-l="这样说"><button class="cp" type="button" data-copy>复制</button><span>这是我的草图（附图）。按它来，指出你读不明白的地方。</span></td></tr>
@@ -233,14 +270,14 @@ python -m examples.gallery</pre></div>
 <tr class="gate" id="step-4"><td class="n">4</td><td class="nm"><b>需求单</b><span class="tag gate">作者确认</span></td><td data-l="这一步">助手把前面的信息合成一份 brief.md，你一次确认。</td><td data-l="你准备">读一遍 brief.md</td><td data-l="你拿到">brief.md</td><td class="say" data-l="这样说"><button class="cp" type="button" data-copy>复制</button><span>把尺寸、panel、素材版本、布局、保护元素和未确认项合成 brief.md，等我确认。</span></td></tr>
 <tr class="ph"><th colspan="6"><span>阶段二</span>搭出能读懂的结构<em>Step 5–6</em></th></tr>
 <tr class="ai" id="step-5"><td class="n">5</td><td class="nm"><b>骨架</b><span class="tag ai">助手</span></td><td data-l="这一步">助手按草图和毫米尺寸搭出可编辑的骨架，逐条核对连线方向。</td><td data-l="你准备">—</td><td data-l="你拿到">原生 draw.io 骨架和实际尺寸 PDF；代码流程图为脚本和 PNG</td><td class="say" data-l="这样说"><button class="cp" type="button" data-copy>复制</button><span>按 brief.md 和草图搭骨架，导出实际尺寸 PDF。这一步只做结构，数据留到 Step 7。</span></td></tr>
-<tr class="gate" id="step-6"><td class="n">6</td><td class="nm"><b>关卡 1 · 结构</b><span class="tag gate">作者确认</span></td><td data-l="这一步">你确认阅读顺序、视觉重心、面积比例和科学关系。</td><td data-l="你准备">在 PDF 上圈改，或直接改 .drawio</td><td data-l="你拿到">已确认的结构</td><td class="say" data-l="这样说"><button class="cp" type="button" data-copy>复制</button><span>结构我看了。pass with notes: ……</span></td></tr>
+<tr class="gate" id="step-6"><td class="n">6</td><td class="nm"><b>确认布局</b><span class="tag gate">作者确认</span></td><td data-l="这一步">你确认阅读顺序、视觉重心、面积比例和科学关系。</td><td data-l="你准备">在 PDF 上圈改，或直接改 .drawio</td><td data-l="你拿到">已确认的结构</td><td class="say" data-l="这样说"><button class="cp" type="button" data-copy>复制</button><span>结构我看了。pass with notes: ……</span></td></tr>
 <tr class="ph"><th colspan="6"><span>阶段三</span>把真实结果放进去<em>Step 7–8</em></th></tr>
 <tr class="ai" id="step-7"><td class="n">7</td><td class="nm"><b>面板</b><span class="tag ai">助手</span></td><td data-l="这一步">助手把真实结果画进每个面板，每个面板留一份脚本。</td><td data-l="你准备">—</td><td data-l="你拿到">每个面板的脚本、SVG 和 PDF</td><td class="say" data-l="这样说"><button class="cp" type="button" data-copy>复制</button><span>按确认的结构画各面板，每个面板单独留脚本。出图后打开 PNG 自查一遍再给我。</span></td></tr>
-<tr class="gate" id="step-8"><td class="n">8</td><td class="nm"><b>关卡 2 · 数据</b><span class="tag gate">作者确认</span></td><td data-l="这一步">你抽查图上的数值、单位、轴范围和色标。</td><td data-l="你准备">抽查的结果</td><td data-l="你拿到">图面数值与源数据的对照表</td><td class="say" data-l="这样说"><button class="cp" type="button" data-copy>复制</button><span>给我一张对照表：图上每个数值、它的来源文件和所在位置。</span></td></tr>
+<tr class="gate" id="step-8"><td class="n">8</td><td class="nm"><b>核对数据</b><span class="tag gate">作者确认</span></td><td data-l="这一步">你抽查图上的数值、单位、轴范围和色标。</td><td data-l="你准备">抽查的结果</td><td data-l="你拿到">图面数值与源数据的对照表</td><td class="say" data-l="这样说"><button class="cp" type="button" data-copy>复制</button><span>给我一张对照表：图上每个数值、它的来源文件和所在位置。</span></td></tr>
 <tr class="ph"><th colspan="6"><span>阶段四</span>看实际成图，局部修改<em>Step 9–11</em></th></tr>
 <tr class="ai" id="step-9"><td class="n">9</td><td class="nm"><b>审图</b><span class="tag ai">助手</span></td><td data-l="这一步">助手打开实际成图，按对象列出问题。这一步只列清单，修改放到下一步。</td><td data-l="你准备">—</td><td data-l="你拿到">对象级问题清单</td><td class="say" data-l="这样说"><button class="cp" type="button" data-copy>复制</button><span>打开最新渲染，按「对象 / 位置—问题—建议」列清单。</span></td></tr>
 <tr class="ai" id="step-10"><td class="n">10</td><td class="nm"><b>局部修改</b><span class="tag ai">助手</span></td><td data-l="这一步">助手只改清单上的对象，逐项记录改了什么。审图和修改最多三轮。</td><td data-l="你准备">—</td><td data-l="你拿到">新版本，加一份「已改 / 未改及原因」</td><td class="say" data-l="这样说"><button class="cp" type="button" data-copy>复制</button><span>只改清单里我同意的这几条：……。另存新版本，其余对象原样保留。</span></td></tr>
-<tr class="gate" id="step-11"><td class="n">11</td><td class="nm"><b>关卡 3 · 选版</b><span class="tag gate">作者确认</span></td><td data-l="这一步">同尺寸并排看候选版本，你选一版或指定组合。</td><td data-l="你准备">选一版，或说明怎么组合</td><td data-l="你拿到">选版记录</td><td class="say" data-l="这样说"><button class="cp" type="button" data-copy>复制</button><span>把候选版本同尺寸并排给我，附上各自剩余的问题。</span></td></tr>
+<tr class="gate" id="step-11"><td class="n">11</td><td class="nm"><b>选择版本</b><span class="tag gate">作者确认</span></td><td data-l="这一步">同尺寸并排看候选版本，你选一版或指定组合。</td><td data-l="你准备">选一版，或说明怎么组合</td><td data-l="你拿到">选版记录</td><td class="say" data-l="这样说"><button class="cp" type="button" data-copy>复制</button><span>把候选版本同尺寸并排给我，附上各自剩余的问题。</span></td></tr>
 <tr class="ph"><th colspan="6"><span>阶段五</span>组装与作者精修<em>Step 12–14</em></th></tr>
 <tr class="ai" id="step-12"><td class="n">12</td><td class="nm"><b>组装</b><span class="tag ai">助手</span></td><td data-l="这一步">助手把选定的骨架、数据和图像放进 Inkscape 模板，分层保存。</td><td data-l="你准备">—</td><td data-l="你拿到">F*_assembled_vNN.svg</td><td class="say" data-l="这样说"><button class="cp" type="button" data-copy>复制</button><span>放进 dist/templates 里对应宽度的模板，分层保存，再打开实际渲染核对字号和线宽。</span></td></tr>
 <tr class="au" id="step-13"><td class="n">13</td><td class="nm"><b>精修</b><span class="tag au">作者</span></td><td data-l="这一步">你在 Inkscape 里手工调对齐、间距、术语和箭头。</td><td data-l="你准备">在 Inkscape 中手工调整</td><td data-l="你拿到">F*_final_manual.svg</td><td class="say" data-l="这样说"><button class="cp" type="button" data-copy>复制</button><span>我在 Inkscape 里改完了，存成 F*_final_manual.svg。之后你只评论这个文件。</span></td></tr>

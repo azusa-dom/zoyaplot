@@ -2,6 +2,8 @@
 
 这份手册和 [AI Skill](../skills/zoyaplot-figure/SKILL.md) 使用同一条 Step 0 + 16 步主线。你负责科学信息、草图、素材选择、关键判断与人工终稿；AI 准备文件、作图、检查和记录。完整流程图在 [工具参考](TOOLS_zh.md#逐步说明)。
 
+图和表配套制作时，沿用同一轮审核。先试排一段表格，确定列分组和字距，在数据核对时对照行列、分母和注释。作者选版后再检查正文中的图表编号、标题和引用。只制作表格时，按[制表流程](../skills/compact-paper/SKILL.md)执行。
+
 ## 开始前：设计系统只确认一次
 
 运行 `python scripts/build.py` 和 `python scripts/specimen.py`，检查生成的 `dist/`。draw.io 导入形状库，Inkscape 导入色板与模板，打印实际尺寸样张。
