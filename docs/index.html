@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="用自己的材料和 AI 逐轮修改科研图表。在同一页填写请求、比较版本、练习核对源数据并导出审核清单。">
+  <meta name="description" content="旋转三维曲面，拖动时间轴查看误差与曲线。用自己的材料和 AI 逐轮修改科研图表，在同一页试排、核对并记录审核结果。">
   <title>zoyaplot · 科研图表协作指南</title>
   <link rel="icon" href="assets/zoyaplot.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="guide.css">
-  <link rel="stylesheet" href="shell.css">
-  <script defer src="shell-model.js"></script>
-  <script defer src="shell-renderer.js"></script>
-  <script defer src="shell-plots.js"></script>
-  <script defer src="shell-player.js"></script>
-  <script defer src="guide.js"></script>
+  <link rel="stylesheet" href="guide.css?v=7fc3ba29b">
+  <link rel="stylesheet" href="shell.css?v=8286c59c6">
+  <script defer src="shell-model.js?v=6876b6893"></script>
+  <script defer src="shell-renderer.js?v=765bd7c96"></script>
+  <script defer src="shell-plots.js?v=4dacbedd1"></script>
+  <script defer src="shell-player.js?v=a2c8e32b8"></script>
+  <script defer src="guide.js?v=8c70c1b9b"></script>
 </head>
 <body>
 <a class="skip" href="#start">跳到教程</a>
@@ -26,7 +26,7 @@
       </svg>zoyaplot
     </a>
     <nav aria-label="页内目录">
-      <a href="#request">填写请求</a><a href="#gallery">图表样例</a><a href="#compare">同宽改稿</a><a href="#practice">找错练习</a><a href="#steps">完整步骤</a><a href="#signoff">审图签收</a><a href="#setup">安装复现</a>
+      <a href="#wave-live">交互 3D</a><a href="#request">填写请求</a><a href="#gallery">图表样例</a><a href="#compare">同宽改稿</a><a href="#practice">找错练习</a><a href="#steps">完整步骤</a><a href="#signoff">审图签收</a><a href="#setup">安装复现</a>
     </nav>
     <div class="elsewhere"><a href="https://github.com/azusa-dom/zoyaplot">GitHub ↗</a><a href="https://github.com/azusa-dom/zoyaplot/blob/main/README.en.md" lang="en">English</a></div>
   </div>
@@ -76,31 +76,23 @@
         <p class="instruction">把请求发给能访问材料的助手，先确认来源和样张。助手应另存每次修订，等你选版后再定稿。</p>
   <aside id="review">
     <div><strong>看过样张再决定</strong><span>有两种排法时，先用相同材料试排。若有重复面板，让助手说明合并的影响。</span></div>
-  <details><summary>看一轮改稿对话</summary>
+  <details open><summary>看一轮改稿对话</summary>
   <p><b>作者</b>　图里的 b、c 贴近一点，横轴对齐，图例能共用就共用。表里把样本量放到组名旁边。</p>
   <p><b>AI</b>　我核对了图注。b 里蓝色表示方法 A，c 里蓝色表示对照组。合用图例会把两个含义混在一起。另外，表里同一组的两个指标，有效样本量不一样。</p>
   <p><b>作者</b>　那就先保留两套图例，横轴对齐。把每个指标的有效样本量写在对应列里。新旧两版按相同栏宽排在一起给我看。</p>
   </details>
   </aside>
       </div>
-      <section id="gallery" aria-label="模拟图表样例">
-        <span class="wave-link" id="wave-live"></span><span class="wave-link" id="wave-paper"></span>
-        <div class="heading"><h2>图表样例 <small>模拟数据</small></h2><button hidden id="use" type="button">借用此布局</button></div>
-        <div class="chooser" hidden>
-          <div role="group" aria-label="选择示例">
-            <button data-demo="wave">三维形变</button><button data-demo="spatial">影像与剖面</button><button data-demo="agreement">配对比较</button><button data-demo="temporal">时序</button>
-          </div>
-          <div role="group" aria-label="选择内容">
-            <button hidden data-mode="live">交互 3D</button><button data-mode="chart">论文原图</button><button data-mode="table">表</button><button data-mode="pair">图和表</button>
-          </div>
+      <section id="wave-live" aria-label="三维交互演示">
+        <div class="heading">
+          <h2>三维形变与平滑误差 <small>模拟数据</small></h2>
+          <div class="files"><a href="#wave-paper">论文原图</a><a href="#table-4">表 4</a><button id="use" type="button" hidden data-layout="wave">借用此布局</button></div>
         </div>
-      <article class="study" id="wave">
-        <h3>三维曲面与角向平滑误差 <small id="drag-hint" hidden>拖动曲面旋转</small></h3>
         <div class="shell-host" hidden>
           <div id="shell-player" lang="zh-CN">
             <div class="shell-bar">
               <button id="shell-play" type="button" aria-pressed="false"><span>播放</span></button>
-              <label for="shell-time">首列时相</label>
+              <label for="shell-time">时间轴</label>
               <input id="shell-time" type="range" min="0" max="100" value="0" step="0.1">
               <output id="shell-percent" for="shell-time" aria-live="off">0.0%</output>
               <button id="shell-reset" type="button">复位</button>
@@ -125,11 +117,30 @@
               <label class="probe">取样角<input id="shell-probe" type="range" min="-180" max="180" step="1" value="0"><output id="shell-angle" for="shell-probe" aria-live="off">0°</output></label>
               <span class="rms">首列 RMS <output id="shell-rms" aria-live="off"></output></span>
             </div>
-            <p id="shell-tips">四列依次相隔 20% 周期，100% 回到起点。拖动时间轴查看误差与剖面，沿误差图虚线拖动可改变取样角。</p>
+            <p id="shell-tips">时间轴控制第一列，后面三列依次相隔 20% 周期。沿面板 c 的虚线拖动，可在 d 中查看该角度的时间曲线。</p>
           </div>
         </div>
-        <figure data-view="chart"><a href="assets/gallery/wave.png" data-zoom aria-label="放大三维曲面与角向平滑误差图"><img width="1889" height="1381" src="assets/gallery/wave.png" alt="四个时相的三维曲面、径向偏移、平滑误差、局部曲线及谐波响应" fetchpriority="high"></a></figure>
-        <figure data-view="table"><a href="assets/gallery/table-4.png" data-zoom aria-label="放大十一列表格"><img width="1823" height="836" src="assets/gallery/table-4.png" alt="四个时相和三个平滑窗宽的误差、极值与谐波增益" loading="lazy"></a></figure>
+        <div class="time-jumps" hidden>
+          <span>首列时相</span>
+          <div class="stops" role="group" aria-label="快速设置时间轴">
+            <button data-time="0">0%</button><button data-time="20">20%</button><button data-time="40">40%</button><button data-time="60">60%</button><button data-time="80">80%</button>
+          </div>
+          <span id="drag-hint">拖动曲面旋转，双击恢复视角</span>
+        </div>
+        <p class="caption" id="trace" hidden>试试把时间轴拖到 20%。当窗宽为 60° 时，第二列的 0.551 mm 会移到第一列。<a href="#wave-paper" id="trace-paper">标出原图和表 4 的 20% 时相</a></p>
+        <p id="shell-fallback">当前浏览器未启用交互。<a href="#wave-paper">查看下方六面板原图和表 4</a>，或启用 JavaScript 后重新加载。</p>
+      </section>
+    </div>
+  </section>
+  <section id="gallery" class="lesson" aria-label="模拟图表样例">
+    <div class="heading">
+      <h2>图表样例 <small>模拟数据</small></h2>
+      <div class="files resources"><a href="assets/gallery/plates.pdf" download>图表合订 PDF</a><a href="assets/gallery/gallery-tables.tex" download>四张表的 LaTeX</a><a href="#more">更多图型</a></div>
+    </div>
+    <div class="study-nav"><a href="#wave-paper">三维形变</a><a href="#spatial">影像与剖面</a><a href="#agreement">配对比较</a><a href="#temporal">时间序列</a><a href="#wave-live">回到时间轴 ↑</a></div>
+    <div class="plates">
+      <article class="study" id="wave">
+        <div class="heading" id="wave-paper"><h3>三维曲面与角向平滑误差</h3><button type="button" hidden data-layout="wave">借用此布局</button></div>
         <div class="phase-pick" hidden>
           <span>定位时相</span>
           <div role="group" aria-label="标出同一时相的曲面、误差图、剖面和对应表格行">
@@ -140,8 +151,10 @@
             <button data-phase="3" aria-pressed="false">60%</button>
           </div>
         </div>
-        <p class="caption" aria-live="polite">同一列对应同一时相。选择时相可定位曲面、误差和剖面，切到表格可查对应的三行数据。点击图表放大。</p>
-        <details class="downloads"><summary>源文件与数据</summary><div class="files">
+        <figure data-view="chart"><a href="assets/gallery/wave.png" data-zoom aria-label="放大三维曲面与角向平滑误差图"><img width="1889" height="1381" src="assets/gallery/wave.png" alt="四个时相的三维曲面、径向偏移、平滑误差、局部曲线及谐波响应" fetchpriority="high"></a></figure>
+        <figure id="table-4" data-view="table"><a href="assets/gallery/table-4.png" data-zoom aria-label="放大十一列表格"><img width="1823" height="836" src="assets/gallery/table-4.png" alt="四个时相和三个平滑窗宽的误差、极值与谐波增益" loading="lazy"></a></figure>
+        <p class="caption" aria-live="polite">选择时相可标出原图中的同一列和表 4 中对应的三行。点击任一图表放大。</p>
+        <div class="downloads files" aria-label="源文件与数据">
           <a href="https://github.com/azusa-dom/zoyaplot/blob/main/examples/gallery/wave.py">Python</a>
           <a href="assets/gallery/wave.svg" download>SVG</a>
           <a href="assets/gallery/wave.pdf" download>图 PDF</a>
@@ -149,52 +162,51 @@
           <a href="assets/gallery/profiles.csv" download>剖面 CSV</a>
           <a href="assets/gallery/gallery-tables.tex" download>表格 LaTeX</a>
           <a href="assets/gallery/gallery-tables.pdf#page=4">表 PDF</a>
-        </div></details>
+        </div>
       </article>
       <article class="study" id="spatial">
-        <h3>影像面板、局部剖面与分组曲线</h3>
-        <figure data-view="chart"><a href="assets/gallery/spatial.png" data-zoom aria-label="放大查看模拟环形网格、位移场、共轴剖面、时间曲线与保留率等高线"><img width="1889" height="1358" src="assets/gallery/spatial.png" alt="模拟环形网格、位移场、共轴剖面、时间曲线与保留率等高线" loading="eager"></a></figure>
+        <div class="heading"><h3>影像面板、局部剖面与分组曲线</h3><button type="button" hidden data-layout="spatial">借用此布局</button></div>
+        <p class="read-plate">沿左侧三个时相向下看，再对照右侧的中心点与扇区均值。</p>
+        <figure data-view="chart"><a href="assets/gallery/spatial.png" data-zoom aria-label="放大查看模拟环形网格、位移场、共轴剖面、时间曲线与保留率等高线"><img width="1889" height="1358" src="assets/gallery/spatial.png" alt="模拟环形网格、位移场、共轴剖面、时间曲线与保留率等高线" loading="lazy"></a></figure>
         <figure data-view="table"><a href="assets/gallery/table-1.png" data-zoom aria-label="放大查看表 1，局部对比度随特征宽度、扇区和偏移的变化"><img width="1823" height="843" src="assets/gallery/table-1.png" alt="表 1，局部对比度随特征宽度、扇区和偏移的变化" loading="lazy"></a></figure>
-        <p class="caption">左侧的图像和剖面共用取样位置，右侧按组对齐曲线。图像的物理比例、取样范围和色标可以在同一页核对。</p>
-        <details class="downloads"><summary>源文件与数据</summary><div class="files">
+        <p class="caption">表 1 依次改变特征宽度、扇区宽度和取样偏移。固定其中两项，可以看出第三项对保留率的影响。</p>
+        <div class="downloads files" aria-label="源文件与数据">
           <a href="https://github.com/azusa-dom/zoyaplot/blob/main/examples/gallery/spatial.py">Python</a>
           <a download="" href="assets/gallery/spatial.svg">SVG</a>
           <a href="assets/gallery/spatial.pdf">图 PDF</a>
           <a download="" href="assets/gallery/spatial.csv">汇总 CSV</a>
           <a download="" href="assets/gallery/gallery-tables.tex">表格 LaTeX</a>
           <a href="assets/gallery/gallery-tables.pdf#page=1">表 PDF</a>
-        </div></details>
+        </div>
       </article>
       <article class="study" id="agreement">
-        <h3>配对散点图、误差分布与区间图</h3>
+        <div class="heading"><h3>配对散点图、误差分布与区间图</h3><button type="button" hidden data-layout="agreement">借用此布局</button></div>
         <figure data-view="chart"><a href="assets/gallery/agreement.png" data-zoom aria-label="放大查看配对散点、误差分布及分层均值和标准差"><img width="1889" height="1381" src="assets/gallery/agreement.png" alt="配对散点、误差分布及分层均值和标准差" loading="lazy"></a></figure>
         <figure data-view="table"><a href="assets/gallery/table-2.png" data-zoom aria-label="放大查看表 2，四组目标和总体误差，含分位数及超阈计数"><img width="1823" height="953" src="assets/gallery/table-2.png" alt="表 2，四组目标和总体误差，含分位数及超阈计数" loading="lazy"></a></figure>
         <p class="caption">每列对应一种方法，估计值和误差上下对齐。表中保留各分组和总体结果，便于查阅样本量、分位数和超出给定范围的计数。</p>
-        <details class="downloads"><summary>源文件与数据</summary><div class="files">
+        <div class="downloads files" aria-label="源文件与数据">
           <a href="https://github.com/azusa-dom/zoyaplot/blob/main/examples/gallery/agreement.py">Python</a>
           <a download="" href="assets/gallery/agreement.svg">SVG</a>
           <a href="assets/gallery/agreement.pdf">图 PDF</a>
           <a download="" href="assets/gallery/agreement.csv">汇总 CSV</a>
           <a download="" href="assets/gallery/gallery-tables.tex">表格 LaTeX</a>
           <a href="assets/gallery/gallery-tables.pdf#page=2">表 PDF</a>
-        </div></details>
+        </div>
       </article>
       <article class="study" id="temporal">
-        <h3>时间序列、误差热图与参数比较</h3>
+        <div class="heading"><h3>时间序列、误差热图与参数比较</h3><button type="button" hidden data-layout="temporal">借用此布局</button></div>
         <figure data-view="chart"><a href="assets/gallery/temporal.png" data-zoom aria-label="放大查看四种平滑窗口下的波形、逐次误差和三项性能指标"><img width="1889" height="1299" src="assets/gallery/temporal.png" alt="四种平滑窗口下的波形、逐次误差和三项性能指标" loading="lazy"></a></figure>
         <figure data-view="table"><a href="assets/gallery/table-3.png" data-zoom aria-label="放大查看表 3，不同噪声和窗宽下的峰值误差与时间误差"><img width="1823" height="829" src="assets/gallery/table-3.png" alt="表 3，不同噪声和窗宽下的峰值误差与时间误差" loading="lazy"></a></figure>
         <p class="caption">每列的曲线与热图沿时间轴对齐。不同条件下的热图共用色标，三个汇总指标各自保留纵轴和单位。</p>
-        <details class="downloads"><summary>源文件与数据</summary><div class="files">
+        <div class="downloads files" aria-label="源文件与数据">
           <a href="https://github.com/azusa-dom/zoyaplot/blob/main/examples/gallery/temporal.py">Python</a>
           <a download="" href="assets/gallery/temporal.svg">SVG</a>
           <a href="assets/gallery/temporal.pdf">图 PDF</a>
           <a download="" href="assets/gallery/temporal.csv">汇总 CSV</a>
           <a download="" href="assets/gallery/gallery-tables.tex">表格 LaTeX</a>
           <a href="assets/gallery/gallery-tables.pdf#page=3">表 PDF</a>
-        </div></details>
+        </div>
       </article>
-        <div class="files resources"><a href="assets/gallery/plates.pdf" download>图表合订 PDF</a><a href="assets/gallery/gallery-tables.tex" download>四张表的 LaTeX</a><a href="#more">更多图型</a></div>
-      </section>
     </div>
   </section>
   <section id="compare" class="lesson">
@@ -243,8 +255,8 @@
     </div>
   </section>
   <section id="steps" class="lesson">
-    <div class="heading"><h2>完整协作步骤</h2><button type="button" id="expand" hidden>全部展开</button></div>
-    <p>第一次合作先确认样式。展开任一阶段即可复制对应的批注。只做表格时，用分组表头和几行样表代替面板草图。</p>
+    <div class="heading"><h2>完整协作步骤</h2><button type="button" id="expand" hidden>全部收起</button></div>
+    <p>第一次合作先确认样式。每一步都附有可复制的批注。只做表格时，用分组表头和几行样表代替面板草图。</p>
     <details class="phase" open>
       <summary><span>0</span><b>试排样张</b><span>每个项目确认一次</span></summary>
       <div class="action" id="step-0">
@@ -252,7 +264,7 @@
         <div><p>先试排代表性面板或表头与几行数据，按实际栏宽核对字号、配色和线条。</p><div class="say"><span>先试排 [面板或表头与样例行]，按 [目标栏宽] 给我看，我确认风格后再继续。</span><button type="button" data-copy>复制</button></div></div>
       </div>
     </details>
-    <details class="phase">
+    <details class="phase" open>
       <summary><span>1–4</span><b>明确内容</b><span>说明比较目标 / 标注草图 / 选择素材 / 核对任务范围</span></summary>
       <div class="action" id="step-1">
         <h4>1　说明比较目标 <small class="au">作者</small></h4>
@@ -271,7 +283,7 @@
         <div><p>助手整理尺寸、来源、各面板或列的作用，以及尚未确定的定义。</p><div class="say"><span>把尺寸、内容、素材版本和未决事项整理到 brief.md，等我确认。</span><button type="button" data-copy>复制</button></div></div>
       </div>
     </details>
-    <details class="phase">
+    <details class="phase" open>
       <summary><span>5–6</span><b>确认布局</b><span>搭建布局 / 确认结构</span></summary>
       <div class="action" id="step-5">
         <h4>5　搭建布局 <small class="ai">助手</small></h4>
@@ -282,7 +294,7 @@
         <div><p>检查阅读顺序和科学关系。作者确认结构后，再填入完整数据。</p><div class="say"><span>请按 [这里写下结构批注] 修订布局，给我看修改后的样张。</span><button type="button" data-copy>复制</button></div></div>
       </div>
     </details>
-    <details class="phase">
+    <details class="phase" open>
       <summary><span>7–8</span><b>核对数据</b><span>填入数据 / 核对数值</span></summary>
       <div class="action" id="step-7">
         <h4>7　填入数据 <small class="ai">助手</small></h4>
@@ -293,7 +305,7 @@
         <div><p>对照源文件核查数值、单位、分母、区间、缺失值、轴限与色标。</p><div class="say"><span>逐项列出实际数值和对应的源文件、行列或计算步骤。</span><button type="button" data-copy>复制</button></div></div>
       </div>
     </details>
-    <details class="phase">
+    <details class="phase" open>
       <summary><span>9–11</span><b>修订与选版</b><span>检查实际渲染 / 按批注修改 / 选择版本</span></summary>
       <div class="action" id="step-9">
         <h4>9　检查实际渲染 <small class="ai">助手</small></h4>
@@ -308,7 +320,7 @@
         <div><p>在相同栏宽下比较旧稿和新稿。可选择一版，也可以分别指出要保留的局部。</p><div class="say"><span>把候选版本按相同宽度排在一起，并列出每版尚未解决的问题。</span><button type="button" data-copy>复制</button></div></div>
       </div>
     </details>
-    <details class="phase">
+    <details class="phase" open>
       <summary><span>12–14</span><b>组装与精修</b><span>组装源文件 / 手动精修 / 检查印刷与色觉</span></summary>
       <div class="action" id="step-12">
         <h4>12　组装源文件 <small class="ai">助手</small></h4>
@@ -323,7 +335,7 @@
         <div><p>按最终尺寸检查小字、线条和灰度辨识度。记录打印与色觉模拟结果。</p><div class="say"><span>打印和色觉检查结果为 [这里填写结果或未执行的原因]。请写入 CHECK.md。</span><button type="button" data-copy>复制</button></div></div>
       </div>
     </details>
-    <details class="phase">
+    <details class="phase" open>
       <summary><span>15–16</span><b>检查与定稿</b><span>运行技术检查 / 核对图表注与签收</span></summary>
       <div class="action" id="step-15">
         <h4>15　运行技术检查 <small class="ai">助手</small></h4>
@@ -334,7 +346,7 @@
         <div><p>对照正文逐句核对图表注，确认文件名和版本。由作者写明是否批准。</p><div class="say"><span>请给出图表注、文件清单与最终预览。等我确认具体版本后再记录签收意见。</span><button type="button" data-copy>复制</button></div></div>
       </div>
     </details>
-    <details id="types"><summary>不同图型与表格的补充说明</summary>
+    <details id="types" open><summary>不同图型与表格的补充说明</summary>
       <div class="say"><span>这是方法图。先把输入输出、训练与推理、参考量与估计量的关系列成清单给我确认，再搭骨架。纯代码出图时从 recipes/flowchart_strain.py 起稿。</span><button type="button" data-copy>复制</button></div>
       <div class="say"><span>这是数据图。根据需要比较的量确定版式，按目标栏宽让我核对实际样张。</span><button type="button" data-copy>复制</button></div>
       <div class="say"><span>这是组合热图。需要联动行列时可用 Marsilea，行列顺序固定，色标范围和中心写明。</span><button type="button" data-copy>复制</button></div>
@@ -372,7 +384,7 @@
     <p>在 Codex 中打开仓库目录，按 <code>AGENTS.md</code> 协作。技能已放在 <code>skills/</code> 内。用 Claude Code 时，先运行以下两条命令。</p>
     <div class="say"><pre>/plugin marketplace add azusa-dom/zoyaplot
 /plugin install zoyaplot@zoyaplot</pre><button type="button" data-copy>复制</button></div>
-    <details><summary>在本地复现整套模拟图表</summary>
+    <details open><summary>在本地复现整套模拟图表</summary>
       <p>在 macOS 或 Linux 上使用 Python 3.10 或更高版本。如果只需要下载仓库，运行第一行即可。</p>
       <div class="say"><pre>git clone https://github.com/azusa-dom/zoyaplot.git
 cd zoyaplot
@@ -383,14 +395,14 @@ python -m examples.gallery</pre><button type="button" data-copy>复制</button><
       <p>输出位于 <code>examples/out/gallery/</code>。再次运行时使用 <code>--out</code> 指定新目录。安装 Tectonic 和 Poppler 后，给最后一条命令加 <code>--tables</code> 可编译 LaTeX 表格和合订 PDF。</p>
     </details>
     <div id="more">
-  <details><summary>方法图、物理比例、图像面板和小多图</summary>
+  <details open><summary>方法图、物理比例、图像面板和小多图</summary>
     <div class="gal">
-    <figure><a href="assets/recipes/graphviz_framework_v107.png"><img loading="lazy" src="assets/recipes/graphviz_framework_v107.png" alt="拟议验证设计中的测量、参照与组织定位"></a><figcaption><a href="https://github.com/azusa-dom/zoyaplot/blob/main/docs/GRAPHVIZ.md">拟议验证设计中的测量、参照与组织定位</a></figcaption></figure>
-    <figure><a href="assets/examples/geometry_comparison.png"><img loading="lazy" src="assets/examples/geometry_comparison.png" alt="按已知像素间距校准图像比例"></a><figcaption><a href="https://github.com/azusa-dom/zoyaplot/blob/main/examples/geometry_comparison.py">按已知像素间距校准图像比例</a></figcaption></figure>
-    <figure><a href="assets/recipes/image_tiles_and_scale.png"><img loading="lazy" src="assets/recipes/image_tiles_and_scale.png" alt="构造图像块与共享色标"></a><figcaption><a href="https://github.com/azusa-dom/zoyaplot/blob/main/recipes/image_tiles_and_scale.py">构造图像块与共享色标</a></figcaption></figure>
-    <figure><a href="assets/recipes/small_multiples_and_table.png"><img loading="lazy" src="assets/recipes/small_multiples_and_table.png" alt="小多图与对齐的指标表"></a><figcaption><a href="https://github.com/azusa-dom/zoyaplot/blob/main/recipes/small_multiples_and_table.py">小多图与对齐的指标表</a></figcaption></figure>
-    <figure><a href="assets/examples/compact_paper.png"><img loading="lazy" src="assets/examples/compact_paper.png" alt="两个构造信号具有相同的 RMSE"></a><figcaption><a href="https://github.com/azusa-dom/zoyaplot/blob/main/docs/COMPACT_PAPER.md">两个构造信号具有相同的 RMSE</a></figcaption></figure>
-    <figure><a href="assets/recipes/flowchart_strain.png"><img loading="lazy" src="assets/recipes/flowchart_strain.png" alt="心肌应变测量示意流程"></a><figcaption><a href="https://github.com/azusa-dom/zoyaplot/blob/main/recipes/flowchart_strain.py">心肌应变测量示意流程</a></figcaption></figure>
+    <figure><a href="assets/recipes/graphviz_framework_v107.png"><img width="1512" height="724" loading="lazy" src="assets/recipes/graphviz_framework_v107.png" alt="拟议验证设计中的测量、参照与组织定位"></a><figcaption><a href="https://github.com/azusa-dom/zoyaplot/blob/main/docs/GRAPHVIZ.md">拟议验证设计中的测量、参照与组织定位</a></figcaption></figure>
+    <figure><a href="assets/examples/geometry_comparison.png"><img width="1320" height="532" loading="lazy" src="assets/examples/geometry_comparison.png" alt="按已知像素间距校准图像比例"></a><figcaption><a href="https://github.com/azusa-dom/zoyaplot/blob/main/examples/geometry_comparison.py">按已知像素间距校准图像比例</a></figcaption></figure>
+    <figure><a href="assets/recipes/image_tiles_and_scale.png"><img width="1600" height="1086" loading="lazy" src="assets/recipes/image_tiles_and_scale.png" alt="构造图像块与共享色标"></a><figcaption><a href="https://github.com/azusa-dom/zoyaplot/blob/main/recipes/image_tiles_and_scale.py">构造图像块与共享色标</a></figcaption></figure>
+    <figure><a href="assets/recipes/small_multiples_and_table.png"><img width="1600" height="1002" loading="lazy" src="assets/recipes/small_multiples_and_table.png" alt="小多图与对齐的指标表"></a><figcaption><a href="https://github.com/azusa-dom/zoyaplot/blob/main/recipes/small_multiples_and_table.py">小多图与对齐的指标表</a></figcaption></figure>
+    <figure><a href="assets/examples/compact_paper.png"><img width="1569" height="908" loading="lazy" src="assets/examples/compact_paper.png" alt="两个构造信号具有相同的 RMSE"></a><figcaption><a href="https://github.com/azusa-dom/zoyaplot/blob/main/docs/COMPACT_PAPER.md">两个构造信号具有相同的 RMSE</a></figcaption></figure>
+    <figure><a href="assets/recipes/flowchart_strain.png"><img width="2992" height="1669" loading="lazy" src="assets/recipes/flowchart_strain.png" alt="心肌应变测量示意流程"></a><figcaption><a href="https://github.com/azusa-dom/zoyaplot/blob/main/recipes/flowchart_strain.py">心肌应变测量示意流程</a></figcaption></figure>
     </div>
   </details>
 </div>

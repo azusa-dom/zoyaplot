@@ -93,9 +93,9 @@ The 72 × 36 mesh uses the mean of the four vertex offsets for each face. The pr
 
 ### 交互与原图 · Interactive view and paper export
 
-[旋转曲面](https://azusa-dom.github.io/zoyaplot/#wave-live) · [原图模式](https://azusa-dom.github.io/zoyaplot/#wave-paper) · [数值模型](shell-model.js) · [WebGL 网格](shell-renderer.js) · [图表绘制](shell-plots.js) · [联动控制](shell-player.js)
+[旋转曲面](https://azusa-dom.github.io/zoyaplot/#wave-live) · [论文原图](https://azusa-dom.github.io/zoyaplot/#wave-paper) · [数值模型](shell-model.js) · [WebGL 网格](shell-renderer.js) · [图表绘制](shell-plots.js) · [联动控制](shell-player.js)
 
-四个视角共用一台正交相机。拖动任意曲面或用方向键旋转，双击或按 Home 恢复相机。相机旋转不会改变坐标系内的取样角或误差值。首列时相滑块的步长为 0.1 个百分点，其余三列各晚 20、40、60 个百分点，按一个周期取余。点击“复位”会恢复四个论文时相、0° 取样角和 60° 窗宽。原图和表格模式始终显示静态导出值。
+四个视角共用一台正交相机。拖动任意曲面或用方向键旋转，双击或按 Home 恢复相机。相机旋转不会改变坐标系内的取样角或误差值。首列时相滑块的步长为 0.1 个百分点，其余三列各晚 20、40、60 个百分点，按一个周期取余。点击“复位”会恢复四个论文时相、0° 取样角和 60° 窗宽。首页的四组原图与配表同时列在下方，保留各自的静态导出值。点击 [20%](https://azusa-dom.github.io/zoyaplot/#phase-20) 可直接将时间轴定位到该时相。
 
 The browser rebuilds each shell from a 72 × 36 mesh and uses a depth buffer in WebGL 2. A canvas fallback projects the same 3D vertices and sorts faces by mean depth. The fallback can differ near occlusion boundaries. Error maps and RMS use a separate 360 × 101 grid. Panels b and d show an entire cycle so their phase markers move as time changes. Dragging a mid-height transect changes the local trace. Gain in panel f varies with window width and harmonic order only. The interactive readout uses three decimals to match the table.
 

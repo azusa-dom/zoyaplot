@@ -1,6 +1,7 @@
 """Numerical and rendering checks for the public teaching examples."""
 
 import csv
+import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -146,6 +147,24 @@ class Gallery(unittest.TestCase):
             self.assertIn(f"{record}</label></td><td>{group}</td>", page)
         self.assertIn("[这里输入你的手稿路径]", page)
         self.assertIn("待作者审核", (ROOT / "docs/guide.js").read_text(encoding="utf8"))
+
+    def test_homepage_keeps_time_controls_and_examples_in_view(self):
+        html = (ROOT / "docs/index.html").read_text(encoding="utf8")
+        ids = re.findall(r' id="([^"]+)"', html)
+        self.assertEqual(len(set(ids)), len(ids))
+        self.assertLess(html.index('id="shell-time"'), html.index('id="gallery"'))
+        self.assertEqual(html.count('class="study"'), 4)
+        self.assertEqual(html.count('data-view="chart"'), 4)
+        self.assertEqual(html.count('data-view="table"'), 4)
+        self.assertEqual(html.count('<details class="phase" open>'), 7)
+        for name in ("README.md", "README.en.md"):
+            guide = (ROOT / name).read_text(encoding="utf8")
+            self.assertNotIn("<details>", guide)
+            for phase in range(0, 100, 20):
+                self.assertIn(f'#phase-{phase})', guide)
+                self.assertIn(f'data-time="{phase}"', html)
+            for step in range(17):
+                self.assertIn(f"\n| {step} ", guide)
 
     def test_rebuild_matches_public_tables_and_protects_existing_exports(self):
         with TemporaryDirectory() as temp:
