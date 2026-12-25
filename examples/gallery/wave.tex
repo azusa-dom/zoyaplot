@@ -1,0 +1,22 @@
+\begingroup
+\input{wave-rows.tex}
+\captionof{table}{Angular smoothing of a simulated radial field at four phases.}
+\PTable{8.6}{10.0}{2.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
+\PTop
+\multicolumn{2}{@{}c}{\colhead{Sampling}} &
+\multicolumn{4}{c}{\colhead{Error over the grid (mm)}} &
+\multicolumn{2}{c}{\colhead{Maximum (mm)}} &
+\multicolumn{3}{c@{}}{\colhead{Gain by order}}\\
+\cmidrule(r){1-2}\cmidrule(lr){3-6}\cmidrule(lr){7-8}\cmidrule(l){9-11}
+\colhead{Phase (\%)} & \colhead{Arc ($^\circ$)} & \colhead{RMSE} & \colhead{MAE}
+& \colhead{P95} & \colhead{Max} & \colhead{Field} & \colhead{Mean}
+& \colhead{2} & \colhead{3} & \colhead{5} \\
+\PHead
+\GalleryRows
+\PEnd
+\end{tabular*}\par
+\vspace{1mm}
+{\PNotes Each row uses the same 101 heights and 360 angles with equal weight per grid point.
+Error is the centred angular mean minus the original field. RMSE and MAE denote root mean square and mean absolute error. P95 and Max refer to absolute errors. Field and Mean are the separate maxima of the original and smoothed fields. Gain is the ratio of harmonic amplitudes at each angular order.\par}
+\endgroup

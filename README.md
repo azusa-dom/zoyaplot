@@ -4,43 +4,43 @@
 
 作者决定图表要表达什么、哪些数据可以比较，以及最终采用哪种版式。AI 根据原文、数据和草图制作样稿，按批注修改，保留每一版的源文件。**内容和风格都需要作者看过实际图表后确认。**
 
-[English](README.en.md) · [开始使用](#start) · [逐轮审核](#review) · [图表样例](#gallery) · [安装与复现](#setup) · [在线指南](https://azusa-dom.github.io/zoyaplot/)
+[English](README.en.md) · [**打开交互教程**](https://azusa-dom.github.io/zoyaplot/) · [填写协作请求](#start) · [样例图表](#gallery) · [安装与复现](#setup)
+
+[看一次同宽改稿](#compare) · [用模拟数据练习找错](#practice) · [完整协作步骤](#steps) · [审图与签收清单](#signoff)
+
+[![四个时相的三维曲面、相位图、平滑误差、局部剖面和谐波响应](docs/assets/gallery/wave.png)](#compare)
+
+[对照两版布局](#compare) · [下载主图 PDF](docs/assets/gallery/wave.pdf) · [查看配表与源文件](#gallery)
 
 <a id="start"></a>
 
-## 开始使用
+## 用自己的材料开始
 
-[克隆或下载仓库](https://github.com/azusa-dom/zoyaplot)后，用 Codex 打开项目目录，或在 Claude Code 中[安装插件](docs/COMPACT_PAPER.md#claude-code)。准备好论文中引用这张图或表的段落、数据及说明。如果是改稿，附上原图、原表和可编辑源文件。可以用手绘草图说明布局，也可以在已有图上直接圈出要改的位置。
-
-新做图表时，先说明最想让读者看到的比较，再和助手商量怎么排。下面以修改已有图表为例，文件名和图表编号可替换成自己的。
+在 Codex 里打开这个仓库，或按[安装步骤](#setup)在 Claude Code 中启用插件。把下面方括号里的内容换成你的材料，删掉不适用的行，再发给能访问这些文件的助手。也可以在[交互版](https://azusa-dom.github.io/zoyaplot/#request)填写路径、选择图或表，直接复制生成的请求。
 
 ```text
-用 zoyaplot 帮我修改图 3 和表 2。正文在 results.tex，数据在 results.csv。
-先读正文和图表注释，列出各面板、各列对应的数据，以及你不确定的地方。
-按我在原稿上的批注，先试排两个面板，表格先排表头和前几行。等我看过样张再排整版。
-保留原始数据和全部面板。每轮都给我看实际修改结果，等我回复后再继续。
+请用 zoyaplot 帮我修改 [这里填写图号、表号或名称]。
+正文和图表注释在 [这里输入你的手稿路径]。
+源数据和变量说明在 [这里输入你的数据路径]。
+原稿和批注在 [这里输入你的原图、原表或批注路径]。
+我希望读者重点比较 [这里写下希望读者比较的内容]。
+
+先核对各面板和各列的数据来源，把有疑问的地方列出来，等我确认。
+按论文实际栏宽试排代表性面板、表头和前几行，给我看样张。
+保留原始数据、全部面板和字段。若有重复，先说明合并会丢失什么。
+每轮另存修改稿，和原稿同宽展示，等我回复后再继续。由我确认最终版本。
 ```
 
-只做图时可用 [zoyaplot-figure](skills/zoyaplot-figure/SKILL.md)。处理表格或需要紧凑排版时用 [compact-paper](skills/compact-paper/SKILL.md)。同一篇稿件可以配合使用两个技能，已经确认过的要求沿用即可。
+新做图表时，把“修改”换成“制作”，用手绘草图代替原稿。文件已经附在对话里时，直接写附件名。首次使用可以先在本页[练习核对数据](#practice)，无需安装 Python。
 
 <a id="review"></a>
 
-## 从草稿到定稿
+## 先看一版样张
 
-第一次合作时，先选一张有代表性的图或几行表格，按论文实际栏宽试排。拿不准怎样排，可以让 AI 用同一份数据试两种方案，例如按方法分列和按实验条件分列，放在一起看。把你希望保留的细节说清楚，例如同一组方法在全文使用相同的点形和线型，表里把单位放在列头。样张确认后，其他图表沿用这套风格，布局仍由各自的内容决定。
+拿不准怎么排时，让助手用同一份数据试两种布局。例如，一版让同一方法的结果上下对齐，另一版把同一实验条件下的不同方法放在一起。看过实际大小的样张，再决定更方便比较的是哪一版。确认布局后还要核对填入数据的完整稿。
 
-| 阶段 | AI 交给你的材料 | 由你确认 |
-|---|---|---|
-| 明确内容 | 正文与图表对应的段落、数据来源、待核对的定义 | 读者要比较的对象、分析单位、主要结果和证据边界 |
-| 确定风格 | 实际栏宽下的字体、线型、颜色、表头和样例行 | 字号是否清楚，重点是否突出，哪些规则应用到全文 |
-| 确认布局 | 面板草图、行列分组、图例和脚注位置 | 阅读顺序、相邻比较、需要保留的面板与字段 |
-| 核对数据 | 渲染后的初稿、图中数值和表格单元格与源数据的对照 | 分母、单位、坐标范围、色限、区间定义和缺失值 |
-| 选择版本 | 同宽的新旧稿、逐项修改记录和未解决的问题 | 接受哪一版、哪些局部要改、哪些内容不许再动 |
-| 确认定稿 | 最终尺寸的 PDF、图注与表注、可编辑源文件、复现命令和检查结果 | 科学含义、排版和交付文件均无误后，明确批准具体版本 |
-
-每到需要你判断的地方，助手都应停下来等你回复。你可以直接在图上批注，也可以用自然语言回复。确认草图后，助手可以制作初稿。填入数据后，你还需要审阅完整图表。**只有你明确同意的版本才能定稿。**
-
-### 一轮改稿示例
+<details>
+<summary>一轮改稿对话　·　共用图例和标注样本量</summary>
 
 > **作者**　图里的 b、c 贴近一点，横轴对齐，图例能共用就共用。表里把样本量放到组名旁边。
 >
@@ -50,13 +50,21 @@
 
 收到这条回复后，助手另存修改稿，展示同宽对照，等待作者选版。发现面板或列可能重复时，先说明各自提供了哪些信息、合并会丢失什么，由作者决定是否保留。批注、选版和定稿意见记录在 `CHECK.md` 中。
 
-[看一次同宽改稿](docs/FIRST_FIGURE_zh.md) · [用模拟数据练习找错](docs/PRACTICE_zh.md) · [完整协作步骤](docs/GUIDE_zh.md) · [审图与签收清单](docs/COAUTHOR_zh.md#signoff)
+</details>
 
 <a id="gallery"></a>
 
 ## 图表样例
 
-这三组示例使用模拟数据。选参考图时，可以直接告诉助手你喜欢哪一处排法。点击图表可以打开 PDF。表 2 展示完整的分层排版，表 1 和表 3 可按需展开。
+四组图表都由模拟数据生成。页首的三维图对应合订版第 4 组。沿同一列从三维曲面读到误差图，再看虚线位置的剖面。右侧展示局部变化和不同平滑窗宽的频率响应。
+
+### 三维形变与角向平滑误差
+
+[绘图代码](examples/gallery/wave.py) · [可编辑 SVG](docs/assets/gallery/wave.svg) · [剖面数据](docs/assets/gallery/profiles.csv) · [统计结果](docs/assets/gallery/wave.csv) · [表格源码](examples/gallery/wave.tex)
+
+**四个时相、三种窗宽的十一列对照表**
+
+[![按时相和窗宽列出网格误差、最大位移与谐波增益](docs/assets/gallery/table-4.png)](docs/assets/gallery/gallery-tables.pdf#page=4)
 
 ### 影像面板、局部剖面与分组曲线
 
@@ -81,7 +89,7 @@
 
 **表 2 · 分层结果、总体结果与分母**
 
-[![分组和总体误差的九列表格](docs/assets/gallery/table-2.png)](docs/assets/gallery/gallery-tables.pdf)
+[![分组和总体误差的九列表格](docs/assets/gallery/table-2.png)](docs/assets/gallery/gallery-tables.pdf#page=2)
 
 [绘图脚本](examples/gallery/agreement.py) · [可编辑 SVG](docs/assets/gallery/agreement.svg) · [表格源码](examples/gallery/agreement.tex)
 
@@ -100,11 +108,95 @@
 
 [绘图脚本](examples/gallery/temporal.py) · [可编辑 SVG](docs/assets/gallery/temporal.svg) · [表格源码](examples/gallery/temporal.tex)
 
-[三组图表合订 PDF](docs/assets/gallery/plates.pdf) · [可独立编译的 LaTeX 表格](docs/assets/gallery/gallery-tables.tex) · [更多图型](docs/TOOLS_zh.md#图廊) · [方法图](docs/GRAPHVIZ.md)
+[四组图表合订 PDF](docs/assets/gallery/plates.pdf) · [可独立编译的 LaTeX 表格](docs/assets/gallery/gallery-tables.tex) · [更多图型](docs/TOOLS_zh.md#图廊) · [方法图](docs/GRAPHVIZ.md)
+
+<a id="compare"></a>
+
+## 看一次同宽改稿
+
+作者的批注是“把同一时相的曲面、误差图和剖面上下对齐，我想沿着一列读到底。” 试着在两张图里找 20% 时相。初稿要从左上跳到右侧的 d 面板。改稿把误差图移到 c，沿第二列就能找到对应的剖面。
+
+| 初稿 · 160 × 129 mm | 改稿 · 160 × 117 mm |
+|:---:|:---:|
+| ![初稿，平滑误差在中排右侧](docs/assets/gallery/wave-draft.png) | ![改稿，三个层次按时相对齐](docs/assets/gallery/wave.png) |
+
+两版用的是同一份模拟数据。改稿让三行共用时相标注，少占 12 mm 高度，保留六个面板、相同的取样点和色限。
+
+<a id="practice"></a>
+
+## 用模拟数据练习找错
+
+这张练习图故意把一条记录分错了组。先按右表逐行计数，再指出需要纠正的记录编号。每行只算一次，三个类别都要显示。
+
+<table>
+<tr><th>待核对的练习稿</th><th>记录编号</th><th>源数据分组</th></tr>
+<tr><td rowspan="4" width="66%"><img src="docs/assets/practice/counts_challenge_660.png" alt="教学错误稿，依次显示 global 3、combined 1、segmental 0"></td><td>demo-01</td><td>global</td></tr>
+<tr><td>demo-02</td><td>segmental</td></tr>
+<tr><td>demo-03</td><td>global</td></tr>
+<tr><td>demo-04</td><td>global</td></tr>
+</table>
+
+<details>
+<summary>核对答案与修改意见</summary>
+
+`demo-02` 属于 `segmental`，图中却把它计入了 `combined`。三组应为 **3、0、1**。错误稿的总数也是 4，单看总数会漏掉这个错误。请助手回到分组代码重新计算，并与源表逐组核对。下图是按源表重算的结果。\n\n![重新分组后的计数图](docs/assets/examples/coauthor_counts_660.png)
+
+</details>
+
+<a id="steps"></a>
+
+## 完整协作步骤
+
+每个项目先做一次样式确认。做图用 [zoyaplot-figure](skills/zoyaplot-figure/SKILL.md)，排表或压缩版面用 [compact-paper](skills/compact-paper/SKILL.md)。图表可以共用审核记录。只做表格时，用表头、分组和样例行代替面板草图。
+
+| 步骤 | 作者和助手一起完成的工作 | 作者何时回复 |
+|---|---|---|
+| 0　试排 | 用实际栏宽检查字体、线型、配色和表格层次 | 确认全篇沿用的样式 |
+| 1–4　明确内容 | 说明主要比较，标注草图，核对素材来源，整理需要保留的内容与疑问 | 确认任务范围和证据边界 |
+| 5–6　布局 | 先排面板、表头与图例，检查阅读顺序和科学关系 | 看过布局再允许填入完整数据 |
+| 7–8　数据 | 生成实际图表，逐项对照源文件、单位、分母、区间与缺失值 | 核对数值和显示范围 |
+| 9–11　修订 | 查看实际渲染，按批注修改，提供同宽对照 | 选定版本或指出返工位置 |
+| 12–14　精修 | 组装源文件，记录手动调整，核对印刷尺寸、灰度及色觉可读性 | 反馈实物与屏幕检查结果 |
+| 15–16　定稿 | 整理检查报告、图表注和交付文件 | 确认科学含义、版式和具体版本 |
+
+<a id="signoff"></a>
+
+## 审图与签收清单
+
+把清单复制到项目的 `CHECK.md`，每个版本单独记录。未执行的检查请写明原因，定稿决定由作者填写。
+
+- [ ] 已记录图表编号、版本、目标栏宽和用途。
+- [ ] 已核对原文、图表注、源文件和变量定义，能区分实测与模拟内容。
+- [ ] 已核对数值、单位、分母、区间、分组、零值和缺失处理。
+- [ ] 已检查轴限、色标、图像比例和各组颜色、符号的含义。
+- [ ] 已按实际尺寸对照新旧稿，确认没有遗漏面板、字段和引用。
+- [ ] 已核对图像去标识与素材使用授权，记录未覆盖事项。
+- [ ] 已保存可编辑源、导出文件、复现命令、手动修改和检查结果。
+
+```text
+版本 [填写图表编号和版本]    尚待核对 [填写未完成的项目]
+作者 [姓名]    日期 [日期]    决定 [待审核 / 需修改 / 批准此版本]
+```
+
+[返回协作请求](#start) · [查看图表样例](#gallery) · [回到改稿对照](#compare)
 
 <a id="setup"></a>
 
 ## 安装与复现
+
+<details>
+<summary>在 Codex 或 Claude Code 中使用</summary>
+
+**Codex**　将仓库克隆到本地，打开根目录，让助手读取其中的 `AGENTS.md`。制图与制表技能均已随仓库提供。
+
+**Claude Code**　在 Claude Code 中依次运行以下命令，再使用上面的协作请求。
+
+```text
+/plugin marketplace add azusa-dom/zoyaplot
+/plugin install zoyaplot@zoyaplot
+```
+
+</details>
 
 要在本地运行绘图脚本，请使用 Python 3.10 或更高版本。以下命令适用于 macOS 和 Linux。如果已经在仓库根目录，从创建虚拟环境开始。
 
@@ -122,3 +214,5 @@ python -m examples.gallery
 [技能安装](docs/COMPACT_PAPER.md) · [模拟数据与复现说明](docs/GALLERY.md) · [核对计数与色标](docs/scientific-audit.md) · [SVG 和 PDF 检查](docs/CHECKS.md) · [常见问题](docs/COAUTHOR_zh.md#troubleshoot)
 
 原创代码和工作流采用 [MIT 许可](LICENSE)。第三方素材的来源与使用范围见 [CREDITS](CREDITS.md)。
+
+[回到顶部](#start)

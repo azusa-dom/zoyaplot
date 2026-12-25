@@ -7,10 +7,10 @@ import subprocess
 
 import matplotlib as mpl
 
-from . import spatial, agreement, temporal
+from . import spatial, agreement, temporal, wave
 from .common import HERE
 
-STUDIES = (spatial, agreement, temporal)
+STUDIES = (spatial, agreement, temporal, wave)
 
 
 def standalone_tables(out):
