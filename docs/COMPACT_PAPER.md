@@ -30,7 +30,7 @@ python3 -c 'import os,shutil,pathlib; root=pathlib.Path(os.environ.get("CODEX_HO
 在支持技能的会话里指定材料和范围，例如：
 
 ```text
-$compact-paper 请检查手稿中图 3 和表 2 的对应关系，用红蓝对照图和紧凑黑白表排版。
+$compact-paper 请对照 [手稿路径] 和 [数据路径] 检查 [图号或表号]，用红蓝对照图和紧凑黑白表排版。
 先给我看面板草图、表头与样例行，等我确认结构和风格再继续。
 逐项保留数据、单位、误差区间和引用。主图按实验条件对齐，表格按主要终点分组。
 若有重复，先解释每处独有的信息和合并代价。另存可编辑源，并核对实际栏宽下的渲染效果。
@@ -54,7 +54,7 @@ comparison. Flag possible duplication for author review before removing anything
 
 ## Reproduce the example · 复现示例
 
-需要完整的多面板示例时，请查看[三组模拟实验](GALLERY.md)和[可直接编译的 LaTeX 表格](assets/gallery/gallery-tables.tex)。下面用一个小例子演示如何让图和表共用数据。
+需要完整的多面板示例时，请查看[四组模拟实验](GALLERY.md)和[可直接编译的 LaTeX 表格](assets/gallery/gallery-tables.tex)。下面用一个小例子演示如何让图和表共用数据。
 
 ![同样的 RMSE，两种不同的峰值误差。曲线和表由同一组解析信号计算。](assets/examples/compact_paper.png)
 

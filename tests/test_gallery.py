@@ -9,7 +9,7 @@ import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
 
-from examples.gallery import agreement, spatial, temporal
+from examples.gallery import agreement, spatial, temporal, wave
 from examples.gallery.__main__ import build
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -92,18 +92,74 @@ class Gallery(unittest.TestCase):
                 self.assertLessEqual(lo, data.min())
                 self.assertGreaterEqual(hi, data.max())
 
+    def test_shell_against_direct_angular_integration(self):
+        # The reference integrates the unsmoothed field, independent of the sinc formula.
+        for phase in wave.PHASES:
+            for width in wave.WINDOWS:
+                x = np.linspace(-175, 175, 21)
+                h = np.linspace(0, 1, len(x))
+                offsets = ((np.arange(4000) + 0.5) / 4000 - 0.5) * width
+                raw = wave.field(x[:, None] + offsets, h[:, None], phase)
+                expected = raw.mean(axis=1)
+                np.testing.assert_allclose(wave.field(x, h, phase, width), expected, atol=2e-7)
+        source = np.loadtxt(ASSETS / "profiles.csv", delimiter=",", skiprows=1)
+        self.assertEqual(source.shape, (1440, 5))
+        t, angle, height, measured, smoothed = source.T
+        np.testing.assert_allclose(measured, wave.field(angle, height, t / 100))
+        np.testing.assert_allclose(smoothed, wave.field(angle, height, t / 100, 60))
+
+    def test_shell_table_and_interactive_values(self):
+        values = np.loadtxt(ASSETS / "wave.csv", delimiter=",", skiprows=1)
+        self.assertEqual(values.shape, (12, 11))
+        interactive = (ROOT / "docs/guide.js").read_text(encoding="utf8")
+        rms_labels = []
+        for t, width, *stats in values:
+            args = (wave.ANGLE, wave.HEIGHT[:, None], t / 100)
+            raw = wave.field(*args)
+            smooth = wave.field(*args, width)
+            error = abs(smooth - raw)
+            rms = np.sqrt((error**2).mean())
+            np.testing.assert_allclose(
+                stats[:6],
+                [rms, error.mean(), np.percentile(error, 95), error.max(), raw.max(), smooth.max()],
+            )
+            np.testing.assert_allclose(stats[6:], wave.response(wave.MODES, width))
+            self.assertLessEqual(abs(raw).max(), 5.5)
+            self.assertLessEqual(error.max(), 2)
+            if width == 60:
+                rms_labels.append(f"'{rms:.3f}'")
+        self.assertIn(",".join(rms_labels), interactive)
+
+    def test_tutorial_is_self_contained(self):
+        page = (ROOT / "docs/index.html").read_text(encoding="utf8")
+        for name in ("README.md", "README.en.md", "docs/index.html"):
+            text = (ROOT / name).read_text(encoding="utf8")
+            for section in ("compare", "practice", "steps", "signoff"):
+                self.assertIn('id="' + section + '"', text)
+                self.assertIn("#" + section, text)
+            self.assertNotIn("results.tex", text)
+            for asset in ("wave.png", "wave-draft.png", "table-4.png"):
+                self.assertIn("assets/gallery/" + asset, text)
+        for step in range(17):
+            self.assertIn(f'id="step-{step}"', page)
+        for record, group in records(ROOT / "examples/audit/records.csv")[1:]:
+            self.assertIn(f"{record}</label></td><td>{group}</td>", page)
+        self.assertIn("[这里输入你的手稿路径]", page)
+        self.assertIn("待作者审核", (ROOT / "docs/guide.js").read_text(encoding="utf8"))
+
     def test_rebuild_matches_public_tables_and_protects_existing_exports(self):
         with TemporaryDirectory() as temp:
             folder = Path(temp) / "gallery"
             build(folder)
             with self.assertRaises(FileExistsError):
                 build(folder)
-            for name, count in (("spatial", 12), ("agreement", 15), ("temporal", 12)):
+            for name, count in (("spatial", 12), ("agreement", 15), ("temporal", 12), ("wave", 12)):
                 self.assertEqual(len(records(folder / f"{name}.csv")), count + 1)
                 self.assertIn("<text", (folder / f"{name}.svg").read_text(encoding="utf8"))
                 self.assertTrue((folder / f"{name}.pdf").read_bytes().startswith(b"%PDF"))
                 self.assertTrue((folder / f"{name}.png").read_bytes().startswith(b"\x89PNG"))
             self.assertTrue((folder / "plates.tex").is_file())
+            self.assertTrue((folder / "wave-draft.png").is_file())
             source = (folder / "gallery-tables.tex").read_text(encoding="utf8")
             self.assertNotIn(r"\input{", source)
             self.assertEqual(source, (ASSETS / "gallery-tables.tex").read_text(encoding="utf8"))

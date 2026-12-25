@@ -4,44 +4,44 @@
 
 The author decides what the evidence supports, which comparisons belong together and how the results should look. The assistant prepares drafts from the manuscript, data and sketches, then revises them in response to the author's comments. **The author reviews both content and style in the rendered output and signs off on a specific version.**
 
-[中文](README.md) · [Getting started](#start) · [Review process](#review) · [Examples](#gallery) · [Setup](#setup) · [Online guide](https://azusa-dom.github.io/zoyaplot/)
+[中文](README.md) · [Interactive guide in Chinese](https://azusa-dom.github.io/zoyaplot/) · [Start a request](#start) · [Examples](#gallery) · [Setup](#setup)
+
+[Compare revisions](#compare) · [Find a data error](#practice) · [Full workflow](#steps) · [Review checklist](#signoff)
+
+[![Four mesh projections, a phase map, smoothing errors, profiles and the angular transfer function](docs/assets/gallery/wave.png)](#compare)
+
+[Compare layouts](#compare) · [Figure PDF](docs/assets/gallery/wave.pdf) · [Table and source files](#gallery)
 
 <a id="start"></a>
 
-## Getting started
+## Start with your own files
 
-Open a local copy of [the repository](https://github.com/azusa-dom/zoyaplot) in Codex or [install the plugin](docs/COMPACT_PAPER.md#claude-code) in Claude Code. Bring the relevant manuscript paragraphs, captions, source data and variable definitions. For a revision, include editable originals. Mark up the current layout or share a sketch of the proposed arrangement.
-
-For a new figure or table, start with the comparison you want readers to make. For a revision, you can refer directly to your annotations on the original.
+Open this repository in Codex or [install the plugin](#setup) in Claude Code. Replace the bracketed text with your file paths or attachment names. Omit lines that do not apply. Send the request to an assistant that has access to the files.
 
 ```text
-Use zoyaplot to revise Figure 3 and Table 2. Read results.tex and results.csv.
-Identify the source for each panel and column. Flag any definitions that need my input.
-Use my annotations to lay out two panels, the table headings and the first few rows.
-Wait for my comments on content and style before laying out the full page.
-Keep all data and panels. Show the rendered revision and wait for my review at each stage.
+Use zoyaplot to revise [figure or table number and title].
+Manuscript and captions [path to your manuscript]
+Data and variable definitions [path to your data]
+Originals and annotations [path to your artwork, tables or notes]
+The main comparison is [what you want the reader to compare].
+
+Identify the source for each panel and column. Wait for me to resolve any ambiguities.
+Show representative panels, column headings and a few rows at manuscript width.
+Keep all data, panels and fields. Explain what a proposed merge would lose.
+Save revisions separately. Show each at the same width as the original and wait for my reply.
+I will confirm the final version.
 ```
 
-Use [zoyaplot-figure](skills/zoyaplot-figure/SKILL.md) for figure preparation and [compact-paper](skills/compact-paper/SKILL.md) for tables and compact layouts. The skills can share a brief and an author review record.
+For new work, replace “revise” with “prepare” and supply a sketch. You can also [practise checking a chart](#practice) here without installing anything.
 
 <a id="review"></a>
 
-## Reviewing a draft
+## Review a sample
 
-Start a project with one representative figure or a few table rows at the intended column width. If the best layout is unclear, ask for two drafts with the same data, one grouped by method and one by experimental condition. Agree on conventions such as line styles for each method and units in column headings. Reuse these choices across the paper while adapting each layout to the comparison.
+If the layout is unclear, ask for two drafts using the same data. Group one by method and the other by experimental condition. Decide which makes the comparison easier at the intended width. Once the author confirms the layout, the assistant fills in the data and returns the full draft for review.
 
-| Stage | The assistant provides | The author decides |
-|---|---|---|
-| Brief | Relevant manuscript passages, data sources and unresolved definitions | Main claim, comparison, unit of analysis and limitations |
-| Style | A sample showing type sizes, lines, colours, headers and rows | Legibility, emphasis and conventions to use throughout the paper |
-| Structure | Panel arrangement, column groups, legend and footnote positions | Reading order, adjacent comparisons and material to preserve |
-| Data | A rendered draft and a cross-check against the source | Denominators, units, axes, colour limits, interval definitions and missing values |
-| Revision | Equal-width previews of successive drafts and a change log | Which version to keep, what to revise and what to leave untouched |
-| Sign-off | Print-size PDF, captions, editable sources, commands and check results | Whether the specific version is ready for the manuscript |
-
-The assistant pauses at each author decision. A marked-up image or a plain-language reply is sufficient. Approval of a sketch allows the assistant to populate the draft. Review the populated layout again before signing off.
-
-### A sample exchange
+<details>
+<summary>Example exchange about a shared legend and sample sizes</summary>
 
 > **Author**  Move panels b and c closer together. Align the horizontal axes and share a legend if possible. In the table, put the sample size beside each group name.
 >
@@ -51,13 +51,23 @@ The assistant pauses at each author decision. A marked-up image or a plain-langu
 
 The assistant saves a new version, presents the two renders and waits for the author to choose. If two panels or columns seem redundant, the assistant explains what each contributes and what a merge would lose. The author decides whether to combine them. Record comments, version choices and approval in `CHECK.md`.
 
-[Walk through one revision](docs/FIRST_FIGURE_en.md) · [Practise finding a data error](docs/PRACTICE_en.md) · [Review and sign off](docs/COAUTHOR_en.md#review-and-sign-off)
+</details>
 
 <a id="gallery"></a>
 
 ## Figure and table examples
 
-All three examples use simulated data. Point out the features you want to reuse when sharing a reference. Click any figure for its PDF. Table 2 is shown in full. Expand Tables 1 and 3 to see other layouts.
+All four studies use simulated data. The opening image corresponds to the fourth plate in the PDF. Select the opening figure to compare the two layouts.
+
+### Motion on a 3D shell and errors from spatial averaging
+
+Follow one column from the shell to the signed error map and the profile along the dashed line. The right column shows changes over time and the effect of averaging on individual harmonics. The shell is a mathematical model.
+
+[Python](examples/gallery/wave.py) · [Editable SVG](docs/assets/gallery/wave.svg) · [Profile data](docs/assets/gallery/profiles.csv) · [Summary data](docs/assets/gallery/wave.csv) · [Table source](examples/gallery/wave.tex)
+
+**Four phases, three window widths and eleven columns**
+
+[![Grid errors, peak offsets and gains for three angular harmonics](docs/assets/gallery/table-4.png)](docs/assets/gallery/gallery-tables.pdf#page=4)
 
 ### Image panels, profiles and grouped curves
 
@@ -82,7 +92,7 @@ Each column pairs estimates with their signed errors. The table reports both str
 
 **Table 2 · Group estimates, pooled estimates and denominators**
 
-[![Nine-column comparison of stratified and pooled errors.](docs/assets/gallery/table-2.png)](docs/assets/gallery/gallery-tables.pdf)
+[![Nine-column comparison of stratified and pooled errors.](docs/assets/gallery/table-2.png)](docs/assets/gallery/gallery-tables.pdf#page=2)
 
 [Python](examples/gallery/agreement.py) · [Editable SVG](docs/assets/gallery/agreement.svg) · [Table source](examples/gallery/agreement.tex)
 
@@ -103,9 +113,93 @@ Each trace shares its time axis with the heatmap below it. A common colour scale
 
 [Figures and tables in one PDF](docs/assets/gallery/plates.pdf) · [Standalone LaTeX tables](docs/assets/gallery/gallery-tables.tex) · [Other layouts](docs/TOOLS_en.md#examples) · [Method diagrams](docs/COAUTHOR_en.md#example-b-a-research-framework)
 
+<a id="compare"></a>
+
+## Compare two revisions at the same width
+
+The author wants the surface, error map and profile for each phase in a single column. Follow the 20% phase through the two layouts. In the draft, its error map is on the right in panel d. In the revision, it moves to panel c, directly below the corresponding shell. Shared phase labels save 12 mm of height.
+
+| Draft · 160 × 129 mm | Revision · 160 × 117 mm |
+|:---:|:---:|
+| ![Draft with the error maps on the right](docs/assets/gallery/wave-draft.png) | ![Revision with one column per phase](docs/assets/gallery/wave.png) |
+
+These are two layouts of the same mathematical simulation. All six panels, sampling points and colour limits are preserved.
+
+<a id="practice"></a>
+
+## Find a data error
+
+The practice chart deliberately assigns one synthetic record to the wrong group. Count each row once and identify the record. Keep all three categories, including empty ones.
+
+<table>
+<tr><th>Practice draft</th><th>Record</th><th>Source group</th></tr>
+<tr><td rowspan="4" width="66%"><img src="docs/assets/practice/counts_challenge_660.png" alt="Practice chart with an error. Counts shown are global 3, combined 1 and segmental 0."></td><td>demo-01</td><td>global</td></tr>
+<tr><td>demo-02</td><td>segmental</td></tr>
+<tr><td>demo-03</td><td>global</td></tr>
+<tr><td>demo-04</td><td>global</td></tr>
+</table>
+
+<details>
+<summary>Check your answer</summary>
+
+`demo-02` belongs to `segmental`. The draft counts it as `combined`. The correct counts are **3, 0, 1**. Both totals are four, so checking the total alone would miss the error. Ask the assistant to correct the grouping code and regenerate the chart from the records. The corrected plot retains the empty category.\n\n![Regenerated counts](docs/assets/examples/coauthor_counts_660.png)
+
+</details>
+
+<a id="steps"></a>
+
+## Full workflow
+
+Use [zoyaplot-figure](skills/zoyaplot-figure/SKILL.md) for figures and [compact-paper](skills/compact-paper/SKILL.md) for tables and compact layouts. They share one review record. For tables, use grouped headers and sample rows in place of a panel sketch.
+
+| Steps | Work together | Author decision |
+|---|---|---|
+| 0 | Review type, lines, colours and headers at print width | Agree on the project style |
+| 1–4 | Set the comparison, annotate a sketch, check sources and record the brief | Confirm scope and limits of interpretation |
+| 5–6 | Arrange panels, columns and legends | Approve reading order and relationships |
+| 7–8 | Render the data and check units, denominators, intervals and missing values | Verify values and display ranges |
+| 9–11 | Inspect the output, revise specific items and compare equal-width versions | Choose a revision or request changes |
+| 12–14 | Assemble editable files, record manual changes and review print, greyscale and colour accessibility | Record the visual review |
+| 15–16 | Review check results, captions and deliverables | Approve a specific version |
+
+<a id="signoff"></a>
+
+## Review checklist
+
+Copy this list to `CHECK.md` for each version. Record any checks you could not perform. Only the author can approve the version.
+
+- [ ] Record the figure or table number, version, target width and intended use.
+- [ ] Match claims and captions to sources. Distinguish measured and simulated content.
+- [ ] Check values, units, denominators, intervals, groups, zeroes and missing values.
+- [ ] Check axis limits, colour scales, image geometry and encodings.
+- [ ] Compare revisions at print width and account for every panel, field and citation.
+- [ ] Review de-identification and permissions. Document unresolved issues.
+- [ ] Save sources, exports, commands, manual edits and check results.
+
+```text
+Version [identifier]    Outstanding checks [items still to verify]
+Author [name]    Date [date]    Decision [pending / revise / approve this version]
+```
+
+[Return to the request](#start) · [Examples](#gallery) · [Compare revisions](#compare)
+
 <a id="setup"></a>
 
 ## Setup and reproduction
+
+<details>
+<summary>Use Codex or Claude Code</summary>
+
+**Codex**  Open the local repository root and ask the assistant to read `AGENTS.md`. Both skills are included.
+
+**Claude Code**  Run the following in Claude Code before sending the request.
+
+```text
+/plugin marketplace add azusa-dom/zoyaplot
+/plugin install zoyaplot@zoyaplot
+```
+
+</details>
 
 Use Python 3.10 or later. Run these commands on macOS or Linux. If you already have the repository open, start with the virtual environment.
 
@@ -123,3 +217,5 @@ Open `examples/out/gallery/` for plots, data and table sources. Choose a new out
 [Skill setup](docs/COMPACT_PAPER.md) · [Simulation and reproduction](docs/GALLERY.md) · [Data checks](docs/TOOLS_en.md#check-the-data) · [Artwork checks](docs/TOOLS_en.md#check-the-artwork)
 
 Original code and workflow are available under the [MIT licence](LICENSE). See [credits](CREDITS.md) for third-party material.
+
+[Back to start](#start)
