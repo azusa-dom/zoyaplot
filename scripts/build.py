@@ -157,7 +157,9 @@ def build(tokens, dist):
     compound("temporal stack (illustrative)", [(f"t{i}", 3+i*5, 3+i*5, 24, 12, f"t{i+1}") for i in range(3)])
     compound("branch (connect endpoints)", [("input", 1, 9, 12, 7, "Input"), ("top", 25, 1, 14, 7, "A"),
                                            ("bottom", 25, 17, 14, 7, "B")], [("input", "top"), ("input", "bottom")])
-    (DIST / "zoya_drawio_library.xml").write_text("<mxlibrary>" + json.dumps(items) + "</mxlibrary>\n")
+    # mxlibrary contains a JSON text node. Each JSON item contains its own XML.
+    payload = html.escape(json.dumps(items), quote=False)
+    (DIST / "zoya_drawio_library.xml").write_text("<mxlibrary>" + payload + "</mxlibrary>\n")
 
     L = T["layout_mm"]
     for W in L["widths"]:

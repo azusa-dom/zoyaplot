@@ -1,5 +1,6 @@
 """Integration tests for physical scale and one effective style across tools."""
 import json
+import xml.etree.ElementTree as ET
 import os
 import subprocess
 import sys
@@ -78,7 +79,12 @@ class StyleIntegration(unittest.TestCase):
                 self.assertEqual([to_hex(seq(v)) for v in (0.0, 1.0)], expected)
                 self.assertEqual([to_hex(t.cmap("seq_r")(v)) for v in (0.0, 1.0)], expected[::-1])
                 self.assertEqual(to_hex(seq(float("nan"))), "#" + sequential["bad"].lower())
-                self.assertTrue((dist / "zoya_drawio_library.xml").is_file())
+                library = ET.parse(dist / "zoya_drawio_library.xml").getroot()
+                self.assertEqual(library.tag, "mxlibrary")
+                items = json.loads(library.text)
+                self.assertTrue(items)
+                for item in items:
+                    self.assertEqual(ET.fromstring(item["xml"]).tag, "mxGraphModel")
                 svg = dist / "templates" / ("zoya_160mm.svg" if profile != "none" else "zoya_90mm.svg")
                 self.assertTrue(svg.is_file())
                 with mpl.rc_context():
