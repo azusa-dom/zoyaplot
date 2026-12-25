@@ -15,37 +15,37 @@ Read AGENTS.md and skills/zoyaplot-figure/SKILL.md in this checkout.
 Summarize the claim, each panel's job, source evidence, comparison rules and unknowns.
 Wait for my approval. Do not invent data, uncertainty, citations, medical images or results.
 Do not change the axis, colour scale, units, ordering, sample or statistic without approval.
-Render with v107. Keep the editable sources and show before/after at equal widths.
+Use the manuscript column width. Keep the editable sources and show before/after at equal widths.
 ```
 
-Use the [quick start](TOOLS_en.md#quick-start). The default is `v107`. Select `zoya-screen` for larger type or `zoya-paper` for the earlier print style. Inspect the result at its intended physical size.
+Use the [quick start](TOOLS_en.md#quick-start). The count exercise uses `zoya-screen` to match the large-type previews. Inspect the result at its intended physical size.
 
 ## Example A: a scientific count plot
 
 The [synthetic ledger](../examples/audit/records.csv) has one unique record per row in one mutually exclusive category. Ask for counts with zero-based bars, the approved category order, a label for zero, and no invented confidence interval. Authors confirm the denominator and every group, especially zeroes. The audit captures the bars actually plotted and compares them with the source records. It cannot validate the category definitions.
 
 ```bash
-python examples/coauthor_counts.py
+ZOYAPLOT_PROFILE=zoya-screen python examples/coauthor_counts.py
 python -m zoyaplot.audit examples/out/coauthor/coauthor_counts.audit.json
-python scripts/check.py --profile v107 examples/out/coauthor/coauthor_counts.svg --panel-labels a
+python scripts/check.py --profile zoya-screen examples/out/coauthor/coauthor_counts.svg --panel-labels a
 python scripts/preview_widths.py examples/out/coauthor/coauthor_counts.png --out examples/out/review/counts
 ```
 
 ![Actual 660 px review PNG with counts 3, 0 and 1.](assets/examples/coauthor_counts_660.png)
 
-Run `python examples/coauthor_counts.py --demo-error` separately. It intentionally returns 1: two groups are wrong, even though the total is still four. The incorrect figure has its own filename and must not be published. For paired data, interval estimates, or heatmaps, agree on the unit of analysis and comparable scales before reusing the layout; see the [data audit](scientific-audit.md).
+Run `ZOYAPLOT_PROFILE=zoya-screen python examples/coauthor_counts.py --demo-error` separately. It intentionally returns 1: two groups are wrong, even though the total is still four. The incorrect figure has its own filename and must not be published. For paired data, interval estimates, or heatmaps, agree on the unit of analysis and comparable scales before reusing the layout; see the [data audit](scientific-audit.md).
 
 ## Example B: a research framework
 
-Have the author approve a node table and a directional edge list. In this schematic, routine cine data lead to an inferred strain; DENSE or tagging supplies an independent motion reference; LGE defines where to compare, not the strain itself. Confirm which arrows describe training, inference, reference or selection. Mark the design as prospective and check licences for any imagery or icons. Learn the arrangement from references, not by embeddingoriginal artwork that you do not have permission to reuse.
+Have the author approve a node table and a directional edge list. In this schematic, routine cine data lead to an inferred strain; DENSE or tagging supplies a motion reference with its own measurement error; LGE defines where to compare, not the strain itself. Confirm which arrows describe training, inference, reference or selection. Label the proposed comparison as a study design and check licences for any imagery or icons. Review the layout of reference figures and obtain permission before reusing any artwork.
 
 Use either an installed `dot` via `--backend dot` or the optional local WASM backend below. The [technical guide](GRAPHVIZ.md) explains the options.
 
 ```bash
 npm ci --prefix optional/graphviz --ignore-scripts
-python recipes/zoya_paper_graphviz_framework.py --backend viz
-python scripts/check.py --profile v107 --panel-labels a,b,c recipes/out/zoya_v107_graphviz_framework.svg
-python scripts/preview_widths.py recipes/out/zoya_v107_graphviz_framework.png --out examples/out/review/framework
+python recipes/zoya_paper_graphviz_framework.py --backend viz --style manuscript
+python scripts/check.py --panel-labels a,b,c recipes/out/zoya_manuscript_graphviz_framework.svg
+python scripts/preview_widths.py recipes/out/zoya_manuscript_graphviz_framework.png --out examples/out/review/framework
 ```
 
 Graphviz positions nodes and routes edges, but you and the assistant arrange the stages, choose labels and retain the scientific distinction between pathways. Keep the Python recipe and editable SVG; DOT preserves the directed graph, not the whole figure. If you adjust the SVG by hand, save a separate final copy and document those edits.
@@ -58,4 +58,4 @@ Graphviz positions nodes and routes edges, but you and the assistant arrange the
 4. Compare the actual export and caption with the source. Preserve unit, denominator, colour scale, uncertainty and conditions of comparison. Use grayscale as well as colour. PDF font preflight requires `pdffonts`; the visual check still belongs to you.
 5. Record source revision, output profile, command, checks and open issues. `PASS` covers only checked items. Resolve or document `NOT_CHECKED` and correct `FAIL`. Before posting, verify rights to redistribute individual assets as well as privacy. A citation is not a licence. Keep restricted inputs private.
 
-[Measured display defaults](readable-defaults.md) · [SVG/PDF preflight](CHECKS.md) · [Credits and licences](../CREDITS.md)
+[Manuscript sizes and preview widths](readable-defaults.md) · [SVG/PDF preflight](CHECKS.md) · [Credits and licences](../CREDITS.md)

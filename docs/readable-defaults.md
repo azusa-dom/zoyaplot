@@ -1,17 +1,17 @@
-# v107 · Default manuscript style
+# 版面尺寸与预览 · Manuscript layout and preview widths
 
-[简明使用方法与可编辑表格](COMPACT_PAPER.md) · [Previous large-type profile](../profiles/zoya-screen/tokens.json)
+[图表实例](GALLERY.md) · [中文工具参考](TOOLS_zh.md) · [English reference](TOOLS_en.md)
 
-The renderer, checker and style compiler use [v107](../profiles/v107/tokens.json) when no profile is specified. `Fig()` starts at 160 × 52 mm. Pass another height when dictated by the comparison. The Graphviz example selects v107 unless `--style screen` or `--style paper` is specified. Historical teaching recipes may select their own style to reproduce a particular exercise.
+`Fig()` 从 160 × 52 mm 的单幅图开始。多面板图用 `Fig(160, height)` 指定整体高度。按实际测量任务决定共享坐标、窗口大小和读图次序。以下参数属于项目样式，投稿时请核对实际模板。
 
-| Usage | Profile | Body / panel letter |
+| Purpose | Body / panel label | How to select |
 |---|---|---|
-| Default figures and supplements | `v107` | 7.72 / 10.05 pt |
-| Screen or projection | `zoya-screen` | 9.4 / 12 pt |
-| Reproduce earlier print layouts | `zoya-paper`, `paper` | See the corresponding profile |
+| [Manuscript](../profiles/v107/tokens.json) | 7.72 / 10.05 pt | Use `Fig()` without an environment override |
+| [Screen or projection](../profiles/zoya-screen/tokens.json) | 9.4 / 12 pt | `ZOYAPLOT_PROFILE=zoya-screen` |
+| Reproduce older figures | [Print](../profiles/zoya-paper/tokens.json) or [paper](../profiles/paper/tokens.json) | `ZOYAPLOT_PROFILE=zoya-paper` or `ZOYAPLOT_PROFILE=paper` |
 
-Explicit CLI options override `ZOYAPLOT_PROFILE`. Use `none` to select bare tokens, or `personal` to load an existing local profile. Use the same profile for export and checks.
+For scripts that accept `--profile`, that option takes precedence over `ZOYAPLOT_PROFILE`. Use `none` for the original base tokens, `personal` for a saved local profile or a directory containing `tokens.json`. Use the same settings when drawing and checking. The gallery uses the manuscript profile explicitly for reproducibility. Individual teaching examples can select their own settings.
 
-`Fig.preview_report()` estimates nominal type size at 600, 660 and 800 px. In the v107 first-figure example the smallest text is 7 pt, about 9.26, 10.19 and 12.35 px respectively. Inspect the actual PDF at print size as well. Whitespace checks must preserve data bounds and image geometry.
+`Fig.preview_report()` estimates nominal type size at 600, 660 and 800 px. At 160 mm, a 7 pt label spans about 9.26, 10.19 and 12.35 nominal pixels respectively. Inspect the actual image and the PDF at its intended width. Shrinking the whole page to one column also shrinks the labels. Reflow the panels when needed.
 
-`python scripts/build.py --profile v107` regenerates Matplotlib, draw.io, Inkscape and the portable skill's profile copy. The generated `zoya-base.mplstyle` keeps the historical profiles independent of manuscript defaults. Reinstall after changing bundled assets.
+Run `python scripts/build.py` with `ZOYAPLOT_PROFILE` unset to refresh the Matplotlib, draw.io and Inkscape assets and the portable skill's profile. Legacy styles read `zoya-base.mplstyle`. Reinstall the Python package to update the assets available outside the checkout.

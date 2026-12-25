@@ -10,7 +10,7 @@ Start with four made-up records. You'll open a draft, ask for one change and sav
 I'm new to zoyaplot. Use this example to walk me through my first figure:
 https://github.com/azusa-dom/zoyaplot/blob/main/docs/FIRST_FIGURE_en.md
 First ask what I want to show, where my data come from and where I'll use the figure.
-Show me a draft first. If you can't run the code, say so and outline the figure instead.
+Show the existing practice draft first. If you can't run the code, say so and outline the figure instead.
 ```
 
 ## 2. Answer three questions

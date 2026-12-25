@@ -48,7 +48,8 @@ manifest = {
     ]}],
 }
 path = folder / "my-figure.json"
-path.write_text(json.dumps(manifest), encoding="utf-8")
+with path.open("x", encoding="utf-8") as stream:
+    json.dump(manifest, stream)
 print(audit(path)["status"])  # PASS
 ```
 

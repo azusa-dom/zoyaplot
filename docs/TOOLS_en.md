@@ -1,13 +1,13 @@
 # Setup and tool reference
 
-[Start here, no installation needed](FIRST_FIGURE_en.md) · [Home](../README.en.md) · [Detailed reference](COAUTHOR_en.md)
+[Home](../README.en.md) · [Reproduce the gallery](GALLERY.md) · [Data checks](#check-the-data) · [Artwork checks](#check-the-artwork) · [Examples](#examples) · [中文](TOOLS_zh.md)
 
 ## Quick start
 
 Use Python 3.10 or later. On macOS or Linux, run the following commands. If you have the source, start at line three in the repository root.
 
 ```bash
-git clone --branch main https://github.com/azusa-dom/zoyaplot.git
+git clone https://github.com/azusa-dom/zoyaplot.git
 cd zoyaplot
 python3 -m venv .venv
 source .venv/bin/activate
@@ -18,7 +18,7 @@ python scripts/check.py examples/out/first_figure.svg --panel-labels a
 
 ![Readable first figure with the peak labelled directly.](assets/examples/first_figure_v107.png)
 
-The [script](../examples/first_figure.py) produces a 160 × 52 mm synthetic signal in the v107 style, plus SVG and PDF. Explicitly select `ZOYAPLOT_PROFILE=none` to keep the existing compact 90 × 48 mm layout.
+The [script](../examples/first_figure.py) produces a 160 × 52 mm synthetic signal with editable labels, plus SVG and PDF. Explicitly select `ZOYAPLOT_PROFILE=none` to keep the existing compact 90 × 48 mm layout.
 
 The installed package contains the Python API, bundled styles and `zoyaplot.audit`. Keep the checkout for the examples, style compiler, SVG/PDF checker, templates and optional AI workflow. The PDF font check needs Poppler’s `pdffonts`. SVG checking does not.
 
@@ -26,11 +26,11 @@ The installed package contains the Python API, bundled styles and `zoyaplot.audi
 
 ## Render the before and after from the walkthrough
 
-Run this at the root of the installed checkout. The draft flag deliberately leaves extra space so you can compare the two layouts. It does not change the plotting defaults.
+Run this at the root of the installed checkout. The walkthrough uses larger labels for screen reading. The draft flag leaves extra space around the same data.
 
 ```bash
-python examples/coauthor_counts.py --draft-layout
-python examples/coauthor_counts.py
+ZOYAPLOT_PROFILE=zoya-screen python examples/coauthor_counts.py --draft-layout
+ZOYAPLOT_PROFILE=zoya-screen python examples/coauthor_counts.py
 python scripts/preview_widths.py examples/out/coauthor/coauthor_counts_draft.png --out examples/out/review/tutorial
 python scripts/preview_widths.py examples/out/coauthor/coauthor_counts.png --out examples/out/review/tutorial
 ```
@@ -65,8 +65,8 @@ For your own figure, use an independent source CSV. Capture the bar heights or h
 ## Check the artwork
 
 ```bash
-python scripts/check.py --profile v107 examples/out/first_figure.svg --json > examples/out/check.json
-python scripts/check.py --profile v107 examples/out/first_figure.pdf
+python scripts/check.py examples/out/first_figure.svg --json > examples/out/check.json
+python scripts/check.py examples/out/first_figure.pdf
 ```
 
 `Fig.save()` reports possible text collisions, small type and clipping. The [file checker](CHECKS.md) inspects SVG size, type, stroke widths, colours and panel labels. For PDF it checks only font records. It uses the same three statuses as the data audit. Inspect unsupported CSS, raster layers, arrow directions and the final export at print size yourself.
@@ -81,7 +81,7 @@ All examples use synthetic data. The examples without extras need only the core 
 
 | Example | Run from the checkout |
 |---|---|
-| [Author–AI count example](COAUTHOR_en.md#example-a-a-scientific-count-plot) | `python examples/coauthor_counts.py` |
+| [Author–AI count example](COAUTHOR_en.md#example-a-a-scientific-count-plot) | `ZOYAPLOT_PROFILE=zoya-screen python examples/coauthor_counts.py` |
 | [Image calibration](../examples/geometry_comparison.py) | `python examples/geometry_comparison.py` |
 | [Method diagram](../recipes/flowchart_strain.py) | `python recipes/flowchart_strain.py` |
 | [Image tiles and scale bars](../recipes/image_tiles_and_scale.py) | `python recipes/image_tiles_and_scale.py` |
@@ -91,7 +91,7 @@ All examples use synthetic data. The examples without extras need only the core 
 
 ## Use the same style across tools
 
-The default [v107](../profiles/v107/tokens.json) uses 7.72 pt body text and 10.05 pt panel letters. Use [zoya-screen](../profiles/zoya-screen/tokens.json) for larger type. Choose the same profile for drawing and checking.
+The [manuscript profile](../profiles/v107/tokens.json) uses 7.72 pt body text and 10.05 pt panel letters. Use [zoya-screen](../profiles/zoya-screen/tokens.json) for larger type. Choose the same profile for drawing and checking.
 
 ```bash
 ZOYAPLOT_PROFILE=paper ZOYAPLOT_OUT=examples/out/paper python examples/first_figure.py
@@ -99,7 +99,7 @@ python scripts/check.py --profile paper examples/out/paper/first_figure.svg --pa
 python scripts/build.py --profile paper --out examples/out/paper-style
 ```
 
-`--profile` overrides `ZOYAPLOT_PROFILE`. With neither set, `v107` applies. Select `personal` to opt into a previously saved `~/.zoyaplot/profile/tokens.json`; the file is not modified. You can also supply a directory containing `tokens.json`. Give custom builds an explicit `--out` directory. A missing explicit profile raises an error.
+`--profile` overrides `ZOYAPLOT_PROFILE`. Select `personal` to opt into a previously saved `~/.zoyaplot/profile/tokens.json`; the file is not modified. You can also supply a directory containing `tokens.json`. Give custom builds an explicit `--out` directory. A missing explicit profile raises an error.
 
 **Migrating older plots:** `TH.cmap("seq")` and `TH.cmap("sequential")` now both run from white to blue. Use `seq_r` for the reverse. Recheck existing `.reversed()` calls, colour bars and captions. The default maps are not guaranteed to be perceptually uniform.
 
@@ -107,11 +107,11 @@ python scripts/build.py --profile paper --out examples/out/paper-style
 - **draw.io:** choose File → Open Library and select the [XML library](../dist/zoya_drawio_library.xml).
 - **Inkscape:** import the [palette](../dist/zoya_palette.gpl) and start from a [layered SVG template](../dist/templates/).
 
-Run `python scripts/build.py --profile v107` after editing the default tokens. Reinstall to use updated assets outside the checkout. Generate a new A4 specimen with `python scripts/specimen.py`.
+Run `python scripts/build.py` in a shell with `ZOYAPLOT_PROFILE` unset after editing the manuscript profile. Reinstall to use updated assets outside the checkout. Generate a new A4 specimen with `python scripts/specimen.py`.
 
 ## Optional AI workflow and development
 
-The [figure skill](../skills/zoyaplot-figure/SKILL.md) starts with the reader, main message and author’s sketch. The author confirms structure, data and version before signing off on the final artwork. Keep the sources, profile, exported figures and review notes together. [Workflow overview](assets/workflow.pdf) · [Practical guide in English](COAUTHOR_en.md) · [完整中文实战](COAUTHOR_zh.md).
+The [figure skill](../skills/zoyaplot-figure/SKILL.md) starts with the reader, main message and author’s sketch. The author confirms structure, data and version before signing off on the final artwork. Keep the sources, profile, exported figures and review notes together. [Workflow diagram with the original base typography](assets/workflow.pdf) · [Practical guide in English](COAUTHOR_en.md) · [完整中文实战](COAUTHOR_zh.md).
 
 ```bash
 python -m unittest discover -s tests -v
@@ -127,11 +127,11 @@ The [MIT licence](../LICENSE) covers original zoyaplot code and workflow. Check 
 
 ## Research diagrams (optional Graphviz)
 
-[The Graphviz adapter](GRAPHVIZ.md) routes directed scientific diagrams with native `dot` or optional Viz.js WASM, then exports editable figures. The default is v107. Use `--style screen` for large type or `--style paper` to reproduce the original compact publication figure. No additional dependencies are required for the base plotting package.
+[The Graphviz adapter](GRAPHVIZ.md) routes directed scientific diagrams with native `dot` or optional Viz.js WASM, then exports editable figures. The example uses three columns. Use `--style screen` for large type or `--style paper` to reproduce the original compact publication figure. No additional dependencies are required for the base plotting package.
 
-![The v107 framework uses three compact columns.](assets/recipes/graphviz_framework_v107.png)
+![The framework uses three compact columns.](assets/recipes/graphviz_framework_v107.png)
 
-[Global defaults and measured 600/660/800 px previews](readable-defaults.md)
+[Manuscript sizes and preview widths](readable-defaults.md)
 
 ## Image scaling example
 

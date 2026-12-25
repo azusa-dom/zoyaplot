@@ -1,10 +1,10 @@
-"""Active style: repo tokens, overridden by a personal profile when one is present.
+"""Active style: merge repository tokens with the selected profile.
 
 Lookup order for the profile directory (it must contain tokens.json):
   1. $ZOYAPLOT_PROFILE   a directory, or the name of a profile shipped in profiles/ (e.g. "paper");
                          "none" disables any profile
                          "personal" selects ~/.zoyaplot/profile explicitly
-  2. v107 (compact manuscript typography). Select zoya-screen for larger labels. Use "none" for the legacy bare tokens.
+  2. Compact manuscript typography. Select zoya-screen for larger labels. Use "none" for the legacy bare tokens.
 A profile's tokens.json is merged key by key over the shipped tokens. Extra keys it may set:
   base_style  false = start from Matplotlib defaults instead of dist/zoya-base.mplstyle
   rc          Matplotlib rcParams applied last

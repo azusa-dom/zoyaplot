@@ -40,7 +40,7 @@ class GraphContract(unittest.TestCase):
 
     @unittest.skipUnless(HAS_DOT or HAS_VIZ,"Optional Graphviz backend not installed")
     def test_recipe_exports_all_styles_through_actual_backend(self):
-        for mode,counts in (("v107","7 nodes, 6 routed edges"),("screen","7 nodes, 6 routed edges"),("paper","10 nodes, 9 routed edges")):
+        for mode,counts in (("v107","7 nodes, 6 routed edges"),("manuscript","7 nodes, 6 routed edges"),("screen","7 nodes, 6 routed edges"),("paper","10 nodes, 9 routed edges")):
             with self.subTest(mode=mode), tempfile.TemporaryDirectory() as directory:
                 out=Path(directory)
                 args=[sys.executable,str(ROOT/"recipes/zoya_paper_graphviz_framework.py"),
@@ -52,7 +52,7 @@ class GraphContract(unittest.TestCase):
                 stem=out/f"zoya_{mode}_graphviz_framework"
                 for ext in (".svg",".pdf",".png",".dot"):
                     self.assertGreater(stem.with_suffix(ext).stat().st_size,100)
-                check=subprocess.run([sys.executable,str(ROOT/"scripts/check.py"),"--profile","v107" if mode=="v107" else f"zoya-{mode}",
+                check=subprocess.run([sys.executable,str(ROOT/"scripts/check.py"),"--profile","v107" if mode in ("v107","manuscript") else f"zoya-{mode}",
                        "--panel-labels","a,b,c",str(stem.with_suffix(".svg"))],
                       cwd=ROOT,capture_output=True,text=True,timeout=30,env=os.environ)
                 self.assertEqual(check.returncode,0,check.stderr+check.stdout)

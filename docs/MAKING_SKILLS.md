@@ -1,4 +1,4 @@
-# Making more skills (one-click)
+# Adding a scientific figure skill
 
 This repo uses Anthropic's official **skill-creator** to scaffold and test skills. It is not copied into this repo; install it from its own repository (Apache-2.0):
 
@@ -10,7 +10,7 @@ This repo uses Anthropic's official **skill-creator** to scaffold and test skill
 Then in Claude Code ask, for example: *"Use skill-creator to make a skill for Bland–Altman panels that follows tokens/zoya_tokens.json."* Put the new skill in `skills/<name>/SKILL.md`; it ships automatically with this plugin.
 
 Rules for skills in this repo:
-1. Read colours, sizes and lines from `tokens/zoya_tokens.json`; never hard-code a new colour.
+1. Read the merged settings with `load_tokens()` so that the selected profile is honoured.
 2. Every human step is a stop: show the step block and wait for the user.
 3. Record provenance: *author manual judgement* vs *model proposal* (with model name).
 
@@ -27,6 +27,6 @@ have a separate region-scoped contract: do not broaden the categorical whitelist
 See `references/composite-panels.md` relative to the figure skill directory.
 
 Validate behavior with real exported files and targeted counterexamples. Static
-checks report unsupported cases as NOT_CHECKED. Update the Chinese guide, README
-workflow diagram and CREDITS when changing the steps; preserve third-party notices
+checks report unsupported cases as NOT_CHECKED. Update the Chinese guide, workflow
+diagram and CREDITS when changing the steps; preserve third-party notices
 if any upstream implementation is actually copied.
