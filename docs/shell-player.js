@@ -10,6 +10,7 @@
   const wide = $('#shell-expand');
   const arcButtons = [...root.querySelectorAll('[data-arc]')];
   const state = {percent:0, yaw:0, pitch:21, arc:60, angle:0};
+  const stops = [...document.querySelectorAll('[data-time]')];
   let last = {}, images, frame = 0, enabled = false, playing = false, start = 0;
   let renderer, plots;
   try {
@@ -37,6 +38,9 @@
     if (changed || state.arc!==last.arc) {
       images=phases.map(t=>window.ZoyaShell.snapshot(t,state.arc));
       time.value=state.percent;
+      if (!last.percent || last.percent%20===0 || state.percent%20===0) {
+        stops.forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.time===state.percent%100)));
+      }
       time.style.setProperty('--fill',state.percent+'%');
       $('#shell-percent').textContent=state.percent.toFixed(1)+'%';
       time.setAttribute('aria-valuetext','首列 '+state.percent+'%');
@@ -162,6 +166,7 @@
     if (!entry.isIntersecting && playing && !dialog.open) playback(false);
   }).observe(root);
   window.zoyaLab = {
+    seek:setTime,
     show(active) {
       if (!active) playback(false);
       enabled=active;
