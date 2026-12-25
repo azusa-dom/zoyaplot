@@ -8,9 +8,22 @@ The author decides what the evidence supports, which comparisons belong together
 
 [Compare revisions](#compare) · [Find a data error](#practice) · [Full workflow](#steps) · [Review checklist](#signoff)
 
-[![Four mesh projections, a phase map, smoothing errors, profiles and the angular transfer function](docs/assets/gallery/wave.png)](#compare)
+### [Rotate the 3D mesh and scrub through a cycle](https://azusa-dom.github.io/zoyaplot/#wave-live)
 
-[Compare layouts](#compare) · [Figure PDF](docs/assets/gallery/wave.pdf) · [Table and source files](#gallery)
+Drag any shell to rotate all four views. Move the time slider to update the surfaces, error maps and angular profiles together. The animation is a recording of the live WebGL demo. **Select it to try the controls.**
+
+[![Interactive preview showing the four simulated surfaces rotating, followed by a time sweep through their error maps and profiles](docs/assets/gallery/wave-demo.gif)](https://azusa-dom.github.io/zoyaplot/#wave-live)
+
+[Open interactive view](https://azusa-dom.github.io/zoyaplot/#wave-live) · [Paper layout](https://azusa-dom.github.io/zoyaplot/#wave-paper) · [Original PDF](docs/assets/gallery/wave.pdf) · [Data and source files](#gallery)
+
+<details>
+<summary>Explore the time course and reproduce a table entry</summary>
+
+Choose **复位** (reset) to restore the paper view parameters. At 20% phase and a 60° window, panel c gives 0.551 mm RMS error. The paper rounds this to 0.55 mm. Move the slider for the first column to 20% to follow the same sample from the second column to the first. Each following column is 20 percentage points later in the cycle.
+
+Drag along the dashed line in an error map to change the sampling angle. Panel d then shows the full time course at that location. Changing the window adjusts the averaging and highlights the corresponding gain curve in f. The browser and the [Python figure](examples/gallery/wave.py) use the same mathematical simulation.
+
+</details>
 
 <a id="start"></a>
 
@@ -57,13 +70,15 @@ The assistant saves a new version, presents the two renders and waits for the au
 
 ## Figure and table examples
 
-All four studies use simulated data. The opening image corresponds to the fourth plate in the PDF. Select the opening figure to compare the two layouts.
+All four studies use simulated data. The interactive example uses the same field as plate 4. The original layout below is 160 × 117 mm.
 
 ### Motion on a 3D shell and errors from spatial averaging
 
 Follow one column from the shell to the signed error map and the profile along the dashed line. The right column shows changes over time and the effect of averaging on individual harmonics. The shell is a mathematical model.
 
-[Python](examples/gallery/wave.py) · [Editable SVG](docs/assets/gallery/wave.svg) · [Profile data](docs/assets/gallery/profiles.csv) · [Summary data](docs/assets/gallery/wave.csv) · [Table source](examples/gallery/wave.tex)
+[![Compact six-panel paper figure at phases 0%, 20%, 40% and 60%](docs/assets/gallery/wave.png)](docs/assets/gallery/wave.pdf)
+
+[WebGL renderer](docs/shell-renderer.js) · [Interactive model](docs/shell-model.js) · [Python](examples/gallery/wave.py) · [Editable SVG](docs/assets/gallery/wave.svg) · [Profile data](docs/assets/gallery/profiles.csv) · [Summary data](docs/assets/gallery/wave.csv) · [Table source](examples/gallery/wave.tex)
 
 **Four phases, three window widths and eleven columns**
 

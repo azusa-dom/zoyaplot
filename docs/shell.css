@@ -1,0 +1,81 @@
+/* A single drawing space keeps all three rows aligned with the same four phases. */
+#shell-player {--tool:13px;font-size:var(--tool);line-height:1.55;font-variant-numeric:tabular-nums;background:white;color:var(--ink)}
+#shell-dialog {width:min(1240px,113dvh,96vw);max-height:97dvh;overscroll-behavior:contain}
+#shell-dialog #shell-player {padding:10px 16px;--tool:14px}
+.shell-stage {position:relative;width:100%;aspect-ratio:1000/720;user-select:none;-webkit-user-select:none}
+#shell-charts {display:block;width:100%;height:100%}
+#shell-mesh {display:block;position:absolute;left:2.55%;width:62.4%;top:8.5%;height:24.84%;cursor:grab;touch-action:none}
+#shell-mesh.dragging {cursor:grabbing}
+[data-scrub],[data-transect] {position:absolute;touch-action:pan-y;cursor:ew-resize}
+[data-scrub] {left:74.2%;width:24%}
+.phase-map {top:5.28%;height:22.78%}
+.time-course {top:44.86%;height:14.45%}
+[data-transect] {left:3.1%;width:61.4%}
+.errors {top:41.25%;height:19.72%}
+.profiles {top:72.92%;height:19.17%}
+.shell-bar,.shell-settings,.aperture,.probe {display:flex;align-items:center;gap:8px}
+.shell-bar,.shell-settings {margin:6px 0;padding:6px 0;border-block:1px solid var(--line)}
+.shell-bar {border-top:none;padding-top:0}
+.shell-settings {border-bottom:none;justify-content:space-between;flex-wrap:wrap;margin-bottom:0}
+.aperture {gap:4px}
+.aperture span {margin-right:4px}
+#shell-player button {font-size:var(--tool);line-height:1.38;padding:4px 8px}
+#shell-player button[aria-pressed="true"],#shell-play {color:white;background:var(--blue);border-color:var(--blue)}
+#shell-player button:hover {box-shadow:inset 0 0 0 1px var(--blue)}
+#shell-play::before {content:"";display:inline-block;border-block:5px solid transparent;border-left:8px solid white;margin-right:5px}
+#shell-play[aria-pressed=true]::before {width:3px;height:10px;border-block:none;border-inline:3px solid white}
+#shell-player input[type=range] {flex:1 1 auto;margin:0;height:26px;cursor:ew-resize;accent-color:var(--blue);touch-action:pan-y}
+#shell-time {width:60px}
+#shell-percent,#shell-rms,#shell-angle {display:inline-block;min-width:50px;text-align:right;font-weight:600;color:var(--blue)}
+#shell-rms {min-width:70px}
+#shell-angle {min-width:37px}
+.probe {flex:auto;max-width:40%;margin-inline:8px}
+#shell-probe {width:48px}
+#shell-tips {font-size:var(--tool);color:var(--muted)}
+#gallery .chooser {container-type:inline-size}
+#gallery .chooser>div {gap:13px}
+#gallery .chooser button {white-space:nowrap}
+@container (max-width:520px) {
+  #gallery .chooser>div {width:100%;justify-content:space-between}
+}
+@media(max-width:620px),(max-height:560px) {
+  #shell-dialog {width:96vw}
+  #shell-dialog .shell-scroll {overflow-x:auto}
+  #shell-dialog .shell-stage {min-width:740px}
+  #shell-player,#shell-dialog #shell-player {--tool:12px}
+  #shell-dialog #shell-player {padding:8px}
+  .shell-bar,.shell-settings {gap:5px}
+  #shell-player button {padding:5px 6px}
+  #shell-percent {min-width:41px}
+  #shell-time {width:22px}
+  .probe {order:3;max-width:none;flex-basis:100%;margin:0}
+  .aperture {gap:3px}
+  #shell-rms {min-width:60px}
+}
+@media (max-width:370px) {
+  #shell-player button {padding-inline:4px}
+  .shell-bar {gap:4px}
+  #shell-play::before {display:none}
+}
+@media print {
+  .shell-host {display:none!important}
+  #wave:not([hidden]) figure[data-view=chart] {display:block!important}
+}
+
+#gallery {position:relative}
+.wave-link {position:absolute;top:0;left:0}
+#drag-hint {display:inline-block;color:var(--blue);font-size:13px}
+#drag-hint::before {content:"↔";font-size:17px;margin-right:4px}
+#shell-player input[type=range] {appearance:none;background:transparent}
+#shell-player input[type=range]::-webkit-slider-runnable-track {
+  height:4px;border-radius:2px;
+  background:linear-gradient(to right,var(--blue) var(--fill,0%),#cdd7e0 var(--fill,0%))
+}
+#shell-player input[type=range]::-webkit-slider-thumb {
+  appearance:none;border:1.5px solid white;box-shadow:0 0 0 1px var(--blue);border-radius:50%;
+  height:13px;width:13px;margin-top:-4.5px;background:var(--blue)
+}
+#shell-player input[type=range]::-moz-range-track {height:4px;background:#cdd7e0}
+#shell-player input[type=range]::-moz-range-progress {height:4px;background:var(--blue)}
+#shell-player input[type=range]::-moz-range-thumb {background:var(--blue);border:1px solid white}
+@media (max-width:375px) {#drag-hint {font-size:12px;margin:0}}

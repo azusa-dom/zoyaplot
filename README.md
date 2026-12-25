@@ -8,9 +8,22 @@
 
 [看一次同宽改稿](#compare) · [用模拟数据练习找错](#practice) · [完整协作步骤](#steps) · [审图与签收清单](#signoff)
 
-[![四个时相的三维曲面、相位图、平滑误差、局部剖面和谐波响应](docs/assets/gallery/wave.png)](#compare)
+### [转动三维曲面，沿时间轴看误差变化](https://azusa-dom.github.io/zoyaplot/#wave-live)
 
-[对照两版布局](#compare) · [下载主图 PDF](docs/assets/gallery/wave.pdf) · [查看配表与源文件](#gallery)
+拖动任一曲面，四个视角同步旋转。拖动时间轴，曲面、误差图和下方剖面会一起更新。下图录自 WebGL 交互演示，**点图即可亲手操作**。
+
+[![三维曲面同步旋转，随后拖动时间轴，观察四列误差图与剖面的联动](docs/assets/gallery/wave-demo.gif)](https://azusa-dom.github.io/zoyaplot/#wave-live)
+
+[打开交互图](https://azusa-dom.github.io/zoyaplot/#wave-live) · [查看论文原图](https://azusa-dom.github.io/zoyaplot/#wave-paper) · [下载主图 PDF](docs/assets/gallery/wave.pdf) · [配表与源文件](#gallery)
+
+<details>
+<summary>跟着一个时相，从三维曲面读到表 4</summary>
+
+点“复位”，第二列就是 20% 时相。窗宽为 60° 时，面板 c 的均方根误差为 0.551 mm，论文原图按两位小数显示为 0.55 mm。把首列时相拖到 20%，同一个结果会移到第一列。每一列都比前一列晚 20 个百分点，走完一个周期后回到起点。
+
+沿误差图中的虚线拖动，面板 d 会切换到所选角度的完整时间曲线。改变窗宽，面板 f 会标出对应的增益曲线。网页与 [Python 原图](examples/gallery/wave.py) 使用同一套数学模拟。
+
+</details>
 
 <a id="start"></a>
 
@@ -56,11 +69,13 @@
 
 ## 图表样例
 
-四组图表都由模拟数据生成。页首的三维图对应合订版第 4 组。沿同一列从三维曲面读到误差图，再看虚线位置的剖面。右侧展示局部变化和不同平滑窗宽的频率响应。
+四组图表都由模拟数据生成。页首的交互图对应合订版第 4 组，原图宽 160 mm、高 117 mm。沿同一列从三维曲面读到误差图，再看虚线位置的剖面。右侧展示局部变化和不同平滑窗宽的频率响应。
 
 ### 三维形变与角向平滑误差
 
-[绘图代码](examples/gallery/wave.py) · [可编辑 SVG](docs/assets/gallery/wave.svg) · [剖面数据](docs/assets/gallery/profiles.csv) · [统计结果](docs/assets/gallery/wave.csv) · [表格源码](examples/gallery/wave.tex)
+[![保留四个时相和六个面板的论文原图](docs/assets/gallery/wave.png)](docs/assets/gallery/wave.pdf)
+
+[WebGL 渲染](docs/shell-renderer.js) · [交互计算](docs/shell-model.js) · [绘图代码](examples/gallery/wave.py) · [可编辑 SVG](docs/assets/gallery/wave.svg) · [剖面数据](docs/assets/gallery/profiles.csv) · [统计结果](docs/assets/gallery/wave.csv) · [表格源码](examples/gallery/wave.tex)
 
 **四个时相、三种窗宽的十一列对照表**
 

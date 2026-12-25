@@ -6,6 +6,11 @@
   <meta name="description" content="用自己的材料和 AI 逐轮修改科研图表。在同一页填写请求、比较版本、练习核对源数据并导出审核清单。">
   <title>zoyaplot · 科研图表协作指南</title>
   <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="shell.css">
+  <script defer src="shell-model.js"></script>
+  <script defer src="shell-renderer.js"></script>
+  <script defer src="shell-plots.js"></script>
+  <script defer src="shell-player.js"></script>
   <script defer src="guide.js"></script>
 </head>
 <body>
@@ -78,17 +83,50 @@
   </aside>
       </div>
       <section id="gallery" aria-label="模拟图表样例">
+        <span class="wave-link" id="wave-live"></span><span class="wave-link" id="wave-paper"></span>
         <div class="heading"><h2>图表样例 <small>模拟数据</small></h2><button hidden id="use" type="button">借用此布局</button></div>
         <div class="chooser" hidden>
           <div role="group" aria-label="选择示例">
             <button data-demo="wave">三维形变</button><button data-demo="spatial">影像与剖面</button><button data-demo="agreement">配对比较</button><button data-demo="temporal">时序</button>
           </div>
           <div role="group" aria-label="选择内容">
-            <button data-mode="chart">图</button><button data-mode="table">表</button><button data-mode="pair">图和表</button>
+            <button hidden data-mode="live">交互 3D</button><button data-mode="chart">论文原图</button><button data-mode="table">表</button><button data-mode="pair">图和表</button>
           </div>
         </div>
       <article class="study" id="wave">
-        <h3>三维曲面与角向平滑误差</h3>
+        <h3>三维曲面与角向平滑误差 <small id="drag-hint" hidden>拖动曲面旋转</small></h3>
+        <div class="shell-host" hidden>
+          <div id="shell-player" lang="zh-CN">
+            <div class="shell-bar">
+              <button id="shell-play" type="button" aria-pressed="false"><span>播放</span></button>
+              <label for="shell-time">首列时相</label>
+              <input id="shell-time" type="range" min="0" max="100" value="0" step="0.1">
+              <output id="shell-percent" for="shell-time" aria-live="off">0.0%</output>
+              <button id="shell-reset" type="button">复位</button>
+              <button id="shell-expand" type="button" aria-haspopup="dialog">放大</button>
+            </div>
+            <div class="shell-scroll"><div class="shell-stage">
+              <canvas id="shell-charts" width="1000" height="720" role="img" aria-label="同一曲面四个时相的相位图、平滑误差、时间曲线、角向剖面与谐波响应" aria-describedby="shell-readout"></canvas>
+              <canvas id="shell-mesh" width="984" height="282" tabindex="0" aria-label="三维曲面，拖动或使用方向键同步旋转，按 Home 或双击恢复视角" aria-describedby="shell-tips"></canvas>
+              <div data-scrub title="拖动改变首列时相" class="phase-map"></div>
+              <div data-scrub title="拖动改变首列时相" class="time-course"></div>
+              <div data-transect title="拖动沿虚线取样" class="errors"></div>
+              <div data-transect title="拖动改变取样角度" class="profiles"></div>
+            </div></div>
+            <div class="sr" id="shell-readout">四列的时相为 <span id="shell-phases"></span>，均方根误差依次是 <span id="shell-values"></span> 毫米。</div>
+            <div class="shell-settings">
+              <div class="aperture" role="group" aria-label="角向平均窗宽">
+                <span>窗宽</span>
+                <button data-arc="15" aria-pressed="false">15°</button>
+                <button data-arc="30" aria-pressed="false">30°</button>
+                <button data-arc="60" aria-pressed="true">60°</button>
+              </div>
+              <label class="probe">取样角<input id="shell-probe" type="range" min="-180" max="180" step="1" value="0"><output id="shell-angle" for="shell-probe" aria-live="off">0°</output></label>
+              <span class="rms">首列 RMS <output id="shell-rms" aria-live="off"></output></span>
+            </div>
+            <p id="shell-tips">四列依次相隔 20% 周期，100% 回到起点。拖动时间轴查看误差与剖面，沿误差图虚线拖动可改变取样角。</p>
+          </div>
+        </div>
         <figure data-view="chart"><a href="assets/gallery/wave.png" data-zoom aria-label="放大三维曲面与角向平滑误差图"><img width="1889" height="1381" src="assets/gallery/wave.png" alt="四个时相的三维曲面、径向偏移、平滑误差、局部曲线及谐波响应" fetchpriority="high"></a></figure>
         <figure data-view="table"><a href="assets/gallery/table-4.png" data-zoom aria-label="放大十一列表格"><img width="1823" height="836" src="assets/gallery/table-4.png" alt="四个时相和三个平滑窗宽的误差、极值与谐波增益" loading="lazy"></a></figure>
         <div class="phase-pick" hidden>
@@ -358,6 +396,7 @@ python -m examples.gallery</pre><button type="button" data-copy>复制</button><
   </section>
 </main>
 <footer class="wrap"><a href="#start">回到开始</a><a href="https://github.com/azusa-dom/zoyaplot/blob/main/CREDITS.md">素材来源与许可</a></footer>
+<dialog id="shell-dialog" aria-label="放大三维交互图"></dialog>
 <dialog id="reading" aria-labelledby="reader-title">
   <div class="heading"><h2 id="reader-title">预览</h2><div class="toolbar"><button hidden type="button" data-copy="prompt">复制协作请求</button><button id="zoom" type="button">原始尺寸</button><button id="close" type="button">关闭</button></div></div>
   <div id="reading-body"></div><div id="reader-feedback" role="status"></div>

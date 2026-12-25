@@ -91,6 +91,16 @@ The 72 × 36 mesh uses the mean of the four vertex offsets for each face. The pr
 
 表 4 的每一行在 101 个等距高度（含端点）和 360 个角度（−180° 到 179°）上计算平滑值减原值。36,360 个网格点等权，未按曲面面积加权，也不是独立样本。P95 和 Max 取绝对误差的分位数及最大值。Field 和 Mean 是两张场分别取最大值，二者可出现在不同位置。选择 20% 时相及 60° 窗宽时，图中显示 0.55 mm，表中显示 0.551 mm，两者来自同一个未舍入的均方根误差。
 
+### 交互与原图 · Interactive view and paper export
+
+[旋转曲面](https://azusa-dom.github.io/zoyaplot/#wave-live) · [原图模式](https://azusa-dom.github.io/zoyaplot/#wave-paper) · [数值模型](shell-model.js) · [WebGL 网格](shell-renderer.js) · [图表绘制](shell-plots.js) · [联动控制](shell-player.js)
+
+四个视角共用一台正交相机。拖动任意曲面或用方向键旋转，双击或按 Home 恢复相机。相机旋转不会改变坐标系内的取样角或误差值。首列时相滑块的步长为 0.1 个百分点，其余三列各晚 20、40、60 个百分点，按一个周期取余。点击“复位”会恢复四个论文时相、0° 取样角和 60° 窗宽。原图和表格模式始终显示静态导出值。
+
+The browser rebuilds each shell from a 72 × 36 mesh and uses a depth buffer in WebGL 2. A canvas fallback projects the same 3D vertices and sorts faces by mean depth. The fallback can differ near occlusion boundaries. Error maps and RMS use a separate 360 × 101 grid. Panels b and d show an entire cycle so their phase markers move as time changes. Dragging a mid-height transect changes the local trace. Gain in panel f varies with window width and harmonic order only. The interactive readout uses three decimals to match the table.
+
+The ordinary guide has no build step or runtime libraries. Open `docs/index.html` locally. To recreate the README animation, use Python with Playwright, Chrome and FFmpeg and run `python scripts/capture_shell_demo.py /path/to/new-preview.gif`. The optional recorder captures real pointer drags on the local page. It requires a new output file. The [parity tests](../tests/test_shell_model.py) compare browser calculations with the Python model when Node.js is installed.
+
 ## 自检与迁移 · Check before reuse
 
 ```bash

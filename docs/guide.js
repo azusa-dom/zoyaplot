@@ -11,7 +11,9 @@
   const examples = all('.study');
   const markButton = (selector, active) => all(selector).forEach(button =>
     button.setAttribute('aria-pressed', String(button === active)));
-  let study = 'wave', mode = 'chart', reference = '';
+  const lab = window.zoyaLab;
+  const defaultView = lab ? 'live' : 'chart';
+  let study = 'wave', mode = defaultView, reference = '';
   let timer;
   function feedback(text) {
     const line = reader.open ? $('#reader-feedback') : $('#notice');
@@ -61,7 +63,7 @@
   brief.addEventListener('change', event => {
     if (event.target.name === 'scope') {
       reference = '';
-      mode = brief.elements.scope.value === 'tab' ? 'table' : 'chart';
+      mode = brief.elements.scope.value === 'tab' ? 'table' : study === 'wave' ? defaultView : 'chart';
       selectStudy();
     }
     updateBrief();
@@ -69,7 +71,7 @@
   brief.addEventListener('submit', event => event.preventDefault());
   brief.addEventListener('reset', () => {
     reference = '';
-    setTimeout(() => { mode = 'chart'; selectStudy(); updateBrief(); }, 0);
+    setTimeout(() => { mode = study === 'wave' ? defaultView : 'chart'; selectStudy(); updateBrief(); }, 0);
   });
   $('#use').onclick = () => {
     const scope = brief.elements.scope.value;
@@ -140,6 +142,13 @@
   });
 
   function selectStudy() {
+    const live = study === 'wave' && mode === 'live';
+    lab?.show(live);
+    $('#drag-hint').hidden = !live;
+    $('[data-mode="live"]').hidden = !lab || study !== 'wave';
+    $('#wave > .phase-pick').hidden = live;
+    $('#wave > .caption').hidden = live;
+    $('[data-mode="chart"]').textContent = study === 'wave' ? '论文原图' : '图';
     examples.forEach(item => {
       item.hidden = item.id !== study;
       item.querySelectorAll('figure').forEach(fig => { fig.hidden = mode !== 'pair' && fig.dataset.view !== mode; });
@@ -148,6 +157,8 @@
     markButton('[data-mode]', $('[data-mode="'+mode+'"]'));
   }
   all('[data-demo]').forEach(b => b.onclick = () => {
+    if (b.dataset.demo === 'wave' && study !== 'wave' && mode === 'chart') mode=defaultView;
+    if (b.dataset.demo !== 'wave' && mode === 'live') mode='chart';
     study = b.dataset.demo;
     selectStudy();
     history.replaceState(null, '', '#' + study);
@@ -155,6 +166,7 @@
   all('[data-mode]').forEach(b => b.onclick = () => {
     mode = b.dataset.mode;
     selectStudy();
+    if (study==='wave') history.replaceState(null,'',mode==='live' ? '#wave-live' : mode==='chart' ? '#wave-paper' : '#wave');
   });
 
   // Calibration is relative to the exported canvas. No pixels in the original files change.
@@ -267,7 +279,14 @@
   function jump() {
     const id = location.hash.slice(1);
     const node = document.getElementById(id);
-    if (examples.some(ex => ex.id === id)) {
+    if (id === 'wave-live' || id === 'wave-paper') {
+      study = 'wave';
+      mode = id === 'wave-paper' ? 'chart' : defaultView;
+      selectStudy();
+      gallery.scrollIntoView();
+      active('gallery');
+    } else if (examples.some(ex => ex.id === id)) {
+      if (id !== 'wave' && mode === 'live') mode='chart';
       study = id;
       selectStudy();
       gallery.scrollIntoView();
@@ -286,8 +305,8 @@
   addEventListener('scroll', () => {
     const edge = $('header').offsetHeight + 60;
     const current = links.filter(link => {
-      if (link.hash === '#request' && matchMedia('(min-width:801px)').matches && location.hash === '#gallery') return false;
-      if (link.hash === '#gallery' && matchMedia('(min-width:801px)').matches && location.hash !== '#gallery') return false;
+      if (link.hash === '#request' && matchMedia('(min-width:801px)').matches && ['#gallery','#wave-live','#wave-paper'].includes(location.hash)) return false;
+      if (link.hash === '#gallery' && matchMedia('(min-width:801px)').matches && !['#gallery','#wave-live','#wave-paper'].includes(location.hash)) return false;
       return $(link.hash).getBoundingClientRect().top <= edge;
     }).sort((a,b) => $(a.hash).getBoundingClientRect().top - $(b.hash).getBoundingClientRect().top).pop();
     if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) active('setup');
