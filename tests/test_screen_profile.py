@@ -1,4 +1,4 @@
-"""The first chart gets a readable default without altering explicit print runs."""
+"""The v107 default leaves the larger screen and legacy paper profiles selectable."""
 from pathlib import Path
 from unittest.mock import patch
 import json
@@ -26,9 +26,9 @@ class ScreenStyle(unittest.TestCase):
         self.assertEqual(screen["type"]["size_pt"]["panel"],12)
         self.assertEqual(paper["color"]["core"],screen["color"]["core"])
 
-    def test_first_chart_defaults_to_screen_and_explicit_print_is_unchanged(self):
+    def test_first_chart_uses_the_selected_profile_width(self):
         ns=runpy.run_path(str(ROOT/"examples/first_figure.py"))
-        for selected,wh in ((None,(160,59)),("none",(90,48)),("paper",(90,48))):
+        for selected,wh in ((None,(160,52)),("v107",(160,52)),("zoya-screen",(160,59)),("zoya-paper",(94,48)),("none",(90,48)),("paper",(90,48))):
             with self.subTest(selected=selected), patch.dict(os.environ), matplotlib.rc_context():
                 if selected is None:
                     os.environ.pop("ZOYAPLOT_PROFILE",None)
@@ -42,10 +42,10 @@ class ScreenStyle(unittest.TestCase):
                     plt.close(f.f)
 
 
-    def test_default_shared_layout_and_preview_leave_data_limits_unchanged(self):
+    def test_screen_layout_and_preview_leave_data_limits_unchanged(self):
         from zoyaplot import Fig, Theme
         with patch.dict(os.environ), matplotlib.rc_context():
-            os.environ.pop("ZOYAPLOT_PROFILE",None)
+            os.environ["ZOYAPLOT_PROFILE"]="zoya-screen"
             f=Fig(th=Theme(load_tokens()).apply())
             self.assertEqual((f.w,f.h),(160,59))
             spans=f.columns(3)
@@ -75,7 +75,7 @@ class ScreenStyle(unittest.TestCase):
             custom.mkdir(parents=True)
             cfg=custom/"tokens.json"
             cfg.write_text('{"type":{"min_pt":2}}')
-            self.assertEqual(profile_dir().name,"zoya-screen")
-            self.assertEqual(load_tokens()["type"]["min_pt"],8.0)
+            self.assertEqual(profile_dir().name,"v107")
+            self.assertEqual(load_tokens()["type"]["min_pt"],7.0)
             self.assertEqual(load_tokens("personal")["type"]["min_pt"],2)
             self.assertEqual(cfg.read_text(),'{"type":{"min_pt":2}}')

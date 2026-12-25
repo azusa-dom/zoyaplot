@@ -36,7 +36,7 @@
 用这个仓库的 zoyaplot-figure 帮我作图。第一轮不要画成品。
 先用五行回答：主张、比较对象、每个面板的作用、证据来源、缺什么。
 把必须由我决定的选项列清楚。我确认后再写可复现代码。
-默认用 zoya-screen；请给同宽 600 / 660 / 800 px 预览和可编辑源码。
+默认用 v107，请给同宽 600 / 660 / 800 px 预览和可编辑源码。
 每次只改批准的对象，报告改了什么、没改什么、还没查什么。
 不要为了排版改变源数据、组别、单位、坐标范围、色标或科学含义。
 ```
@@ -48,7 +48,7 @@
 Python ≥ 3.10。在 macOS / Linux 运行；已下载此分支源码就从创建虚拟环境开始。GitHub 仓库首页可能显示默认分支的旧文件，复现这里请检出指定分支。Windows PowerShell 的激活命令是 `.venv\Scripts\Activate.ps1`；以下单行环境变量写法是 bash/zsh，PowerShell 要先单独设置相应环境变量。
 
 ```bash
-git clone --branch zoya/readable-defaults https://github.com/azusa-dom/zoyaplot.git
+git clone --branch main https://github.com/azusa-dom/zoyaplot.git
 cd zoyaplot
 python3 -m venv .venv
 source .venv/bin/activate
@@ -61,8 +61,8 @@ python scripts/check.py examples/out/first_figure.svg --panel-labels a
 
 | 目的 | 选哪套 |
 |---|---|
-| 日常审稿、聊天、GitHub、网页 | 默认 [`zoya-screen`](../profiles/zoya-screen/tokens.json)。正文 9.4 pt，面板字母 12 pt，留边与分图间距共享。 |
-| 投稿或印刷，已知最终栏宽 | 显式选 [`zoya-paper`](../profiles/zoya-paper/tokens.json) 或 `paper`；先看期刊对尺幅、字体和嵌入的要求。 |
+| 屏幕与投影 | 可选 [`zoya-screen`](../profiles/zoya-screen/tokens.json)。正文 9.4 pt，面板字母 12 pt。 |
+| 论文与补充材料 | 默认 [`v107`](../profiles/v107/tokens.json)。正文 7.72 pt，面板字母 10.05 pt。原印刷样式可选 `zoya-paper` 或 `paper`。 |
 | 复现老项目 | `none` 是旧基础令牌，`personal` 读取个人配置。不认识的显式配置会报错，不会悄悄换成另一套。 |
 
 对比两个版本要看**相同显示宽度**。投稿还需按最终物理宽度看 PDF，不能拿可随意放大的 SVG 当印刷验收。复现另一套样式：
@@ -96,7 +96,7 @@ python scripts/check.py --profile paper examples/out/paper/first_figure.svg --pa
 ```bash
 python examples/coauthor_counts.py
 python -m zoyaplot.audit examples/out/coauthor/coauthor_counts.audit.json
-python scripts/check.py --profile zoya-screen examples/out/coauthor/coauthor_counts.svg --panel-labels a
+python scripts/check.py --profile v107 examples/out/coauthor/coauthor_counts.svg --panel-labels a
 python scripts/preview_widths.py examples/out/coauthor/coauthor_counts.png --out examples/out/review/counts
 ```
 
@@ -154,24 +154,24 @@ python -m zoyaplot.audit examples/out/coauthor/coauthor_counts_bad.audit.json
 ```bash
 npm ci --prefix optional/graphviz --ignore-scripts
 python recipes/zoya_paper_graphviz_framework.py --backend viz
-python scripts/check.py --profile zoya-screen --panel-labels a,b,c recipes/out/zoya_screen_graphviz_framework.svg
-python scripts/preview_widths.py recipes/out/zoya_screen_graphviz_framework.png --out examples/out/review/framework
+python scripts/check.py --profile v107 --panel-labels a,b,c recipes/out/zoya_v107_graphviz_framework.svg
+python scripts/preview_widths.py recipes/out/zoya_v107_graphviz_framework.png --out examples/out/review/framework
 ```
 
-入口脚本历史名字带 `paper`，但不传 `--style` 就是默认屏幕版。审稿要复现小字号出版图，另跑：
+入口脚本历史名字带 `paper`，但不传 `--style` 就是默认 v107 三列版。加 `--style screen` 可切换大字版。以下命令复现历史四列版。
 
 ```bash
 python recipes/zoya_paper_graphviz_framework.py --backend viz --style paper
 python scripts/check.py --profile zoya-paper --panel-labels a,b,c recipes/out/zoya_paper_graphviz_framework.svg
 ```
 
-[入口](../recipes/zoya_paper_graphviz_framework.py)负责选择样式与导出；屏幕版的实际节点、箭头及文字在 [`zoya_screen_graphviz_framework.py`](../recipes/zoya_screen_graphviz_framework.py)。Graphviz 布局和走线，列顺序、节点文字、预留空间、图注仍需人为确定。DOT 只保存拓扑和布局输入，完整图面在 Python 中；可编辑 SVG 用于最后的手工精修。先在 Python 改逻辑然后重跑。若最后在 Inkscape 手改 SVG，另存 `*_final_manual.svg` 并写下改动，防止重跑覆盖。[后端细节](GRAPHVIZ.md)
+[入口](../recipes/zoya_paper_graphviz_framework.py)负责选择样式与导出；三列版的实际节点、箭头及文字在 [`zoya_screen_graphviz_framework.py`](../recipes/zoya_screen_graphviz_framework.py)。Graphviz 布局和走线，列顺序、节点文字、预留空间、图注仍需人为确定。DOT 只保存拓扑和布局输入，完整图面在 Python 中；可编辑 SVG 用于最后的手工精修。先在 Python 改逻辑然后重跑。若最后在 Inkscape 手改 SVG，另存 `*_final_manual.svg` 并写下改动，防止重跑覆盖。[后端细节](GRAPHVIZ.md)
 
-![Graphviz 科研框架示例，用三列展示估计、运动参考和组织区域。](assets/recipes/graphviz_framework_screen.png)
+![Graphviz 科研框架示例，用三列展示估计、运动参考和组织区域。](assets/recipes/graphviz_framework_v107.png)
 
 ### B3. 沿箭头实际读一遍，再反馈
 
-打开 `examples/out/review/framework/zoya_screen_graphviz_framework-660px.png`。遮住图注，能否只靠图看出“LGE 划区域而不是量应变”？再忽略颜色看一遍。检查每条箭头落到哪个节点、有没有穿过文字、什么空隙刚好能分隔路径，什么纯属浪费。优先调整节点预留宽度与列关系，不要直接压到 5 pt。有效反馈例如：“**panel a｜660 px｜右边空一整行，但输入和输出仍容易混。共享匹配条件只放一处，保留三条不同的输入，不加第四列。给同宽前后图并逐条复查箭头。**”
+打开 `examples/out/review/framework/zoya_v107_graphviz_framework-660px.png`。遮住图注，能否只靠图看出“LGE 划区域而不是量应变”？再忽略颜色看一遍。检查每条箭头落到哪个节点、有没有穿过文字、什么空隙刚好能分隔路径，什么纯属浪费。优先调整节点预留宽度与列关系，不要直接压到 5 pt。有效反馈例如：“**panel a｜660 px｜右边空一整行，但输入和输出仍容易混。共享匹配条件只放一处，保留三条不同的输入，不加第四列。给同宽前后图并逐条复查箭头。**”
 
 <a id="review"></a>
 
@@ -226,7 +226,7 @@ redo: panel ___，在 ___ px 时，___（具体的字、箭头或空隙）有问
 
 | 问题 | 先做什么 |
 |---|---|
-| GitHub 首页还是旧 README，找不到 `coauthor_counts.py` | 网页切到 `zoya/readable-defaults`；本地确认检出了同一分支，别混用默认分支的代码和本页的路径。 |
+| 首页找不到 `coauthor_counts.py` | 核对本机检出的分支、文件路径与文档版本。 |
 | `ModuleNotFoundError`、样式是旧的、电脑上“有装却找不到” | 确认当前终端用的是本项目虚拟环境，在根目录重新运行 `python -m pip install .`。检查是不是设置了旧 `ZOYAPLOT_PROFILE`，导出和检查要用同一套。 |
 | `dot` 不在 PATH，或 viz 报依赖缺失 | 已装原生 Graphviz 时用 `dot -V` 验证，选 `--backend dot`；否则回到项目根目录按 B2 装 WASM 并选 `--backend viz`。 |
 | 缩到 600 px 太小，提高 DPI 没用 | 优先增大角色字号、换列、缩短文字和移走重复图例，重排之后才改变画布高度。不是整张同比例放大。 |

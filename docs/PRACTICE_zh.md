@@ -15,7 +15,7 @@
 
 ```text
 请当我的 zoyaplot 科研作图陪练。按这页做：
-https://github.com/azusa-dom/zoyaplot/blob/zoya/readable-defaults/docs/PRACTICE_zh.md
+https://github.com/azusa-dom/zoyaplot/blob/main/docs/PRACTICE_zh.md
 用这里的合成 records.csv。先确认你能否读表、运行代码并生成文件。不能运行就走静态练习。
 从第 1 轮开始，一次只问一件事（第一轮的三问也逐条问）。等我回答、确认后，再继续；不要提前给折叠答案。
 第 2 轮先给草图，等我批注再画。第 3 轮给标明“故意含错”的真实初稿，不告诉我错在哪组。

@@ -22,22 +22,15 @@ sys.path.insert(0, str(ROOT / "zoyaplot"))
 from _config import DEFAULT_PROFILE, colour_whitelist, compile_maps, load_tokens, palette, rgb, tint
 
 
-def build(tokens, dist):
-    T, DIST = tokens, Path(dist)
-    C = T["color"]
-    core, extra, report = palette(T)
-    maps = compile_maps(T)
-    whitelist = colour_whitelist(T, core, extra)
-    DIST.mkdir(parents=True, exist_ok=True)
-    (DIST / "templates").mkdir(exist_ok=True)
-    (DIST / "colormaps.json").write_text(json.dumps({"tokens_version": T["version"], "maps": maps}, indent=2) + "\n")
-    (DIST / "allowed_colors.json").write_text(json.dumps(whitelist, indent=1))
-    ty, ln = T["type"], T["line_pt"]
+def matplotlib_style(T):
+    """Compile a profile in isolation, including the neutral base of legacy profiles."""
+    C, ty, ln = T["color"], T["type"], T["line_pt"]
     s = ty["size_pt"]
-    style = f"""# zoyaplot {T['version']} — generated from tokens/zoya_tokens.json, do not edit by hand
+    core, extra, _ = palette(T)
+    style = f"""# zoyaplot {T['version']} — generated from tokens/zoya_tokens.json + {T.get("profile", "base")}, do not edit by hand
 # use: plt.style.use(['science', 'nature', 'no-latex', 'dist/zoya.mplstyle'])
 font.family: sans-serif
-font.sans-serif: {', '.join(ty['family'])}, Liberation Sans, DejaVu Sans
+font.sans-serif: {', '.join(dict.fromkeys([*ty['family'], 'Liberation Sans', 'DejaVu Sans']))}
 font.size: {s['body']}
 axes.titlesize: {s['title']}
 axes.labelsize: {s.get('label', s['body'])}
@@ -77,14 +70,29 @@ ps.fonttype: 42
         for key, value in rc.items():
             if isinstance(value, (list, tuple)):
                 value = ", ".join(map(str, value))
-            value = str(value)
+            value = "standard" if key == "savefig.bbox" and value is None else str(value)
             if "\n" in key + value or "\r" in key + value:
                 raise ValueError("multiline style overrides are not supported")
             if "#" in value:
                 value = '"' + value + '"'
             lines.append(f"{key}: {value}")
         style = "\n".join(lines) + "\n"
-    (DIST / "zoya.mplstyle").write_text(style, encoding="utf-8")
+    return style
+
+
+def build(tokens, dist):
+    T, DIST = tokens, Path(dist)
+    C = T["color"]
+    core, extra, report = palette(T)
+    maps = compile_maps(T)
+    whitelist = colour_whitelist(T, core, extra)
+    DIST.mkdir(parents=True, exist_ok=True)
+    (DIST / "templates").mkdir(exist_ok=True)
+    (DIST / "colormaps.json").write_text(json.dumps({"tokens_version": T["version"], "maps": maps}, indent=2) + "\n")
+    (DIST / "allowed_colors.json").write_text(json.dumps(whitelist, indent=1))
+    ty, ln = T["type"], T["line_pt"]
+    s = ty["size_pt"]
+    (DIST / "zoya.mplstyle").write_text(matplotlib_style(T), encoding="utf-8")
 
     gpl = ["GIMP Palette", "Name: zoyaplot", "Columns: 6", "#"]
     names = {v["hex"]: k for k, v in C["core"].items()}
@@ -184,7 +192,7 @@ ps.fonttype: 42
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--profile", help="zoya-screen (default), zoya-paper, paper, none, or a profile directory")
+    parser.add_argument("--profile", help="v107 (default), zoya-screen, zoya-paper, paper, none, or a profile directory")
     parser.add_argument("--out", type=Path, help="output directory (required for a custom profile)")
     args = parser.parse_args(argv)
     try:
@@ -204,6 +212,12 @@ def main(argv=None):
         if not canonical and out.resolve() == ROOT / "dist":
             parser.error(f"dist/ is reserved for the {DEFAULT_PROFILE} default; select a separate --out")
         build(tokens, out)
+        # The copy travels with the skill, which may be installed without Python packaging.
+        if canonical and out.resolve() == ROOT / "dist":
+            (out / "zoya-base.mplstyle").write_text(matplotlib_style(load_tokens("none")), encoding="utf-8")
+            skill = ROOT / "skills/compact-paper/assets/tokens.json"
+            if skill.parent.is_dir():
+                skill.write_bytes((path / "tokens.json").read_bytes())
     except (OSError, ValueError, TypeError, KeyError) as exc:
         parser.error(str(exc))
 

@@ -7,7 +7,7 @@ Your job is to get a figure right, not just to get a PNG. You'll receive a rende
 **Get the [practice CSV](../examples/audit/records.csv)** (four synthetic records; click the download icon on its GitHub page). The categories, in order, are `global`, `combined`, `segmental`. Keep all three, including zeros. The vertical axis is a record count starting at zero. [This signal plot](assets/examples/first_figure_screen.png) is a layout reference only; its data are unrelated.
 
 ```text
-Be my zoyaplot figure coach: https://github.com/azusa-dom/zoyaplot/blob/zoya/readable-defaults/docs/PRACTICE_en.md
+Be my zoyaplot figure coach: https://github.com/azusa-dom/zoyaplot/blob/main/docs/PRACTICE_en.md
 Use the public practice CSV. Say whether you can read files and run the plotting code.
 Ask one question at a time, even within a round. Wait for my answer and confirmation; don't show the answer key early.
 Show a sketch before rendering. Then produce or link a clearly marked faulty training draft,

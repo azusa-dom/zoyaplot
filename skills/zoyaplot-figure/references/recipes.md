@@ -25,13 +25,13 @@
 
 ## 个人 profile
 
-默认 `zoya-screen`。用 `$ZOYAPLOT_PROFILE` 选择仓库预设或一个目录；`personal` 才读取本机 `~/.zoyaplot/profile/`，`none` 是早期基础令牌。profile 目录里放一份 `tokens.json`，只写要覆盖的键，其余沿用仓库默认值。它还可以设：
+默认 `v107`，`zoya-screen` 为可选大字版。用 `$ZOYAPLOT_PROFILE` 选择仓库预设或一个目录；`personal` 才读取本机 `~/.zoyaplot/profile/`，`none` 是早期基础令牌。profile 目录里放一份 `tokens.json`，只写要覆盖的键，其余沿用仓库默认值。它还可以设：
 
 - `base_style: false`，不加载 `dist/zoya.mplstyle`，从 Matplotlib 默认值起；
 - `rc`，最后应用的 rcParams；
 - `color.cmaps`，命名色图，值为 hex 列表或 `[位置, hex]` 列表。
 
-同一份 recipe 因此可以出两种外观。`ZOYAPLOT_PROFILE=none` 保留早期投稿示例；新图默认大字号与紧凑排版。生成样式和检查时选择同一个 profile，如 `python scripts/build.py --profile paper --out /tmp/zoyaplot-paper-style` 与 `python scripts/check.py --profile paper figure.svg --panel-labels a,b`。把 profile 和软件版本一同记录；不要把本机私有配置或路径打入公开包。
+同一份 recipe 因此可以出两种外观。`ZOYAPLOT_PROFILE=none` 保留早期投稿示例；新图默认 v107 紧凑排版。生成样式和检查时选择同一个 profile，如 `python scripts/build.py --profile paper --out /tmp/zoyaplot-paper-style` 与 `python scripts/check.py --profile paper figure.svg --panel-labels a,b`。把 profile 和软件版本一同记录；不要把本机私有配置或路径打入公开包。
 
 仓库自带一份 `profiles/paper/`：作者论文图的风格，黑色文字、刻度朝内的闭合坐标框、9 / 7.4 / 6 pt 字号和 `ecc`、`displacement` 等命名色图。用 `ZOYAPLOT_PROFILE=paper python recipes/…` 套用；recipe 的版面数字按默认令牌调好，换 profile 后看一眼 `save()` 的文字检查再微调。
 

@@ -1,7 +1,7 @@
 {
   "name": "zoyaplot",
-  "version": "0.3.0",
-  "description": "Author-led editable scientific figures: shared tokens, method diagrams, optional composite heatmaps, image provenance and visual review.",
+  "version": "0.4.0",
+  "description": "Author-led scientific figures, v107 compact typography and editable manuscript tables.",
   "author": {
     "name": "Zoya"
   },

@@ -1,44 +1,17 @@
-# Readable by default / 默认大字紧排
+# v107 · Default manuscript style
 
-The zoya-screen profile is the default anywhere no explicit profile is selected:
-new figures, the shared layout helpers, exports, the Graphviz screen example,
-and the unqualified SVG checker. The standard style compiler uses the same
-tokens for the Matplotlib, draw.io and Inkscape outputs. The default width
-is 160 mm, not a rule restricting coordinates or scientific geometry.
+[简明使用方法与可编辑表格](COMPACT_PAPER.md) · [Previous large-type profile](../profiles/zoya-screen/tokens.json)
 
-- **Share roles, not hand-tuned numbers:** normal text 9.4 pt, panel tags
-  12 pt, headings 11 pt, notes 8.2 pt; compact panel gutters are configured
-  centrally. Use Fig(), fig.content_ax() and fig.columns(n). Keep
-  explicit fig.ax(x,y,w,h) for specialized geometry.
-- **Check display size:** fig.preview_report() uses the renderer to
-  measure text and estimates nominal text pixels at 600, 660 and 800 px.
-  fig.save(..., preview=True) writes a JSON receipt. These estimates are
-  font em sizes, not exact glyph ink height or a scientific judgment.
-- **Keep data bounds:** a compact canvas comes from rearranging columns
-  and annotations. No limit or aspect ratio is silently shortened, and
-  no “tight crop” is applied on save. Read the SVG/PDF check and inspect
-  the sample raster at the displayed width.
-- **Opt into print:** ZOYAPLOT_PROFILE=zoya-paper or paper requests the
-  corresponding print style. none selects the legacy bare tokens.
-  personal opts into the existing local profile without modifying it.
+The renderer, checker and style compiler use [v107](../profiles/v107/tokens.json) when no profile is specified. `Fig()` starts at 160 × 52 mm. Pass another height when dictated by the comparison. The Graphviz example selects v107 unless `--style screen` or `--style paper` is specified. Historical teaching recipes may select their own style to reproduce a particular exercise.
 
-## Measured examples
+| Usage | Profile | Body / panel letter |
+|---|---|---|
+| Default figures and supplements | `v107` | 7.72 / 10.05 pt |
+| Screen or projection | `zoya-screen` | 9.4 / 12 pt |
+| Reproduce earlier print layouts | `zoya-paper`, `paper` | See the corresponding profile |
 
-Measured from the actual generated figures. “600/660/800 minimum” is the
-smallest nominal text size, in pixels, if displayed at those widths.
+Explicit CLI options override `ZOYAPLOT_PROFILE`. Use `none` to select bare tokens, or `personal` to load an existing local profile. Use the same profile for export and checks.
 
-| Example | Canvas | 600 / 660 / 800 minimum | Off-canvas text |
-|---|---|---|---|
-| First synthetic signal | 160 × 59 mm | 11.11 / 12.22 / 14.82 px | 0 |
-| Ring geometry diagnostic | 160 × 64.5 mm | 10.85 / 11.93 / 14.46 px | 0 |
-| Graphviz research framework | 160 × 87 mm | 10.85 / 11.93 / 14.46 px | 0 |
+`Fig.preview_report()` estimates nominal type size at 600, 660 and 800 px. In the v107 first-figure example the smallest text is 7 pt, about 9.26, 10.19 and 12.35 px respectively. Inspect the actual PDF at print size as well. Whitespace checks must preserve data bounds and image geometry.
 
-The former 160 × 99.5 mm framework is still available via --style paper.
-Both were compared at a width of 660 px: display height went from 410 to
-359 px. Reflowing four columns into three freed space for larger text.
-All three demonstrations use synthetic data or diagrams.
-
-This does not retroactively redesign every old manuscript in the
-gallery. Older dense publication recipes keep their explicit print styles.
-The checks exercise the new default and verify that preview reporting does
-not modify explicit axis limits.
+`python scripts/build.py --profile v107` regenerates Matplotlib, draw.io, Inkscape and the portable skill's profile copy. The generated `zoya-base.mplstyle` keeps the historical profiles independent of manuscript defaults. Reinstall after changing bundled assets.

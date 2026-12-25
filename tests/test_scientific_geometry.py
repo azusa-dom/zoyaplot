@@ -63,8 +63,8 @@ class StyleIntegration(unittest.TestCase):
         return subprocess.run([sys.executable, str(ROOT / "scripts" / script), *args],
                               text=True, capture_output=True, check=False)
 
-    def test_maps_match_rendering_build_and_reverse_in_two_profiles(self):
-        for profile in ("none", "paper"):
+    def test_maps_match_rendering_build_and_reverse_across_profiles(self):
+        for profile in ("none", "paper", "zoya-paper", "zoya-screen", "v107"):
             with self.subTest(profile=profile), tempfile.TemporaryDirectory() as out:
                 build = self.run_cli("build.py", "--profile", profile, "--out", out)
                 self.assertEqual(build.returncode, 0, build.stderr)
@@ -79,7 +79,7 @@ class StyleIntegration(unittest.TestCase):
                 self.assertEqual([to_hex(t.cmap("seq_r")(v)) for v in (0.0, 1.0)], expected[::-1])
                 self.assertEqual(to_hex(seq(float("nan"))), "#" + sequential["bad"].lower())
                 self.assertTrue((dist / "zoya_drawio_library.xml").is_file())
-                svg = dist / "templates" / ("zoya_160mm.svg" if profile == "paper" else "zoya_90mm.svg")
+                svg = dist / "templates" / ("zoya_160mm.svg" if profile != "none" else "zoya_90mm.svg")
                 self.assertTrue(svg.is_file())
                 with mpl.rc_context():
                     plt.style.use(dist / "zoya.mplstyle")

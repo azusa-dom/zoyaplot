@@ -1,38 +1,49 @@
-# zoyaplot 1.1.0 — generated from tokens/zoya_tokens.json, do not edit by hand
+# zoyaplot 1.0.0 — generated from tokens/zoya_tokens.json + v107, do not edit by hand
 # use: plt.style.use(['science', 'nature', 'no-latex', 'dist/zoya.mplstyle'])
 font.family: sans-serif
 font.sans-serif: Arial, Helvetica, Liberation Sans, DejaVu Sans
-font.size: 9.4
-axes.titlesize: 11.0
-legend.fontsize: 9.4
+font.size: 7.72
+axes.titlesize: 8.35
+axes.labelsize: 7
 mathtext.fontset: custom
-axes.prop_cycle: cycler('color', ['0F4D92', 'B63D3C', '9AA3AE', 'E5E9EF', '177A65', '4D5660'])
-lines.linewidth: 1.0
+axes.prop_cycle: cycler('color', ['165C9C', 'C02F42', '174F80', 'A12234', '177A65', '414B56'])
+lines.linewidth: 1.1
+axes.linewidth: 0.55
+patch.linewidth: 0.7
+text.color: 11171E
+axes.edgecolor: 11171E
+axes.labelcolor: 11171E
+xtick.color: 11171E
+ytick.color: 11171E
+ps.fonttype: 42
+xtick.direction: out
+ytick.direction: out
+xtick.major.size: 2
+ytick.major.size: 2
 xtick.major.width: 0.5
 ytick.major.width: 0.5
-grid.linewidth: 0.25
-patch.linewidth: 0.5
+xtick.major.pad: 1.35
+ytick.major.pad: 1.35
+axes.labelpad: 1.5
 xtick.minor.visible: False
 ytick.minor.visible: False
-text.color: 000000
-axes.edgecolor: 222222
-axes.labelcolor: 000000
-xtick.color: 222222
-ytick.color: 222222
-savefig.bbox: standard
-savefig.dpi: 600
-ps.fonttype: 42
-axes.labelsize: 9.1
-axes.linewidth: 0.5
-xtick.labelsize: 8.4
-ytick.labelsize: 8.4
-xtick.direction: in
-ytick.direction: in
-xtick.major.size: 2.0
-ytick.major.size: 2.0
 xtick.top: False
 ytick.right: False
-axes.spines.top: False
-axes.spines.right: False
+xtick.labelsize: 7
+ytick.labelsize: 7
+legend.fontsize: 7
+legend.frameon: False
+grid.linewidth: 0.45
+savefig.bbox: standard
+savefig.transparent: False
 pdf.fonttype: 42
 svg.fonttype: none
+path.simplify: False
+image.composite_image: False
+axes.formatter.useoffset: False
+axes.unicode_minus: True
+axes.spines.top: True
+axes.spines.right: True
+grid.color: "#E0E5EE"
+axes.grid: False
+savefig.dpi: 600

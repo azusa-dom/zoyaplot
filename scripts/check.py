@@ -298,7 +298,7 @@ def main(argv=None):
     parser.add_argument('files', nargs='+', type=Path)
     parser.add_argument('--panel-labels', help='expected labels, e.g. a,b')
     parser.add_argument('--json', action='store_true')
-    parser.add_argument('--profile', help='paper, none, or a directory containing tokens.json')
+    parser.add_argument('--profile', help='v107 (default), zoya-screen, zoya-paper, paper, none, or a profile directory')
     args = parser.parse_args(argv)
     try:
         rules = Rules(args.profile)

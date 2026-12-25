@@ -1,0 +1,67 @@
+% v108 compact tables. Input after array, booktabs, longtable, ragged2e,
+% xcolor, caption, url (or hyperref), and setspace in compatible classes.
+% Black print treatment by default. For v108 blue, define \CompactBlueTables
+% before input. Define \CompactNativeCaption to retain class caption styling.
+% Keep \PTable inside the table environment or a local group.
+\providecommand{\colhead}[1]{\textbf{#1}}
+\newcommand{\CompactWidth}[2]{\dimexpr#1\dimexpr\linewidth-\tabcolsep*2*\numexpr#2-1\relax\relax\relax}
+\ifdefined\CompactBlueTables
+\definecolor{PInk}{HTML}{17202B}
+\definecolor{PNavy}{HTML}{174F80}
+\definecolor{PBlue}{HTML}{165C9C}
+\definecolor{PNote}{HTML}{414B56}
+\definecolor{PRule}{HTML}{CBD4DF}
+\definecolor{PWine}{HTML}{A12234}
+\else
+\colorlet{PInk}{black}
+\colorlet{PNavy}{black}
+\colorlet{PBlue}{black}
+\colorlet{PNote}{black}
+\colorlet{PRule}{black!36}
+\colorlet{PWine}{black}
+\fi
+\ifdefined\CompactNativeCaption\else
+\DeclareCaptionFont{pcap}{\fontsize{9.25pt}{10.65pt}\selectfont}
+\DeclareCaptionFont{plabel}{\color{PNavy}\bfseries}
+\captionsetup[table]{font=pcap,labelfont=plabel,skip=4pt}
+\captionsetup[longtable]{font=pcap,labelfont=plabel,skip=4pt}
+\fi
+\newcommand{\PTable}[3]{%
+ \setstretch{1}\fontsize{#1pt}{#2pt}\selectfont\color{PInk}%
+ \setlength{\tabcolsep}{#3pt}\renewcommand{\arraystretch}{1.00}%
+ \hyphenpenalty=480\exhyphenpenalty=80\emergencystretch=1.2em%
+ \setlength{\parskip}{0pt}\setlength{\parindent}{0pt}%
+ \setlength{\LTpre}{4.5pt}\setlength{\LTpost}{5.5pt}\setlength{\LTcapwidth}{\linewidth}%
+ \setlength{\aboverulesep}{1.3pt}\setlength{\belowrulesep}{1.6pt}%
+ \urlstyle{same}%
+ \renewcommand{\colhead}[1]{{\leavevmode\color{PNavy}\bfseries ##1}}}
+\newcommand{\PTline}[4]{\noalign{\vskip #3pt{\color{#1}\hrule height #2pt}\nobreak\vskip #4pt}}
+\newcommand{\PTop}{\PTline{PInk}{.77}{0}{2.05}}
+\newcommand{\PHead}{\PTline{PNavy}{.48}{1.45}{1.45}}
+\newcommand{\PGroup}{\PTline{PNavy}{.39}{1.42}{1.25}}
+\newcommand{\PEnd}{\PTline{PInk}{.65}{1.7}{0}}
+\newcommand{\PRow}{\PTline{PRule}{.22}{1.33}{1.22}}
+\newcommand{\PSlim}{\PTline{PRule}{.21}{.83}{.88}}
+\newcommand{\PGap}{\noalign{\vskip1.2pt}}
+\newcommand{\PSection}[1]{{\leavevmode\color{PNavy}\bfseries #1}}
+\newcommand{\PCarry}[1]{{\leavevmode\color{PNote}\fontsize{8.4pt}{9.45pt}\selectfont\itshape #1}}
+\newcommand{\PName}[1]{{\leavevmode\color{PInk}\bfseries #1}}
+\newcommand{\PRef}[1]{{\leavevmode\color{PNavy}#1}}
+\newcommand{\PId}[1]{{\leavevmode\color{PNavy}\bfseries #1}}
+\newcommand{\PSub}[1]{\par\vspace{1.15pt}{\leavevmode\color{PNote}#1}}
+\newcommand{\PPair}[2]{#1\PSub{#2}}
+\newcommand{\PCode}[2]{\hangindent=1.95em\hangafter=1\makebox[1.95em][l]{\PId{#1}}#2}
+\newcommand{\PFlag}[1]{{\bfseries\color{PNavy}#1}}
+\newcommand{\PMark}[1]{{\bfseries\color{PNote}#1}}
+\newcommand{\PDetail}[2]{\PId{#1}\enspace #2}
+\newcommand{\PNext}{\par\vspace{1.25pt}}
+\newcommand{\PQuiet}[1]{{\leavevmode\color{PNote}#1}}
+\newcommand{\PNotes}{\setstretch{1}\fontsize{8.05pt}{9.12pt}\selectfont\color{PNote}\raggedright}
+\newcommand{\PField}[1]{#1}
+
+% Leave tracking lines available explicitly for long ledgers.
+\let\PTrack\PRow
+\ifdefined\CompactBlueTables\else
+\renewcommand{\PRow}{\noalign{\vskip 2.77pt}}
+\renewcommand{\PSlim}{\noalign{\vskip 1.92pt}}
+\fi

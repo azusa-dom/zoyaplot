@@ -37,7 +37,7 @@ jobs:
         working-directory: ${{ runner.temp }}
         run: |
           python -I -m zoyaplot.audit "$GITHUB_WORKSPACE/examples/audit/pass.json"
-          for profile in zoya-screen none paper; do
+          for profile in v107 zoya-screen none paper zoya-paper; do
             export ZOYAPLOT_PROFILE="$profile"
             export ZOYAPLOT_OUT="$RUNNER_TEMP/$profile"
             python -I "$GITHUB_WORKSPACE/examples/first_figure.py"
@@ -55,8 +55,10 @@ jobs:
           env -u ZOYAPLOT_PROFILE python scripts/check.py examples/out/first_figure.svg --panel-labels a
           python -m zoyaplot.audit examples/audit/pass.json
           python scripts/build.py --profile paper --out "$RUNNER_TEMP/paper-style"
-          python scripts/build.py --profile zoya-screen
-          git diff --exit-code -- dist/
+          env -u ZOYAPLOT_PROFILE python scripts/build.py
+          git diff --exit-code -- dist/ skills/compact-paper/assets/tokens.json
+          env -u ZOYAPLOT_PROFILE python -m examples.compact_paper
+          env -u ZOYAPLOT_PROFILE python scripts/check.py --panel-labels a,b examples/out/compact-paper/signals.svg examples/out/compact-paper/signals.pdf
       - name: Reproduce the human–AI worked example
         env:
           ZOYAPLOT_PROFILE: zoya-screen

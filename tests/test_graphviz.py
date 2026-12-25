@@ -39,21 +39,20 @@ class GraphContract(unittest.TestCase):
         self.assertNotEqual(g.routes[0].tip[1],g.routes[1].tip[1])
 
     @unittest.skipUnless(HAS_DOT or HAS_VIZ,"Optional Graphviz backend not installed")
-    def test_recipe_exports_both_styles_through_actual_backend(self):
-        for mode,counts in (("screen","7 nodes, 6 routed edges"),("paper","10 nodes, 9 routed edges")):
+    def test_recipe_exports_all_styles_through_actual_backend(self):
+        for mode,counts in (("v107","7 nodes, 6 routed edges"),("screen","7 nodes, 6 routed edges"),("paper","10 nodes, 9 routed edges")):
             with self.subTest(mode=mode), tempfile.TemporaryDirectory() as directory:
                 out=Path(directory)
                 args=[sys.executable,str(ROOT/"recipes/zoya_paper_graphviz_framework.py"),
                       "--backend","dot" if HAS_DOT else "viz","--out",str(out)]
-                # No --style for screen: this is the public default invocation.
-                if mode=="paper":args+=["--style","paper"]
+                if mode!="v107":args+=["--style",mode]
                 p=subprocess.run(args,cwd=ROOT,capture_output=True,text=True,timeout=40)
                 self.assertEqual(p.returncode,0,p.stderr+p.stdout)
                 self.assertIn(counts,p.stdout)
                 stem=out/f"zoya_{mode}_graphviz_framework"
                 for ext in (".svg",".pdf",".png",".dot"):
                     self.assertGreater(stem.with_suffix(ext).stat().st_size,100)
-                check=subprocess.run([sys.executable,str(ROOT/"scripts/check.py"),"--profile",f"zoya-{mode}",
+                check=subprocess.run([sys.executable,str(ROOT/"scripts/check.py"),"--profile","v107" if mode=="v107" else f"zoya-{mode}",
                        "--panel-labels","a,b,c",str(stem.with_suffix(".svg"))],
                       cwd=ROOT,capture_output=True,text=True,timeout=30,env=os.environ)
                 self.assertEqual(check.returncode,0,check.stderr+check.stdout)
