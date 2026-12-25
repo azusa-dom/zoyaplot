@@ -2,7 +2,7 @@
 
 用 Python 按毫米排版多面板科研图，用同一份数据生成可编辑的 LaTeX 表格。下面三组示例全部使用模拟数据。
 
-[English](README.en.md) · [在线图册](https://azusa-dom.github.io/zoyaplot/) · [复现示例](#setup) · [下载三张表的 LaTeX 源码](docs/assets/gallery/gallery-tables.tex) · [教程与技能](#guides)
+[English](README.en.md) · [在线图册](https://azusa-dom.github.io/zoyaplot/) · [图表合订 PDF](docs/assets/gallery/plates.pdf) · [复现示例](#setup) · [下载三张表的 LaTeX 源码](docs/assets/gallery/gallery-tables.tex) · [教程与技能](#guides)
 
 <a id="gallery"></a>
 

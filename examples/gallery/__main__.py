@@ -35,7 +35,8 @@ def build(out):
         HERE.parents[1] / "skills/compact-paper/assets/compact-tables.tex",
         out / "compact-tables.tex",
     )
-    shutil.copyfile(HERE / "tables.tex", out / "tables.tex")
+    for template in ("tables.tex", "plates.tex"):
+        shutil.copyfile(HERE / template, out / template)
     with mpl.rc_context():
         for study in STUDIES:
             study.generate(out)
@@ -43,7 +44,8 @@ def build(out):
 
 
 def compile_tables(out):
-    subprocess.run(["tectonic", "gallery-tables.tex"], cwd=out, check=True)
+    for source in ("gallery-tables.tex", "plates.tex"):
+        subprocess.run(["tectonic", source], cwd=out, check=True)
     subprocess.run(
         ["pdftoppm", "-png", "-r", "285", "gallery-tables.pdf", "table"], cwd=out, check=True
     )
@@ -60,7 +62,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--tables",
         action="store_true",
-        help="Also render table PDF and PNG files using Tectonic and Poppler",
+        help="Compile tables, paired pages and table previews with Tectonic and Poppler",
     )
     args = parser.parse_args()
     build(args.out)

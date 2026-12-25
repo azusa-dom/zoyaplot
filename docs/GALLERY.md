@@ -1,6 +1,6 @@
 # 模拟实验与复现指南 · Reproducing the gallery
 
-[中文图册](../README.md) · [Gallery in English](../README.en.md) · [绘图代码 / Code](../examples/gallery) · [Tables · LaTeX](assets/gallery/gallery-tables.tex) · [Tables · PDF](assets/gallery/gallery-tables.pdf)
+[中文图册](../README.md) · [Gallery in English](../README.en.md) · [绘图代码 / Code](../examples/gallery) · [图表合订版 / Paired PDF](assets/gallery/plates.pdf) · [Tables · LaTeX](assets/gallery/gallery-tables.tex) · [Tables · PDF](assets/gallery/gallery-tables.pdf)
 
 三组实验都由公式或固定种子的伪随机数生成。示例中的毫米、阈值和参数用于解释模拟模型，没有使用患者影像或真实研究记录。下文的结果只适用于给定的模型和取样条件。
 
@@ -22,6 +22,7 @@ python -m examples.gallery --tables --out examples/out/print
 | `spatial`, `agreement`, `temporal` | 同名 SVG、PDF、PNG 和汇总 CSV。SVG 保持标签可编辑，像素场仍为栅格图层。Each stem identifies one study. |
 | `targets.csv`, `pulses.csv`, `sweep.csv` | 配对目标、参考信号和标准噪声、完整窗宽扫描。Matched observations, noise draws and filter sweep. |
 | `tables.tex` + `*-rows.tex` | 分文件版。列分组与数值行分开，适合替换数据。Modular version for changing the inputs. |
+| `plates.tex` | 每页包含一张图、图注和对应的表。With `--tables`, `plates.pdf` pairs each figure with its caption and table. |
 | `gallery-tables.tex` | 包含宏与数值的单文件版，可独立用 Tectonic 编译。Standalone copy with all three tables. |
 
 同一运行生成两个版本的表格，之后手动改其中一个文件不会同步到另一份。若替换数据，先改分析代码，再从新目录重新生成。For manuscript integration, keep your document class and caption rules. Copy the compatible [table macros](../skills/compact-paper/assets/compact-tables.tex), one table body and its rows into your project. The preview wrapper belongs only to the standalone example.
@@ -77,6 +78,6 @@ python -m unittest discover -s tests -p 'test_gallery.py'
 python scripts/check.py --panel-labels a,b,c examples/out/print/agreement.svg examples/out/print/agreement.pdf
 ```
 
-检查命令以上面的 `print` 目录为例，按实际输出路径调整。另两张图的面板分别为 `a,b,c,d` 和 `a,b`。空间与时序图含栅格层，检查器会返回 `NOT_CHECKED`，需要核对来源、采样、插值、色限和实际导出。详见[检查范围](CHECKS.md)。
+检查命令以上面的 `print` 目录为例，按实际输出路径调整。另两张图的面板分别为 `a,b,c,d` 和 `a,b`。空间与时序图含栅格层，检查器会返回 `NOT_CHECKED`，需要核对来源、采样、插值、色限和实际导出。灰度打印时，色带两端可能呈现相近的灰色。判断正负或读取绝对量值时，请对照彩色图、剖面及 CSV。详见[检查范围](CHECKS.md)。
 
-For your own data, define the unit of analysis, pairing, missing values, reference, sampling scale and uncertainty first. Keep the same axes and colour scales for comparable quantities. Recompute the tables and review the rendered pages at manuscript width. Automated checks cover file properties and specified numerical identities. They do not validate a study design.
+The ends of the colour scales may look similar in grayscale. Use the colour original, profiles and CSVs to interpret values and signs. For your own data, define the unit of analysis, pairing, missing values, reference, sampling scale and uncertainty first. Keep the same axes and colour scales for comparable quantities. Recompute the tables and review the rendered pages at manuscript width. Automated checks cover file properties and specified numerical identities. They do not validate a study design.

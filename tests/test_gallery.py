@@ -103,6 +103,7 @@ class Gallery(unittest.TestCase):
                 self.assertIn("<text", (folder / f"{name}.svg").read_text(encoding="utf8"))
                 self.assertTrue((folder / f"{name}.pdf").read_bytes().startswith(b"%PDF"))
                 self.assertTrue((folder / f"{name}.png").read_bytes().startswith(b"\x89PNG"))
+            self.assertTrue((folder / "plates.tex").is_file())
             source = (folder / "gallery-tables.tex").read_text(encoding="utf8")
             self.assertNotIn(r"\input{", source)
             self.assertEqual(source, (ASSETS / "gallery-tables.tex").read_text(encoding="utf8"))

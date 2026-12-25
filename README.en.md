@@ -2,7 +2,7 @@
 
 Lay out multi-panel scientific figures in millimetres with Python and produce editable LaTeX tables from the same data. All three studies below use simulated data.
 
-[中文](README.md) · [Web gallery](https://azusa-dom.github.io/zoyaplot/) · [Run the examples](#setup) · [Download the LaTeX tables](docs/assets/gallery/gallery-tables.tex) · [Guides and skills](#guides)
+[中文](README.md) · [Web gallery](https://azusa-dom.github.io/zoyaplot/) · [Figures and tables in one PDF](docs/assets/gallery/plates.pdf) · [Run the examples](#setup) · [Download the LaTeX tables](docs/assets/gallery/gallery-tables.tex) · [Guides and skills](#guides)
 
 ## 01　How much local contrast survives spatial averaging?
 

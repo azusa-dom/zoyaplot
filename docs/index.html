@@ -100,6 +100,8 @@ h2 {flex-wrap:wrap}
   .options button {font-size:13px}
   h1 small {display:none}
   header .top {gap:8px;font-size:14px}
+  nav .wrap {column-gap:10px;font-size:12px}
+  nav .wrap a {padding-block:3px}
   h1 {font-size:25px}
   header p, .study .files {font-size:13px}
   .study h2 {font-size:17px}
@@ -118,7 +120,7 @@ h2 {flex-wrap:wrap}
   <p>按毫米排版多面板科研图，从同一组模拟数据生成可编辑的 LaTeX 表格。点击图表查看原尺寸文件。</p>
 </div></header>
 <nav aria-label="本页导航"><div class="wrap">
-  <a href="#gallery">模拟图册</a><a href="#start">安装与复现</a><a href="#more">更多示例</a>
+  <a href="#gallery">模拟图册</a><a href="assets/gallery/plates.pdf">图册 PDF</a><a href="#start">安装与复现</a><a href="#more">更多示例</a>
   <a href="#types">图型选择</a><a href="#steps">作者流程</a>
 </div></nav>
 <main>
@@ -196,7 +198,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install .
 python -m examples.gallery</pre></div>
-  <p>若已安装 Tectonic 和 Poppler，可在最后一条命令加 <code>--tables</code> 编译并预览三张表。</p>
+  <p>若已安装 Tectonic 和 Poppler，可在最后一条命令加 <code>--tables</code> 编译表格与图表合订 PDF。</p>
   <p class="resources"><a href="https://github.com/azusa-dom/zoyaplot/blob/main/docs/GALLERY.md">模拟与复现说明</a>
   <a href="https://github.com/azusa-dom/zoyaplot/blob/main/docs/COMPACT_PAPER.md">安装图表技能</a>
   <a href="https://github.com/azusa-dom/zoyaplot/blob/main/docs/TOOLS_zh.md">工具参考</a><a href="https://github.com/azusa-dom/zoyaplot/blob/main/docs/PRACTICE_zh.md">数据核对练习</a></p>
