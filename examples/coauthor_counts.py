@@ -42,7 +42,8 @@ def main():
 
     if args.draft_layout or args.practice_draft:
         # Deliberately loose draft for teaching. The public default is unchanged.
-        tokens = load_tokens("zoya-screen")
+        tokens = load_tokens()
+        tokens.setdefault("rc", {})
         tokens["type"]["size_pt"].update(
             panel=8.2, title=7.0, body=6.5, label=6.5, note=6.5, head_note=6.5,
         )
@@ -53,9 +54,9 @@ def main():
         top, left, right = 16, 12, 148
     else:
         fig = Fig()
-        ax = (fig.content_ax() if fig.th.tokens.get("profile") == "zoya-screen"
+        ax = (fig.content_ax() if fig.th.tokens.get("profile") in ("zoya-screen","v107")
               else fig.ax(15, 14, fig.w - 20, fig.h - 25))
-        top, left, right = 6, None, None
+        top, left, right = 4.1 if fig.th.tokens.get("profile") == "v107" else 6, None, None
     th = fig.th
     title = "Training example with a wrong category" if args.demo_error else "Record counts by reporting category"
     fig.head(top, "a", title, x=left,

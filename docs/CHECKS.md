@@ -8,7 +8,7 @@ python scripts/check.py --profile paper figure.svg figure.pdf --panel-labels a,b
 
 只给 SVG 也可运行，不依赖第三方 Python 包。PDF 使用外部 `pdffonts`（macOS 可通过 Poppler 安装）。检查不修改输入文件。
 
-用与绘图相同的 profile 检查：显式 `--profile` 优先于 `ZOYAPLOT_PROFILE`，否则使用 `zoya-screen`。`--profile personal` 才读取本机个人配置；`--profile none` 保留早期基础样式。选择不存在的 profile 会报错；不会默默套用另一个。为合作者交接时，注明实际配置和版本。
+用与绘图相同的 profile 检查：显式 `--profile` 优先于 `ZOYAPLOT_PROFILE`，否则使用 `v107`。`--profile personal` 才读取本机个人配置；`--profile none` 保留早期基础样式。选择不存在的 profile 会报错；不会默默套用另一个。为合作者交接时，注明实际配置和版本。
 
 | 状态 | 含义 | 退出码 |
 |---|---|---|
@@ -42,7 +42,7 @@ PDF 当前只检查字体记录，不再用缺少完整变换处理的 PDF 曲�
 
 ```bash
 python -m unittest discover -s tests -v
-python scripts/build.py --profile zoya-screen
+python scripts/build.py --profile v107
 python examples/example_panels.py
 python scripts/check.py --profile none examples/out/example.svg examples/out/example.pdf --panel-labels a,b
 # 可选：先在独立环境安装 requirements-composite.txt

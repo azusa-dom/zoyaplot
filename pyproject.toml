@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "zoyaplot"
-version = "0.3.0"
+version = "0.4.0"
 description = "Millimetre layouts and consistency checks for editable scientific figures."
 readme = { text = """Draw Matplotlib figures in millimetres, export SVG/PDF/PNG, and compare declared figure counts and heatmap scales with a local audit manifest.
 
@@ -37,9 +37,11 @@ include = ["/zoyaplot/**/*.py"]
 "tokens/zoya_tokens.json" = "zoyaplot/_assets/tokens/zoya_tokens.json"
 "profiles/paper/tokens.json" = "zoyaplot/_assets/profiles/paper/tokens.json"
 "profiles/zoya-paper/tokens.json" = "zoyaplot/_assets/profiles/zoya-paper/tokens.json"
+"profiles/v107/tokens.json" = "zoyaplot/_assets/profiles/v107/tokens.json"
 "profiles/zoya-screen/tokens.json" = "zoyaplot/_assets/profiles/zoya-screen/tokens.json"
 "palettes/sources.json" = "zoyaplot/_assets/palettes/sources.json"
 "dist/zoya.mplstyle" = "zoyaplot/_assets/dist/zoya.mplstyle"
+"dist/zoya-base.mplstyle" = "zoyaplot/_assets/dist/zoya-base.mplstyle"
 "dist/colormaps.json" = "zoyaplot/_assets/dist/colormaps.json"
 "dist/allowed_colors.json" = "zoyaplot/_assets/dist/allowed_colors.json"
 
@@ -50,6 +52,7 @@ include = [
     "/profiles/paper/tokens.json",
     "/profiles/zoya-paper/tokens.json",
     "/profiles/zoya-screen/tokens.json",
+    "/profiles/v107/tokens.json",
     "/palettes/sources.json",
     "/LICENSE",
     "/CREDITS.md",
@@ -59,5 +62,6 @@ include = [
 # a previous wheel, local build output or the draw.io/Inkscape templates.
 [tool.hatch.build.targets.sdist.force-include]
 "dist/zoya.mplstyle" = "dist/zoya.mplstyle"
+"dist/zoya-base.mplstyle" = "dist/zoya-base.mplstyle"
 "dist/colormaps.json" = "dist/colormaps.json"
 "dist/allowed_colors.json" = "dist/allowed_colors.json"

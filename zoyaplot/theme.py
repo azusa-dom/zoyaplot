@@ -4,9 +4,9 @@ Lookup order for the profile directory (it must contain tokens.json):
   1. $ZOYAPLOT_PROFILE   a directory, or the name of a profile shipped in profiles/ (e.g. "paper");
                          "none" disables any profile
                          "personal" selects ~/.zoyaplot/profile explicitly
-  2. zoya-screen (large type and compact spacing). Use "none" for the legacy bare tokens.
+  2. v107 (compact manuscript typography). Select zoya-screen for larger labels. Use "none" for the legacy bare tokens.
 A profile's tokens.json is merged key by key over the shipped tokens. Extra keys it may set:
-  base_style  false = start from Matplotlib defaults instead of dist/zoya.mplstyle
+  base_style  false = start from Matplotlib defaults instead of dist/zoya-base.mplstyle
   rc          Matplotlib rcParams applied last
   color.cmaps named colour maps, each a list of hex stops or [position, hex] pairs
 
@@ -60,7 +60,7 @@ class Theme:
     def apply(self):
         t = self.tokens
         if t.get("base_style", True):
-            plt.style.use(str(ROOT / "dist/zoya.mplstyle"))
+            plt.style.use(str(ROOT / "dist/zoya-base.mplstyle"))
         else:
             plt.style.use("default")
         ty, ln, neutral = t["type"], t["line_pt"], t["color"]["neutral"]
@@ -68,7 +68,7 @@ class Theme:
         core, extra, _ = palette(t)
         mpl.rcParams.update({
             "font.family": "sans-serif",
-            "font.sans-serif": [*ty["family"], "Liberation Sans", "DejaVu Sans"],
+            "font.sans-serif": list(dict.fromkeys([*ty["family"], "Liberation Sans", "DejaVu Sans"])),
             "font.size": size["body"], "axes.titlesize": size["title"],
             "axes.labelsize": size.get("label", size["body"]),
             "xtick.labelsize": size["body"], "ytick.labelsize": size["body"],

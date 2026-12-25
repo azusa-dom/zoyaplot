@@ -1,0 +1,30 @@
+% Teaching example. The figure and editable table share the same sampled signals.
+\documentclass{article}
+\usepackage[paperwidth=166mm,paperheight=96mm,margin=3mm]{geometry}
+\usepackage{newtxtext,newtxmath,graphicx,array,booktabs,longtable,ragged2e,xcolor,caption,url,setspace}
+\captionsetup{position=top,labelsep=period,justification=raggedright,singlelinecheck=false}
+% Uncomment for optional blue headers and tracking rules.
+% \def\CompactBlueTables{}
+\input{compact-tables.tex}
+\input{rows.tex}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\begin{document}
+\includegraphics[width=\linewidth]{signals.pdf}\par
+\vspace{0pt}
+\captionof{table}{Peak amplitude and phase for two approximations with equal root mean square error (RMSE).}
+\begingroup
+\PTable{9.1}{10.4}{3.1}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{\CompactWidth{0.28}{4}}
+  *{3}{>{\RaggedLeft\arraybackslash}p{\CompactWidth{0.24}{4}}}@{}}
+\PTop
+\colhead{Signal} & \colhead{RMSE} & \colhead{Peak amplitude} & \colhead{Peak phase (cycles)} \\
+\PHead
+\SignalRows
+\PEnd
+\end{tabular}\par
+\vspace{1mm}
+{\PNotes Each signal was evaluated at 256 equally spaced phases over one cycle, excluding the repeated endpoint.
+RMSE is relative to the reference sine wave. Amplitude is dimensionless. Peak phase is the phase at the largest sampled value.\par}
+\endgroup
+\end{document}

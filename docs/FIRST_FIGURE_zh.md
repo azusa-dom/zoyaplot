@@ -10,7 +10,7 @@
 
 ```text
 我第一次用 zoyaplot，按这个例子带我做第一张图：
-https://github.com/azusa-dom/zoyaplot/blob/zoya/readable-defaults/docs/FIRST_FIGURE_zh.md
+https://github.com/azusa-dom/zoyaplot/blob/main/docs/FIRST_FIGURE_zh.md
 先问我想让人看见什么、数据在哪、图用在哪。先给我看草稿。
 如果你不能运行代码，请直说；可以帮我写作图方案，不要假装已经出图。
 ```

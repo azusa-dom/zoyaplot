@@ -166,17 +166,17 @@ def draw(backend="auto"):
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--backend",choices=("auto","dot","viz"),default="auto")
-    ap.add_argument("--style",choices=("screen","paper"),default="screen",
-                    help="screen: default readable figure; paper: prior compact publication rendition")
+    ap.add_argument("--style",choices=("v107","screen","paper"),default="v107",
+                    help="v107 (default), screen for larger labels, paper for the original four-column diagram")
     ap.add_argument("--out",type=Path,default=Path(__file__).parent/"out")
     args=ap.parse_args()
-    if args.style=="screen":
-        from zoya_screen_graphviz_framework import draw as active_draw
+    if args.style=="paper":
+        fig,arranged,dot=draw(args.backend)
     else:
-        active_draw=draw
-    fig,arranged,dot=active_draw(args.backend)
+        from zoya_screen_graphviz_framework import draw as three_columns
+        fig,arranged,dot=three_columns(args.backend, "zoya-screen" if args.style=="screen" else "v107")
     name=f"zoya_{args.style}_graphviz_framework"
-    problems=fig.save(name,out=args.out,png_dpi=500,preview=args.style=='screen')
+    problems=fig.save(name,out=args.out,png_dpi=500,preview=args.style!='paper')
     plt.close(fig.f)
     (args.out/(name+".dot")).write_text(dot,encoding="utf-8")
     print(f"Graphviz backend {arranged.backend}: {len(arranged.centres)} nodes, {len(arranged.routes)} routed edges")

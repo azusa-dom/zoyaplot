@@ -8,7 +8,7 @@ from pathlib import Path
 
 PACKAGE = Path(__file__).resolve().parent
 ROOT = PACKAGE / "_assets" if (PACKAGE / "_assets").is_dir() else PACKAGE.parent
-DEFAULT_PROFILE = "zoya-screen"
+DEFAULT_PROFILE = "v107"
 MAP_ALIASES = {"seq": "sequential", "div": "diverging"}
 
 

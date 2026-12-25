@@ -5,7 +5,7 @@
     {
       "name": "zoyaplot",
       "source": "./",
-      "description": "Author-led workflow for editable scientific figures and evidence checks."
+      "description": "Author-led workflow for scientific figures, compact tables and evidence checks."
     }
   ]
 }

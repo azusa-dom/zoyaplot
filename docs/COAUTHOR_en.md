@@ -15,10 +15,10 @@ Read AGENTS.md and skills/zoyaplot-figure/SKILL.md in this checkout.
 Summarize the claim, each panel's job, source evidence, comparison rules and unknowns.
 Wait for my approval. Do not invent data, uncertainty, citations, medical images or results.
 Do not change the axis, colour scale, units, ordering, sample or statistic without approval.
-Render with zoya-screen. Keep the editable sources and show before/after at equal widths.
+Render with v107. Keep the editable sources and show before/after at equal widths.
 ```
 
-Use the [quick start](TOOLS_en.md#quick-start) from this branch. `zoya-screen` is the default with larger text and compact shared gaps. Use `paper` or `zoya-paper` explicitly for manuscript artwork and review at its final physical size. Use the same profile for plotting and checking.
+Use the [quick start](TOOLS_en.md#quick-start). The default is `v107`. Select `zoya-screen` for larger type or `zoya-paper` for the earlier print style. Inspect the result at its intended physical size.
 
 ## Example A: a scientific count plot
 
@@ -27,7 +27,7 @@ The [synthetic ledger](../examples/audit/records.csv) has one unique record per 
 ```bash
 python examples/coauthor_counts.py
 python -m zoyaplot.audit examples/out/coauthor/coauthor_counts.audit.json
-python scripts/check.py --profile zoya-screen examples/out/coauthor/coauthor_counts.svg --panel-labels a
+python scripts/check.py --profile v107 examples/out/coauthor/coauthor_counts.svg --panel-labels a
 python scripts/preview_widths.py examples/out/coauthor/coauthor_counts.png --out examples/out/review/counts
 ```
 
@@ -44,8 +44,8 @@ Use either an installed `dot` via `--backend dot` or the optional local WASM bac
 ```bash
 npm ci --prefix optional/graphviz --ignore-scripts
 python recipes/zoya_paper_graphviz_framework.py --backend viz
-python scripts/check.py --profile zoya-screen --panel-labels a,b,c recipes/out/zoya_screen_graphviz_framework.svg
-python scripts/preview_widths.py recipes/out/zoya_screen_graphviz_framework.png --out examples/out/review/framework
+python scripts/check.py --profile v107 --panel-labels a,b,c recipes/out/zoya_v107_graphviz_framework.svg
+python scripts/preview_widths.py recipes/out/zoya_v107_graphviz_framework.png --out examples/out/review/framework
 ```
 
 Graphviz positions nodes and routes edges, but you and the assistant arrange the stages, choose labels and retain the scientific distinction between pathways. Keep the Python recipe and editable SVG; DOT preserves the directed graph, not the whole figure. If you adjust the SVG by hand, save a separate final copy and document those edits.
