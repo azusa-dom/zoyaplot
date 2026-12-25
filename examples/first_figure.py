@@ -1,4 +1,4 @@
-"""Synthetic signal, not a measurement. The default follows the shared v107 manuscript profile."""
+"""Synthetic signal, not a measurement. Uses the active figure profile."""
 import os
 from pathlib import Path
 

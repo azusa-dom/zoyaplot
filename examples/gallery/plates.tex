@@ -1,0 +1,34 @@
+% One study per page. Compile after the Python generator writes the plots and table rows.
+\documentclass{article}
+\usepackage[paperwidth=166mm,paperheight=240mm,margin=3mm]{geometry}
+\usepackage{newtxtext,newtxmath,graphicx,array,booktabs,longtable,ragged2e,xcolor,caption,url,setspace}
+\captionsetup{position=top,labelsep=period,justification=raggedright,singlelinecheck=false}
+\input{compact-tables.tex}
+\usepackage[active,tightpage]{preview}
+\setlength\PreviewBorder{2.5mm}
+\newcommand{\plate}[2]{%
+  \begin{preview}
+  \begin{minipage}{160mm}
+    \includegraphics[width=\linewidth]{#1.pdf}\par
+    \vspace{1.3mm}
+    {\fontsize{9.1pt}{10.6pt}\selectfont\raggedright #2\par}
+    \vspace{2.6mm}
+    \input{#1.tex}
+  \end{minipage}
+  \end{preview}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\begin{document}
+\plate{spatial}{\textbf{Figure 1. Spatial averaging of a simulated displacement field.}
+Top left, the grid deforms over a cycle. The row below maps inward displacement onto the original annulus.
+The centre labels give the maximum displacement in mm. Angles increase clockwise from the top.
+The four points on the 30$^\circ$ line correspond to the centred sectors shown below the contours.}
+\plate{agreement}{\textbf{Figure 2. Three sources of measurement error on matched simulated targets.}
+The dashed diagonal denotes equality. Below each estimate plot, the shaded band indicates an illustrative tolerance of $\pm2$ mm.
+The empirical cumulative distribution function (CDF) gives the proportion within each absolute error threshold.
+The horizontal intervals show the sample standard deviation on either side of the mean.}
+\plate{temporal}{\textbf{Figure 3. Smoothing a simulated two-peak signal.}
+Each column shows the first trial and then the signed errors for all 96 trials in the same order.
+Red points mark the estimated maxima. The lower curves average trial-level errors across matched noise draws.
+The table also reports the distribution of absolute timing errors for four selected widths.}
+\end{document}

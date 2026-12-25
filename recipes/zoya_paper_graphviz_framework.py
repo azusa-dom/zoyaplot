@@ -166,8 +166,8 @@ def draw(backend="auto"):
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--backend",choices=("auto","dot","viz"),default="auto")
-    ap.add_argument("--style",choices=("v107","screen","paper"),default="v107",
-                    help="v107 (default), screen for larger labels, paper for the original four-column diagram")
+    ap.add_argument("--style",choices=("manuscript","screen","paper","v107"),default="v107",
+                    help="manuscript for compact figures, screen for larger labels, paper for the original four-column diagram")
     ap.add_argument("--out",type=Path,default=Path(__file__).parent/"out")
     args=ap.parse_args()
     if args.style=="paper":

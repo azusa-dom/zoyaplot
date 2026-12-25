@@ -1,0 +1,20 @@
+\begingroup
+\input{temporal-rows.tex}
+\captionof{table}{Waveform and peak errors after smoothing 96 simulated pulses per noise level.}
+\PTable{8.95}{10.1}{2.65}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\PTop
+\multicolumn{2}{@{}c}{\colhead{Settings}} &
+\multicolumn{1}{c}{\colhead{Waveform}} &
+\multicolumn{2}{c}{\colhead{Peak amplitude}} &
+\multicolumn{3}{c@{}}{\colhead{Absolute timing error (frames)}}\\
+\cmidrule(r){1-2}\cmidrule(lr){3-3}\cmidrule(lr){4-5}\cmidrule(l){6-8}
+\colhead{Noise SD} & \colhead{Width} & \colhead{RMSE, mean $\pm$ SD}
+& \colhead{Bias} & \colhead{MAE} & \colhead{Median [Q1, Q3]} & \colhead{$>2$, $n/N$} & \colhead{\%} \\
+\PHead
+\GalleryRows
+\PEnd
+\end{tabular*}\par
+\vspace{1mm}
+{\PNotes Width is the length of a centred circular moving average in frames. Width 1 leaves the data unchanged. Noise SD, waveform RMSE and peak errors use arbitrary signal units. Bias is the mean estimated peak minus the reference peak. MAE is mean absolute error. Timing uses the frame of the sampled maximum. Percentages refer to errors exceeding two frames.\par}
+\endgroup

@@ -1,4 +1,4 @@
-"""Overview figure for the README, drawn with zoyaplot's own canvas and the shipped tokens.
+"""Historical workflow diagram for the tools guide, drawn with zoyaplot's own canvas and the shipped tokens.
 
     python docs/assets/make_workflow.py      ->  docs/assets/workflow.{png,svg,pdf}
 
@@ -10,7 +10,7 @@ import os
 import sys
 from pathlib import Path
 
-os.environ["ZOYAPLOT_PROFILE"] = "none"          # always the shipped style, whatever profile is installed
+os.environ["ZOYAPLOT_PROFILE"] = "none"          # keep the original compact matrix at its original type sizes
 import matplotlib as mpl; mpl.use("Agg")
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))

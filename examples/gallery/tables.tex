@@ -1,0 +1,17 @@
+% Compile in the generated folder. The three table bodies can be reused separately.
+\documentclass{article}
+\usepackage[paperwidth=166mm,paperheight=103mm,margin=3mm]{geometry}
+\usepackage{newtxtext,newtxmath,array,booktabs,longtable,ragged2e,xcolor,caption,url,setspace}
+\captionsetup{position=top,labelsep=period,justification=raggedright,singlelinecheck=false}
+\input{compact-tables.tex}
+\usepackage[active,tightpage]{preview}
+\setlength\PreviewBorder{1.2mm}
+\newcommand{\showtable}[1]{%
+  \begin{preview}\begin{minipage}{160mm}\input{#1.tex}\end{minipage}\end{preview}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\begin{document}
+\showtable{spatial}
+\showtable{agreement}
+\showtable{temporal}
+\end{document}

@@ -1,11 +1,11 @@
 ---
 name: compact-paper
-description: "Compact scientific figures and editable manuscript tables, with red/blue data graphics and monochrome print tables. Use for compact-paper, v107/v108, 紧凑科研图表、多面板重排、论文表格、消融与补充长表。按研究问题与证据关系选择版式。"
+description: "Compact scientific figures and editable manuscript tables, with red/blue data graphics and monochrome print tables. Use for compact-paper, 紧凑科研图表、多面板重排、论文表格、消融与补充长表。按研究问题与证据关系选择版式。"
 ---
 
 # 紧凑科研图表 · Compact Paper
 
-在实际刊印宽度下，让读者能沿着原文的推理顺序找到比较对象、主要差异和证据边界。继承 v107 的图形语言和 v108 的表格密度。每件图表独立选择布局。优先遵守本轮作者要求、数据含义和适用的投稿模板。涉及规范判断时查目标期刊或会议的官方指南，把投稿要求、个人偏好与本次建议分开。
+在实际刊印宽度下，让读者能沿着原文的推理顺序找到比较对象、主要差异和证据边界。每件图表独立选择布局。优先遵守本轮作者要求、数据含义和适用的投稿模板。涉及规范判断时查目标期刊或会议的官方指南，把投稿要求、个人偏好与本次建议分开。
 
 在 zoyaplot 制图流程内使用时，把这些规则用于构图、排版与核验。沿用原有作者确认点、素材记录和签收流程。不要重新开启一轮审批，也不要把未获作者确认的成稿标为已签收。仅做表格或独立使用本技能时，按当前任务范围处理。作者决定与助手建议分开记录，能确认模型身份时注明所用模型。
 
@@ -19,7 +19,7 @@ description: "Compact scientific figures and editable manuscript tables, with re
 ## 按任务取用
 
 - 绘图读 [图形做法](references/figures.md)。独立绘图可使用 [Matplotlib 辅助模块](scripts/compact_plot.py)，保留相邻的 [样式配置](assets/tokens.json) 与目录结构。仓库内使用 zoyaplot.Fig，明确选择紧凑印刷风格时把这个 assets 目录作为 profile。模块只提供物理尺寸、语义配色、文字层级与检查，面板坐标由当前问题决定。原稿使用 R 或其他可编辑工作流时，沿用其工具。
-- 表格读 [表格做法](references/tables.md)。沿用稿件字体和原生表格。正文表默认黑字、白底、少量分组线。要复刻 v108 蓝色表头时启用对应选项。LaTeX 可复制 [表格样式](assets/compact-tables.tex)。禁止将表格截图嵌入论文代替源码。
+- 表格读 [表格做法](references/tables.md)。沿用稿件字体和原生表格。正文表默认黑字、白底、少量分组线。按需启用蓝色表头。LaTeX 可复制 [表格样式](assets/compact-tables.tex)。禁止将表格截图嵌入论文代替源码。
 - 涉及医学影像或跨研究验证时，区分可观察影像、算法推断、测量定义、参照和临床用途。已知运动恢复、人体方法间一致性、重复性、组织关联、预后证据分别陈述。轮廓吻合不能独立证实材料点对应，相关系数不能代替一致性，队列关联不能自动推出个体准确性。其他领域按相同原则明确估计对象与验证目标。不要把之前论文的术语、数据、阈值或结论带入新稿。
 
 ## 交付前

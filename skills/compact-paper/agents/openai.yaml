@@ -1,4 +1,4 @@
 interface:
   display_name: "紧凑科研图表 · Compact Paper"
-  short_description: "沿用 v107 科研图和 v108 学术表格，按研究问题与证据结构紧凑排版"
-  default_prompt: "请用 $compact-paper 根据原稿的科学问题和数据结构逐图逐表设计，采用 v107 图与 v108 表的紧凑风格，保留证据并检查最终版面。"
+  short_description: "根据研究问题排版多面板科研图和可编辑学术表格"
+  default_prompt: "请用 $compact-paper 根据原稿的科学问题和数据结构逐图逐表设计，采用紧凑的对照图与黑白表格，保留证据并检查最终版面。"

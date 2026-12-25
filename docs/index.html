@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>zoyaplot 作图向导</title>
-<meta name="description" content="zoyaplot 正式流程一页看完：启动口令、按图型的重点、Step 0 到 16 每一步要准备什么、会拿到什么、该怎么回复。">
+<title>zoyaplot · 科研图表与可复现实例</title>
+<meta name="description" content="用模拟实验演示多面板科学图、分组学术表格和可复现的 Matplotlib 与 LaTeX 工作流。">
 <style>
-:root { --k: #333333; --navy: #0F4D92; --red: #B64342; --teal: #42949E; --grey: #8C8C8C; --rule: #BFBFBF; --navy15: #DBE4EF; --red15: #F4E3E3; --g15: #EEEEEE; }
+:root { --k: #11171E; --navy: #165C9C; --red: #A12234; --teal: #42949E; --grey: #414B56; --rule: #BCC5D2; --navy15: #DBE4EF; --red15: #F4E3E3; --g15: #EEEEEE; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: #fff; color: var(--k); font: 15px/1.6 Arial, Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
-.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.wrap { max-width: 1050px; margin: 0 auto; padding: 0 24px; }
 a { color: var(--navy); }
 h1, h2, p { margin: 0; }
 header { padding: 36px 0 18px; border-bottom: 1px solid var(--k); }
@@ -22,26 +22,19 @@ nav { position: sticky; top: 0; background: #fff; border-bottom: 1px solid var(-
 nav .wrap { display: flex; gap: 22px; padding-top: 9px; padding-bottom: 9px; font-size: 14px; flex-wrap: wrap; }
 nav a { text-decoration: none; color: var(--k); } nav a:hover { color: var(--navy); }
 nav b { color: var(--navy); }
-section { padding: 30px 0 6px; }
+section { padding-block: 24px 6px; }
 h2 { font-size: 19px; font-weight: 700; display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
 h2 i { font-style: normal; font-weight: 700; color: var(--navy); }
 h2 small { font-size: 13px; font-weight: 400; color: var(--grey); }
 h2.big { font-size: 28px; } h2.big small { font-size: 15px; }
 figure { margin: 0; } figure img { width: 100%; display: block; border: 1px solid var(--rule); }
 figcaption { font-size: 13px; color: var(--grey); margin-top: 6px; }
-.three { border-top: 2px solid var(--k); }
-.col { position: relative; padding: 24px 0 24px 112px; border-bottom: 1px solid var(--rule); }
-.col h3 { margin: 0 0 8px; font-size: 26px; line-height: 1.25; } .col h3 i { position: absolute; left: 4px; top: 12px; font: 700 84px/1 Arial, Helvetica, sans-serif; color: var(--navy); }
-.col p { font-size: 16.5px; margin-bottom: 10px; max-width: 46em; }
-.col .code { max-width: 860px; } .col .code pre { font-size: 14.5px; }
-.col dl { font-size: 16.5px; } .col dt { font-size: 16px; font-weight: 700; margin-top: 8px; }
 .code { position: relative; border: 1px solid var(--rule); border-left: 3px solid var(--navy); background: #fff; }
 .code pre { margin: 0; padding: 12px 62px 12px 14px; white-space: pre-wrap; word-break: break-word; font: 13px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, "PingFang SC", monospace; }
 .code .cp { position: absolute; top: 8px; right: 8px; }
 .cp { font: 12px/1 Arial, "PingFang SC", sans-serif; border: 1px solid var(--rule); background: #fff; color: var(--k); padding: 5px 9px; border-radius: 2px; cursor: pointer; }
 .cp:hover { border-color: var(--navy); color: var(--navy); } .cp.ok { background: var(--navy); border-color: var(--navy); color: #fff; }
 .cp:focus-visible, a:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
-dl { margin: 0; font-size: 14px; } dt { font: 13px ui-monospace, Menlo, Consolas, monospace; color: var(--navy); margin-top: 6px; } dd { margin: 0 0 4px; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--rule); }
 thead th { font-size: 13px; border-bottom: 1px solid var(--k); border-top: 1px solid var(--k); white-space: nowrap; }
@@ -65,7 +58,6 @@ footer { margin-top: 34px; border-top: 1px solid var(--k); padding: 14px 0 30px;
 footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 @media (max-width: 900px) {
   .gal { grid-template-columns: 1fr; }
-  .col { padding-left: 64px; } .col h3 i { font-size: 52px; top: 20px; } .col h3 { font-size: 22px; }
   .steps thead { display: none; }
   .steps tr { display: block; border-bottom: 1px solid var(--k); padding: 6px 0; }
   .steps td { display: block; border: 0; padding: 3px 10px; width: auto !important; text-align: left !important; }
@@ -74,41 +66,162 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   .types thead { display: none; } .types td { display: block; border: 0; padding: 3px 10px; width: auto; } .types tr { display: block; border-bottom: 1px solid var(--rule); padding: 6px 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+[hidden] {display:none!important}
+header {padding: 16px 0 12px}
+header small {color:var(--navy)}
+.wrap, .wrap * {min-width:0}
+.wrap {padding-inline:clamp(12px, 3vw, 26px)}
+nav .wrap {gap:6px 20px}
+section, tr[id], #gallery {scroll-margin-top:78px}
+#gallery {padding-block:10px 6px}
+.choose, .options, .files, .resources {display:flex;align-items:center;flex-wrap:wrap;gap:5px 16px}
+.choose {justify-content:space-between;padding-bottom:9px;border-bottom:1px solid var(--rule)}
+.options button {color:var(--grey);font:inherit;font-size:14px;background:white;cursor:pointer;
+  padding:5px 0;border:0;border-bottom:2px solid transparent}
+.options button[aria-pressed=true] {color:var(--navy);font-weight:bold;border-color:var(--navy)}
+.study h2 {display:block;margin:12px 0 4px}
+.study figure {max-width:898px;margin:10px auto}
+.study img {border:0}
+.study p {font-size:14px}
+.study .files {border-block:1px solid var(--rule);padding:9px 0;font-size:14px}
+.study {margin-bottom:10px}
+a {text-underline-offset:3px}
+h3 {margin:10px 0 4px}
+#start .code {margin-top:10px}
+#start p {margin-top:8px}
+summary {font-weight:bold;cursor:pointer;margin:10px 0;color:var(--navy)}
+button:focus-visible, summary:focus-visible {outline:2px solid var(--navy);outline-offset:3px}
+td {overflow-wrap:anywhere}
+h2 {flex-wrap:wrap}
+@media(max-width:700px) {
+  nav .wrap {gap:5px 12px;font-size:13px}
+  .options {gap:12px}
+  .options button {font-size:13px}
+  h1 small {display:none}
+  header .top {gap:8px;font-size:14px}
+  nav .wrap {column-gap:10px;font-size:12px}
+  nav .wrap a {padding-block:3px}
+  h1 {font-size:25px}
+  header p, .study .files {font-size:13px}
+  .study h2 {font-size:17px}
+  .choose {gap:1px}
+  .choose .options {width:100%;justify-content:space-between}
+  .study h2 {margin-top:8px}
+  .steps tbody, .types tbody {display:block}
+  .steps tr.ph em {float:none;display:block}
+}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <div class="top"><h1>zoyaplot 作图向导<small>FIGURE GUIDE · STEP 0 + 16</small></h1><a href="https://github.com/azusa-dom/zoyaplot">GitHub 仓库</a></div>
-  <p>这一页把正式流程全部摊开：三步启动，五种图型各自的重点，以及 Step 0 到 16 每一步你要准备什么、会拿到什么、该怎么回复。</p>
+  <div class="top"><h1>zoyaplot<small>Scientific figures &amp; tables</small></h1>
+  <div class="resources"><a href="https://github.com/azusa-dom/zoyaplot/">GitHub</a><a href="https://github.com/azusa-dom/zoyaplot/blob/main/README.en.md" lang="en">English</a></div></div>
+  <p>按毫米排版多面板科研图，从同一组模拟数据生成可编辑的 LaTeX 表格。点击图表查看原尺寸文件。</p>
 </div></header>
-<nav><div class="wrap"><a href="#start"><b>1</b> 三步启动</a><a href="#types"><b>2</b> 按图型</a><a href="#steps"><b>3</b> 十七步</a><a href="#gallery"><b>4</b> 成图</a></div></nav>
-
-<section id="start"><div class="wrap">
-  <h2 class="big"><i>1</i>三步启动<small>装技能 → 说一句话 → 每步回复</small></h2>
-  <div class="three">
-    <div class="col"><h3><i>1</i>装技能</h3><p>在 Claude Code 里输入这两行，只需一次。</p>
-      <div class="code "><button class="cp" type="button" data-copy>复制</button><pre>/plugin marketplace add azusa-dom/zoyaplot</pre></div><div style="height:8px"></div><div class="code "><button class="cp" type="button" data-copy>复制</button><pre>/plugin install zoyaplot@zoyaplot</pre></div>
-      <p style="margin-top:10px">Codex 或其他助手：让它在克隆下来的仓库目录里工作，仓库根目录的 AGENTS.md 会让它按同一套流程走。</p></div>
-    <div class="col"><h3><i>2</i>说一句话</h3><p>就这一句。走哪些步骤、在哪里停下等你、这种图该读哪份参考，都写在技能里。</p><div class="code "><button class="cp" type="button" data-copy>复制</button><pre>用 zoyaplot-figure 做一张心肌应变的流程图。</pre></div><p style="margin-top:12px">可以顺手带上图宽（90 / 140 / 190 mm）、读者要记住的一句话、已有的草图或数据路径，都是可选的。只想先看个样子，换一种说法，助手会直接从 recipe 出一张草稿，并列出跳过了哪些确认：</p><div class="code "><button class="cp" type="button" data-copy>复制</button><pre>用 zoyaplot-figure 快速出一版心肌应变的流程图。</pre></div></div>
-    <div class="col"><h3><i>3</i>每一步这样回复</h3>
-      <dl><dt>pass</dt><dd>这一步通过，进入下一步。</dd><dt>pass with notes: …</dt><dd>通过，同时记下要带到后面的修改。</dd><dt>redo: …</dt><dd>这一步重做，写明哪里要改。</dd></dl>
-      <p style="margin-top:10px">想自己写脚本？用 Python 3.10 以上画一条模拟曲线，再试一份独立的计数核对示例：</p><div class="code "><button class="cp" type="button" data-copy>复制</button><pre>git clone https://github.com/azusa-dom/zoyaplot.git
-cd zoyaplot
-python3 -m venv .venv &amp;&amp; source .venv/bin/activate
-python -m pip install .
-python examples/first_figure.py
-python scripts/check.py examples/out/first_figure.svg --panel-labels a
-python -m zoyaplot.audit examples/audit/pass.json</pre></div></div>
+<nav aria-label="本页导航"><div class="wrap">
+  <a href="#gallery">模拟图册</a><a href="assets/gallery/plates.pdf">图册 PDF</a><a href="#start">安装与复现</a><a href="#more">更多示例</a>
+  <a href="#types">图型选择</a><a href="#steps">作者流程</a>
+</div></nav>
+<main>
+<section id="gallery" class="wrap" aria-label="模拟图册">
+  <div class="choose" id="controls" hidden>
+    <div class="options" role="group" aria-label="选择实验">
+      <button data-demo="spatial">01　空间平均</button>
+      <button data-demo="agreement">02　分层误差</button>
+      <button data-demo="temporal">03　时序平滑</button>
+    </div>
+    <div class="options" role="group" aria-label="选择内容">
+      <button data-mode="pair">图和表</button>
+      <button data-mode="chart">仅图</button>
+      <button data-mode="table">仅表</button>
+    </div>
   </div>
-</div></section>
+  <div aria-live="polite">
+    <article class="study" id="spatial">
+      <h2>空间平均会掩盖多少局部变化？</h2><p>固定特征宽度为 30°。扇区从 15° 扩大到 120°，保留的局部对比度从 94.5% 降到 26.6%。表中还列出了取样偏移的影响。</p>
+      <figure data-view="chart"><a href="assets/gallery/spatial.png">
+        <img src="assets/gallery/spatial.png" alt="模拟环形网格、位移场、共轴剖面、时间曲线与保留率等高线" loading="eager"></a></figure>
+      <figure data-view="table"><a href="assets/gallery/gallery-tables.pdf#page=1">
+        <img src="assets/gallery/table-1.png" alt="表 1，局部对比度随特征宽度、扇区和偏移的变化" loading="lazy"></a></figure>
+      <div class="files">
+        <a href="https://github.com/azusa-dom/zoyaplot/blob/main/docs/GALLERY.md#spatial">模型说明</a>
+        <a href="https://github.com/azusa-dom/zoyaplot/blob/main/examples/gallery/spatial.py">Python</a>
+        <a href="assets/gallery/spatial.svg" download>SVG</a>
+        <a href="assets/gallery/spatial.pdf">图 PDF</a>
+        <a href="assets/gallery/spatial.csv" download>汇总 CSV</a>
+        <a href="assets/gallery/gallery-tables.tex" download>表格 LaTeX</a>
+        <a href="assets/gallery/gallery-tables.pdf#page=1">表 PDF</a>
+      </div>
+    </article>
+    <article class="study" id="agreement">
+      <h2>相关性很高，误差还会随目标值变化吗？</h2><p>压缩模型的相关系数为 0.967。平均误差在最低组为 +1.56 mm，在最高组为 −1.76 mm，合并后仅为 +0.05 mm。</p>
+      <figure data-view="chart"><a href="assets/gallery/agreement.png">
+        <img src="assets/gallery/agreement.png" alt="配对散点、误差分布及分层均值和标准差" loading="lazy"></a></figure>
+      <figure data-view="table"><a href="assets/gallery/gallery-tables.pdf#page=2">
+        <img src="assets/gallery/table-2.png" alt="表 2，四组目标和总体误差，含分位数及超阈计数" loading="lazy"></a></figure>
+      <div class="files">
+        <a href="https://github.com/azusa-dom/zoyaplot/blob/main/docs/GALLERY.md#agreement">模型说明</a>
+        <a href="https://github.com/azusa-dom/zoyaplot/blob/main/examples/gallery/agreement.py">Python</a>
+        <a href="assets/gallery/agreement.svg" download>SVG</a>
+        <a href="assets/gallery/agreement.pdf">图 PDF</a>
+        <a href="assets/gallery/agreement.csv" download>汇总 CSV</a>
+        <a href="assets/gallery/gallery-tables.tex" download>表格 LaTeX</a>
+        <a href="assets/gallery/gallery-tables.pdf#page=2">表 PDF</a>
+      </div>
+    </article>
+    <article class="study" id="temporal">
+      <h2>波形误差更小，峰值也更准吗？</h2><p>噪声标准差为 0.24，窗口从 5 帧加宽到 11 帧，波形 RMSE 从 0.107 降至 0.099，峰值幅度 MAE 从 0.083 升至 0.231。</p>
+      <figure data-view="chart"><a href="assets/gallery/temporal.png">
+        <img src="assets/gallery/temporal.png" alt="四种平滑窗口下的波形、逐次误差和三项性能指标" loading="lazy"></a></figure>
+      <figure data-view="table"><a href="assets/gallery/gallery-tables.pdf#page=3">
+        <img src="assets/gallery/table-3.png" alt="表 3，不同噪声和窗宽下的峰值误差与时间误差" loading="lazy"></a></figure>
+      <div class="files">
+        <a href="https://github.com/azusa-dom/zoyaplot/blob/main/docs/GALLERY.md#temporal">模型说明</a>
+        <a href="https://github.com/azusa-dom/zoyaplot/blob/main/examples/gallery/temporal.py">Python</a>
+        <a href="assets/gallery/temporal.svg" download>SVG</a>
+        <a href="assets/gallery/temporal.pdf">图 PDF</a>
+        <a href="assets/gallery/temporal.csv" download>汇总 CSV</a>
+        <a href="assets/gallery/gallery-tables.tex" download>表格 LaTeX</a>
+        <a href="assets/gallery/gallery-tables.pdf#page=3">表 PDF</a>
+      </div>
+    </article>
 
+  </div>
+</section>
+<section id="start" class="wrap">
+  <h2>本地复现 <small>Python 3.10+ · macOS / Linux</small></h2>
+  <p>从干净的工作目录运行。成图、数据和表格源码保存在 <code>examples/out/gallery/</code>。重复运行请用 <code>--out</code> 指定一个新目录。</p>
+  <div class="code"><button class="cp" type="button" data-copy>复制</button><pre>git clone https://github.com/azusa-dom/zoyaplot.git
+cd zoyaplot
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+python -m examples.gallery</pre></div>
+  <p>若已安装 Tectonic 和 Poppler，可在最后一条命令加 <code>--tables</code> 编译表格与图表合订 PDF。</p>
+  <p class="resources"><a href="https://github.com/azusa-dom/zoyaplot/blob/main/docs/GALLERY.md">模拟与复现说明</a>
+  <a href="https://github.com/azusa-dom/zoyaplot/blob/main/docs/COMPACT_PAPER.md">安装图表技能</a>
+  <a href="https://github.com/azusa-dom/zoyaplot/blob/main/docs/TOOLS_zh.md">工具参考</a><a href="https://github.com/azusa-dom/zoyaplot/blob/main/docs/PRACTICE_zh.md">数据核对练习</a></p>
+</section>
+<section id="more" class="wrap"><h2>更多示例</h2>
+  <details><summary>方法图、物理比例、图像面板和小多图</summary>
+    <div class="gal">
+    <figure><a href="assets/recipes/graphviz_framework_v107.png"><img loading="lazy" src="assets/recipes/graphviz_framework_v107.png" alt="拟议验证设计中的测量、参照与组织定位"></a><figcaption><a href="https://github.com/azusa-dom/zoyaplot/blob/main/docs/GRAPHVIZ.md">拟议验证设计中的测量、参照与组织定位</a></figcaption></figure>
+    <figure><a href="assets/examples/geometry_comparison.png"><img loading="lazy" src="assets/examples/geometry_comparison.png" alt="按已知像素间距校准图像比例"></a><figcaption><a href="https://github.com/azusa-dom/zoyaplot/blob/main/examples/geometry_comparison.py">按已知像素间距校准图像比例</a></figcaption></figure>
+    <figure><a href="assets/recipes/image_tiles_and_scale.png"><img loading="lazy" src="assets/recipes/image_tiles_and_scale.png" alt="构造图像块与共享色标"></a><figcaption><a href="https://github.com/azusa-dom/zoyaplot/blob/main/recipes/image_tiles_and_scale.py">构造图像块与共享色标</a></figcaption></figure>
+    <figure><a href="assets/recipes/small_multiples_and_table.png"><img loading="lazy" src="assets/recipes/small_multiples_and_table.png" alt="小多图与对齐的指标表"></a><figcaption><a href="https://github.com/azusa-dom/zoyaplot/blob/main/recipes/small_multiples_and_table.py">小多图与对齐的指标表</a></figcaption></figure>
+    <figure><a href="assets/examples/compact_paper.png"><img loading="lazy" src="assets/examples/compact_paper.png" alt="两个构造信号具有相同的 RMSE"></a><figcaption><a href="https://github.com/azusa-dom/zoyaplot/blob/main/docs/COMPACT_PAPER.md">两个构造信号具有相同的 RMSE</a></figcaption></figure>
+    <figure><a href="assets/recipes/flowchart_strain.png"><img loading="lazy" src="assets/recipes/flowchart_strain.png" alt="心肌应变测量示意流程"></a><figcaption><a href="https://github.com/azusa-dom/zoyaplot/blob/main/recipes/flowchart_strain.py">心肌应变测量示意流程</a></figcaption></figure>
+    </div>
+  </details>
+</section>
 <section id="types"><div class="wrap">
-  <h2><i>2</i>按图型<small>同一条主线，重点步骤不同</small></h2>
-  <table class="types"><thead><tr><th>图型</th><th>重点步骤</th><th>助手会读（references/）</th><th>想更稳，可以补一句（可选）</th></tr></thead><tbody><tr><td><b>方法 / 流程图</b></td><td class="c">1 · 5 · 6</td><td><code>method-diagrams.md</code></td><td class="say"><button class="cp" type="button" data-copy>复制</button><span>这是方法图：先把输入输出、训练与推理、参考量与估计量的关系列成清单给我确认，再搭骨架。纯代码出图时从 recipes/flowchart_strain.py 起稿。</span></td></tr><tr><td><b>数据图</b></td><td class="c">7 · 8</td><td><code>design-craft.md · recipes.md</code></td><td class="say"><button class="cp" type="button" data-copy>复制</button><span>这是数据图：多面板时从最接近的 recipe 起稿，save() 的文字检查清零后再给我看。</span></td></tr><tr><td><b>组合热图</b></td><td class="c">7</td><td><code>composite-panels.md</code></td><td class="say"><button class="cp" type="button" data-copy>复制</button><span>这是组合热图：第 7 步用 Marsilea，行列顺序固定，色标范围和中心写明。</span></td></tr><tr><td><b>医学图像面板</b></td><td class="c">3 · 8 · 12</td><td><code>image-panels.md</code></td><td class="say"><button class="cp" type="button" data-copy>复制</button><span>这是图像面板：只用我提供的真实图像，组图前核对物理尺度、时相和显示窗宽。</span></td></tr><tr><td><b>修改旧图</b></td><td class="c">2 · 9 · 10</td><td><code>visual-review.md</code></td><td class="say"><button class="cp" type="button" data-copy>复制</button><span>这是旧图修改：先让我说明哪些可以换、哪些必须保留，之后只改我点名的对象。</span></td></tr></tbody></table>
+  <h2>按图型选择检查重点<small>可选协作流程</small></h2>
+  <table class="types"><thead><tr><th>图型</th><th>重点步骤</th><th>助手会读（references/）</th><th>可复制到对话中的说明</th></tr></thead><tbody><tr><td><b>方法 / 流程图</b></td><td class="c">1 · 5 · 6</td><td><code>method-diagrams.md</code></td><td class="say"><button class="cp" type="button" data-copy>复制</button><span>这是方法图：先把输入输出、训练与推理、参考量与估计量的关系列成清单给我确认，再搭骨架。纯代码出图时从 recipes/flowchart_strain.py 起稿。</span></td></tr><tr><td><b>数据图</b></td><td class="c">7 · 8</td><td><code>design-craft.md · recipes.md</code></td><td class="say"><button class="cp" type="button" data-copy>复制</button><span>这是数据图：根据需要比较的量确定版式，save() 的文字检查清零后再给我看。</span></td></tr><tr><td><b>组合热图</b></td><td class="c">7</td><td><code>composite-panels.md</code></td><td class="say"><button class="cp" type="button" data-copy>复制</button><span>这是组合热图：需要联动行列时可用 Marsilea，行列顺序固定，色标范围和中心写明。</span></td></tr><tr><td><b>医学图像面板</b></td><td class="c">3 · 8 · 12</td><td><code>image-panels.md</code></td><td class="say"><button class="cp" type="button" data-copy>复制</button><span>这是图像面板：只用我提供的真实图像，组图前核对物理尺度、时相和显示窗宽。</span></td></tr><tr><td><b>修改旧图</b></td><td class="c">2 · 9 · 10</td><td><code>visual-review.md</code></td><td class="say"><button class="cp" type="button" data-copy>复制</button><span>这是旧图修改：先让我说明哪些可以换、哪些必须保留，之后只改我点名的对象。</span></td></tr></tbody></table>
 </div></section>
 
 <section id="steps"><div class="wrap">
-  <h2><i>3</i>十七步<small>Step 0 + 16，三道关卡，一次签收</small></h2>
+  <h2>正式制图流程<small>项目准备与 16 个作者协作步骤</small></h2>
   <div class="legend"><span class="tag au">作者</span>你来做<span class="tag ai">助手</span>助手来做<span class="tag gate">作者确认</span>你回复后才继续</div>
   <table class="steps"><thead><tr><th>#</th><th>步骤</th><th>这一步发生什么</th><th>你准备</th><th>你拿到</th><th>这样说</th></tr></thead><tbody>
 <tr class="ph"><th colspan="6"><span>每个课题一次</span>样式<em>Step 0</em></th></tr>
@@ -138,26 +251,51 @@ python -m zoyaplot.audit examples/audit/pass.json</pre></div></div>
   </tbody></table>
 </div></section>
 
-<section id="gallery"><div class="wrap">
-  <h2><i>4</i>成图<small>流程总览和三份 recipe 的输出，内容均为构造</small></h2>
-  <div class="gal">
-    <figure class="wide"><img src="assets/workflow.png" alt="zoyaplot 总览图：Step 0 + 16 的矩阵、令牌与编译产物、检查器覆盖范围">
-  <figcaption>总览：a 每一步谁动手、哪几步要作者签字、用哪个工具、留下什么文件；b 令牌与编译出的文件；c 检查器能判定的项目。</figcaption></figure>
-    <figure class="wide"><img src="assets/examples/compact_paper.png" alt="两个构造信号的均方根误差相同，峰值和相位却不同。图表来自同一组数据。" loading="lazy"><figcaption><a href="https://github.com/azusa-dom/zoyaplot/blob/main/docs/COMPACT_PAPER.md">Compact Paper</a> · 默认 v107 绘图，配套黑白 LaTeX 表格。<code>python -m examples.compact_paper</code></figcaption></figure>
-    <figure class="wide"><img src="assets/recipes/graphviz_framework_v107.png" alt="v107 科研验证框架图" loading="lazy"><figcaption>可选 Graphviz 框架图 · <code>python recipes/zoya_paper_graphviz_framework.py</code> · <a href="GRAPHVIZ.md">复现说明</a></figcaption></figure>
-    <figure class="wide"><img src="assets/examples/geometry_comparison.png" alt="大字版等比例图像示例" loading="lazy"><figcaption>物理尺度对照；圆环数据为模拟。</figcaption></figure>
-    <figure><img src="assets/recipes/image_tiles_and_scale.png" alt="图像块与共享色标示例" loading="lazy"><figcaption>图像块与共享色标 · <code>python recipes/image_tiles_and_scale.py</code></figcaption></figure>
-    <figure><img src="assets/recipes/small_multiples_and_table.png" alt="小多图与指标表示例" loading="lazy"><figcaption>小多图与指标表 · <code>python recipes/small_multiples_and_table.py</code></figcaption></figure>
-  </div>
-</div></section>
 
-<footer><div class="wrap"><span>zoyaplot · 颜色、字号和线宽取自 tokens/zoya_tokens.json</span><a href="https://github.com/azusa-dom/zoyaplot">github.com/azusa-dom/zoyaplot</a></div></footer>
+</main>
+<footer><div class="wrap"><span>zoyaplot · 模拟示例仅用于演示绘图和统计量的解释</span><a href="https://github.com/azusa-dom/zoyaplot/blob/main/CREDITS.md">来源与许可</a></div></footer>
 <script>
-document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
-  const t = (b.parentElement.querySelector("pre, span") || b.parentElement).textContent;
-  try { await navigator.clipboard.writeText(t); }
-  catch (err) { const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); }
-  const old = b.textContent; b.textContent = "已复制"; b.classList.add("ok"); setTimeout(() => { b.textContent = old; b.classList.remove("ok"); }, 1200);
+const studies = Array.from(document.querySelectorAll('.study'));
+const demos = document.querySelectorAll('[data-demo]');
+const modes = document.querySelectorAll('[data-mode]');
+let current = 'spatial', mode = 'pair';
+function showStudy() {
+  for (const study of studies) {
+    study.hidden = study.id !== current;
+    for (const part of study.querySelectorAll('[data-view]')) {
+      part.hidden = mode !== 'pair' && part.dataset.view !== mode;
+    }
+  }
+  demos.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.demo === current)));
+  modes.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+}
+function readHash() {
+  const id = location.hash.slice(1);
+  if (studies.some(s => s.id === id)) current = id;
+  showStudy();
+}
+demos.forEach(b => b.addEventListener('click', () => {
+  current = b.dataset.demo;
+  history.replaceState(null, '', '#' + current);
+  showStudy();
+}));
+modes.forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; showStudy(); }));
+window.addEventListener('hashchange', readHash);
+document.getElementById('controls').hidden = false;
+readHash();
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  const node = b.parentElement.querySelector('pre, span');
+  try {
+    await navigator.clipboard.writeText(node.textContent);
+    b.textContent = '已复制';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+    b.textContent = '请手动复制';
+  }
+  setTimeout(() => { b.textContent = '复制'; }, 1800);
 }));
 </script>
 </body>

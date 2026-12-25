@@ -1,6 +1,6 @@
 # 操作参考：人和 AI 一起做科研图
 
-**如果你请 AI 帮你作图，人一定要参与。不然图可以画得很整齐，却不好看，也不一定讲对。** 好看不是装饰多，而是读者不放大就知道先看哪里、两组怎么比、这张图在支持哪句话。作者知道哪条证据最重要、哪些细节不能省。zoyaplot 负责可复用的样式、布局和导出；AI 可以写代码、排版和查漏；作者负责判断并签收。工具本身不依赖 AI，两套示例也可以自己运行。
+作者决定要比较的对象、证据能支持的结论和最终版本。助手可以整理需求、编写脚本、按批注修改和运行检查。以下两个例子分别演示计数图与方法图，也可以单独运行。
 
 第一次用？先走[五分钟图解](FIRST_FIGURE_zh.md)。这里是安装之后回查细节用的参考手册。
 
@@ -12,7 +12,7 @@
 - [3. 实战 B：Graphviz 科研框架图](#framework)
 - [4. 在 600、660、800 px 同宽审图](#review)
 - [5. 最后导出、签收和复现](#signoff)
-- [6. 失败时怎么救](#troubleshoot)
+- [6. 常见问题](#troubleshoot)
 
 <a id="roles"></a>
 
@@ -36,7 +36,7 @@
 用这个仓库的 zoyaplot-figure 帮我作图。第一轮不要画成品。
 先用五行回答：主张、比较对象、每个面板的作用、证据来源、缺什么。
 把必须由我决定的选项列清楚。我确认后再写可复现代码。
-默认用 v107，请给同宽 600 / 660 / 800 px 预览和可编辑源码。
+按论文栏宽排版，请给同宽 600 / 660 / 800 px 预览和可编辑源码。
 每次只改批准的对象，报告改了什么、没改什么、还没查什么。
 不要为了排版改变源数据、组别、单位、坐标范围、色标或科学含义。
 ```
@@ -45,10 +45,10 @@
 
 ## 1. 安装与选择样式
 
-Python ≥ 3.10。在 macOS / Linux 运行；已下载此分支源码就从创建虚拟环境开始。GitHub 仓库首页可能显示默认分支的旧文件，复现这里请检出指定分支。Windows PowerShell 的激活命令是 `.venv\Scripts\Activate.ps1`；以下单行环境变量写法是 bash/zsh，PowerShell 要先单独设置相应环境变量。
+Python ≥ 3.10。在 macOS / Linux 运行；已有源码时，在仓库根目录从创建虚拟环境开始。Windows PowerShell 的激活命令是 `.venv\Scripts\Activate.ps1`；以下单行环境变量写法是 bash/zsh，PowerShell 要先单独设置相应环境变量。
 
 ```bash
-git clone --branch main https://github.com/azusa-dom/zoyaplot.git
+git clone https://github.com/azusa-dom/zoyaplot.git
 cd zoyaplot
 python3 -m venv .venv
 source .venv/bin/activate
@@ -62,7 +62,7 @@ python scripts/check.py examples/out/first_figure.svg --panel-labels a
 | 目的 | 选哪套 |
 |---|---|
 | 屏幕与投影 | 可选 [`zoya-screen`](../profiles/zoya-screen/tokens.json)。正文 9.4 pt，面板字母 12 pt。 |
-| 论文与补充材料 | 默认 [`v107`](../profiles/v107/tokens.json)。正文 7.72 pt，面板字母 10.05 pt。原印刷样式可选 `zoya-paper` 或 `paper`。 |
+| 论文与补充材料 | [论文图配置](../profiles/v107/tokens.json)。正文 7.72 pt，面板字母 10.05 pt。原印刷样式可选 `zoya-paper` 或 `paper`。 |
 | 复现老项目 | `none` 是旧基础令牌，`personal` 读取个人配置。不认识的显式配置会报错，不会悄悄换成另一套。 |
 
 对比两个版本要看**相同显示宽度**。投稿还需按最终物理宽度看 PDF，不能拿可随意放大的 SVG 当印刷验收。复现另一套样式：
@@ -94,18 +94,18 @@ python scripts/check.py --profile paper examples/out/paper/first_figure.svg --pa
 ### A2. 出初稿，从实际画出来的柱上取值
 
 ```bash
-python examples/coauthor_counts.py
+ZOYAPLOT_PROFILE=zoya-screen python examples/coauthor_counts.py
 python -m zoyaplot.audit examples/out/coauthor/coauthor_counts.audit.json
-python scripts/check.py --profile v107 examples/out/coauthor/coauthor_counts.svg --panel-labels a
+python scripts/check.py --profile zoya-screen examples/out/coauthor/coauthor_counts.svg --panel-labels a
 python scripts/preview_widths.py examples/out/coauthor/coauthor_counts.png --out examples/out/review/counts
 ```
 
-[脚本](../examples/coauthor_counts.py)通过 `Fig()` 和 `fig.content_ax()` 继承大字紧排配置。交付 SVG、PDF、PNG、预览 JSON、审计清单和合成源表快照。程序用 `capture_bars()` 读实际柱高。复杂热图可以用 `capture_heatmap()` 提取实际色限、色图和归一化；清单仍需作者提供单位、确定要比较哪些图。详见[数据核对指南](scientific-audit.md)。
+[脚本](../examples/coauthor_counts.py)通过 `Fig()` 和 `fig.content_ax()` 读取指定的大字样式，与本节的屏幕预览一致。交付 SVG、PDF、PNG、预览 JSON、审计清单和合成源表快照。程序用 `capture_bars()` 读实际柱高。复杂热图可以用 `capture_heatmap()` 提取实际色限、色图和归一化；清单仍需作者提供单位、确定要比较哪些图。详见[数据核对指南](scientific-audit.md)。
 
 分别运行下面两条，它们都应该以 **1** 退出。故意出错的文件名带 `_bad`，不会覆盖正确图：
 
 ```bash
-python examples/coauthor_counts.py --demo-error
+ZOYAPLOT_PROFILE=zoya-screen python examples/coauthor_counts.py --demo-error
 python -m zoyaplot.audit examples/out/coauthor/coauthor_counts_bad.audit.json
 ```
 
@@ -153,12 +153,12 @@ python -m zoyaplot.audit examples/out/coauthor/coauthor_counts_bad.audit.json
 
 ```bash
 npm ci --prefix optional/graphviz --ignore-scripts
-python recipes/zoya_paper_graphviz_framework.py --backend viz
-python scripts/check.py --profile v107 --panel-labels a,b,c recipes/out/zoya_v107_graphviz_framework.svg
-python scripts/preview_widths.py recipes/out/zoya_v107_graphviz_framework.png --out examples/out/review/framework
+python recipes/zoya_paper_graphviz_framework.py --backend viz --style manuscript
+python scripts/check.py --panel-labels a,b,c recipes/out/zoya_manuscript_graphviz_framework.svg
+python scripts/preview_widths.py recipes/out/zoya_manuscript_graphviz_framework.png --out examples/out/review/framework
 ```
 
-入口脚本历史名字带 `paper`，但不传 `--style` 就是默认 v107 三列版。加 `--style screen` 可切换大字版。以下命令复现历史四列版。
+上述命令绘制三列框架图。把 `--style manuscript` 换成 `--style screen` 可切换大字版。以下命令复现历史四列版。
 
 ```bash
 python recipes/zoya_paper_graphviz_framework.py --backend viz --style paper
@@ -171,7 +171,7 @@ python scripts/check.py --profile zoya-paper --panel-labels a,b,c recipes/out/zo
 
 ### B3. 沿箭头实际读一遍，再反馈
 
-打开 `examples/out/review/framework/zoya_v107_graphviz_framework-660px.png`。遮住图注，能否只靠图看出“LGE 划区域而不是量应变”？再忽略颜色看一遍。检查每条箭头落到哪个节点、有没有穿过文字、什么空隙刚好能分隔路径，什么纯属浪费。优先调整节点预留宽度与列关系，不要直接压到 5 pt。有效反馈例如：“**panel a｜660 px｜右边空一整行，但输入和输出仍容易混。共享匹配条件只放一处，保留三条不同的输入，不加第四列。给同宽前后图并逐条复查箭头。**”
+打开 `examples/out/review/framework/zoya_manuscript_graphviz_framework-660px.png`。遮住图注，能否只靠图看出“LGE 划区域而不是量应变”？再忽略颜色看一遍。检查每条箭头落到哪个节点、有没有穿过文字、什么空隙刚好能分隔路径，什么纯属浪费。优先调整节点预留宽度与列关系，不要直接压到 5 pt。有效反馈例如：“**panel a｜660 px｜右边空一整行，但输入和输出仍容易混。共享匹配条件只放一处，保留三条不同的输入，不加第四列。给同宽前后图并逐条复查箭头。**”
 
 <a id="review"></a>
 
@@ -222,7 +222,7 @@ redo: panel ___，在 ___ px 时，___（具体的字、箭头或空隙）有问
 
 <a id="troubleshoot"></a>
 
-## 6. 失败时怎么救
+## 6. 常见问题
 
 | 问题 | 先做什么 |
 |---|---|

@@ -1,13 +1,13 @@
 # 安装与工具参考
 
-先看[零基础入门](FIRST_FIGURE_zh.md) · [返回首页](../README.md) · [详细操作参考](COAUTHOR_zh.md)
+[首页](../README.md) · [复现三组图表](GALLERY.md) · [检查数据](#核对图中数据) · [检查文件](#自动检查器) · [其他图型](#图廊) · [切换样式](#切换样式) · [English](TOOLS_en.md)
 
 ## 快速上手
 
 用 Python 3.10 或更高版本。以下命令适用于 macOS 和 Linux。已有源码时在仓库根目录从第三行开始。
 
 ```bash
-git clone --branch main https://github.com/azusa-dom/zoyaplot.git
+git clone https://github.com/azusa-dom/zoyaplot.git
 cd zoyaplot
 python3 -m venv .venv
 source .venv/bin/activate
@@ -16,14 +16,14 @@ python examples/first_figure.py
 python scripts/check.py examples/out/first_figure.svg --panel-labels a
 ```
 
-![v107 模拟信号图：峰值数字贴在曲线上，坐标文字可直接阅读。](assets/examples/first_figure_v107.png)
+![模拟信号图：峰值数字贴在曲线上，坐标文字可直接阅读。](assets/examples/first_figure_v107.png)
 
-打开 `examples/out/first_figure.png`。快速上手默认用 **160 × 52 mm** 的 v107 版式，旁边还有同名 SVG 和 PDF。[示例脚本](../examples/first_figure.py)中，`Fig()` 和 `fig.content_ax()` 都从同一份默认配置读取画布与紧凑留边。脚本也导出 `first_figure.preview.json`，报告 600、660、800 px 下的名义字号和外沿。不想改原有排版时，`ZOYAPLOT_PROFILE=none` 仍可生成原 90 × 48 mm 的版本。
+打开 `examples/out/first_figure.png`。图幅为 **160 × 52 mm**，同一目录有 SVG 和 PDF。[示例脚本](../examples/first_figure.py)中，`Fig()` 和 `fig.content_ax()` 都从同一份默认配置读取画布与紧凑留边。脚本也导出 `first_figure.preview.json`，报告 600、660、800 px 下的名义字号和外沿。不想改原有排版时，`ZOYAPLOT_PROFILE=none` 仍可生成原 90 × 48 mm 的版本。
 
 | 接下来想做什么 | 在项目根目录运行 |
 |---|---|
-| 复现上面的圆环对比 | `python examples/geometry_comparison.py` |
-| 跟着作者–AI 协作流程画一张统计图 | `python examples/coauthor_counts.py` · [完整步骤](COAUTHOR_zh.md#counts) |
+| 复现[圆环比例实验](#图像比例示例) | `python examples/geometry_comparison.py` |
+| 跟着作者–AI 协作流程画一张统计图 | `ZOYAPLOT_PROFILE=zoya-screen python examples/coauthor_counts.py` · [完整步骤](COAUTHOR_zh.md#counts) |
 | 按 600/660/800 px 看同一张图 | `python scripts/preview_widths.py examples/out/first_figure.png --out examples/out/review` |
 | 对照 CSV 核对各组计数 | `python -m zoyaplot.audit examples/audit/pass.json` |
 | 直接检查一张已有的图 | `python scripts/check.py figure.svg figure.pdf --panel-labels a,b` |
@@ -35,11 +35,11 @@ python scripts/check.py examples/out/first_figure.svg --panel-labels a
 
 ## 复现入门的两张图
 
-在上面装好项目后，从根目录运行。初稿选项特意留了空白来演示修改；软件的默认样式不受影响。
+在上面装好项目后，从根目录运行。这组屏幕阅读练习指定大字号。两个版本保持分组和轴限一致，初稿额外留出上下空白。
 
 ```bash
-python examples/coauthor_counts.py --draft-layout
-python examples/coauthor_counts.py
+ZOYAPLOT_PROFILE=zoya-screen python examples/coauthor_counts.py --draft-layout
+ZOYAPLOT_PROFILE=zoya-screen python examples/coauthor_counts.py
 python scripts/preview_widths.py examples/out/coauthor/coauthor_counts_draft.png --out examples/out/review/tutorial
 python scripts/preview_widths.py examples/out/coauthor/coauthor_counts.png --out examples/out/review/tutorial
 ```
@@ -82,8 +82,8 @@ python -m zoyaplot.audit examples/audit/review.json
 | `python -m zoyaplot.audit` | 逐类计数；同组热图的单位、色限、色图名、归一化与中心 | 数据来源与授权、分组定义、科学解释 |
 
 ```bash
-python scripts/check.py --profile v107 examples/out/first_figure.svg --json > examples/out/check.json
-python scripts/check.py --profile v107 examples/out/first_figure.pdf
+python scripts/check.py examples/out/first_figure.svg --json > examples/out/check.json
+python scripts/check.py examples/out/first_figure.pdf
 ```
 
 只有 PNG 时，无法可靠还原文字字号和线宽。遇到复杂 CSS、栅格图或缺少 `pdffonts`，请按 [检查范围](CHECKS.md)处理。两种命令行检查使用上表的三种状态；`Fig.save()` 返回文字问题列表。
@@ -92,15 +92,17 @@ python scripts/check.py --profile v107 examples/out/first_figure.pdf
 
 ## 科研框架图（可选 Graphviz）
 
-[Graphviz 后端与示例](GRAPHVIZ.md)可自动计算连线与分列。默认框架图使用 `v107`。`--style screen` 提供大字版，`--style paper` 保留之前的紧凑出版版。选装原生 `dot` 或项目内 Graphviz WASM 即可。
+[Graphviz 后端与示例](GRAPHVIZ.md)可自动计算连线与分列。示例采用三列布局。`--style screen` 提供大字版，`--style paper` 保留之前的紧凑出版版。选装原生 `dot` 或项目内 Graphviz WASM 即可。
 
-[![v107 科研验证框架图，三列紧凑。](assets/recipes/graphviz_framework_v107.png)](../recipes/zoya_paper_graphviz_framework.py)
+[![科研验证框架图，三列紧凑。](assets/recipes/graphviz_framework_v107.png)](../recipes/zoya_paper_graphviz_framework.py)
 
 ## 图廊
 
-下面的图都使用构造数据，展示的是版式和工具用法。安装主包后可以直接运行前三份脚本，结果保存在 `recipes/out/`。
+新图表请看[模拟实验与复现指南](GALLERY.md)。下面的示例覆盖其他图型，也都使用模拟数据或示意内容。
 
-**原出版版示例** · [方法图](../recipes/flowchart_strain.py)、[几何示例旧排版](../examples/geometry_comparison_print.py)及下方的论文图例保留原版字号与图宽。
+[![从观察到测量的示意流程](assets/recipes/flowchart_strain.png)](../recipes/flowchart_strain.py)
+
+用 `python recipes/flowchart_strain.py` 绘制方法图。它与下方的图像块、小多图脚本都将结果写入 `recipes/out/`，保留各自的示例字号和图幅。[历史图像比例示例](../examples/geometry_comparison_print.py)
 
 <details>
 <summary>展开查看图像面板、小多图、普通数据图和组合热图</summary>
@@ -125,9 +127,9 @@ python scripts/check.py --profile v107 examples/out/first_figure.pdf
 
 ## 切换样式
 
-[全局默认与 600/660/800 px 实测](readable-defaults.md)
+[版面尺寸与屏幕预览](readable-defaults.md)
 
-默认是 [`v107`](../profiles/v107/tokens.json)，白底蓝红对照，面板字母 10.05 pt，标题 8.35 pt，正文 7.72 pt，刻度 7 pt。先确定要比较的对象，再决定画布的高宽与面板位置。网页或投影需要更大的文字时选 [`zoya-screen`](../profiles/zoya-screen/tokens.json)。历史印刷版仍可选 `zoya-paper` 和 `paper`。
+[论文图样式](../profiles/v107/tokens.json)使用白底蓝红对照，面板字母 10.05 pt，标题 8.35 pt，正文 7.72 pt，刻度 7 pt。先确定要比较的对象，再决定画布的高宽与面板位置。网页或投影需要更大的文字时选 [`zoya-screen`](../profiles/zoya-screen/tokens.json)。历史印刷版仍可选 `zoya-paper` 和 `paper`。
 
 ```bash
 ZOYAPLOT_PROFILE=paper ZOYAPLOT_OUT=examples/out/paper python examples/first_figure.py
@@ -135,7 +137,7 @@ python scripts/check.py --profile paper examples/out/paper/first_figure.svg --pa
 python scripts/build.py --profile paper --out examples/out/paper-style
 ```
 
-`--profile` 优先于 `ZOYAPLOT_PROFILE`。未指定时使用 `v107`。如需旧的本机个人配置，显式用 `personal` 读取 `~/.zoyaplot/profile/tokens.json`（文件不会改动）。也可指定含 `tokens.json` 的目录；自定义编译请用独立的 `--out`。找不到显式指定的配置时会报错。[配置说明](../skills/zoyaplot-figure/references/recipes.md)
+`--profile` 优先于 `ZOYAPLOT_PROFILE`。如需旧的本机个人配置，显式用 `personal` 读取 `~/.zoyaplot/profile/tokens.json`（文件不会改动）。也可指定含 `tokens.json` 的目录；自定义编译请用独立的 `--out`。找不到显式指定的配置时会报错。[配置说明](../skills/zoyaplot-figure/references/recipes.md)
 
 **迁移旧脚本**：`TH.cmap("seq")` 与 `TH.cmap("sequential")` 现在都从白过渡到蓝。若要低值深、高值浅，用 `TH.cmap("seq_r")`。重新出图时核对旧脚本中的 `.reversed()`、色条和图注，避免把方向反转两次。默认色图没有感知均匀性保证，请在最终尺寸下检查灰度和色觉可读性。
 
@@ -147,11 +149,11 @@ python scripts/build.py --profile paper --out examples/out/paper-style
 | draw.io | [形状库](../dist/zoya_drawio_library.xml) | 选择 File → Open Library，打开 XML 文件 |
 | Inkscape | [色板](../dist/zoya_palette.gpl) · [分层模板](../dist/templates/) | 导入色板，按最终版心宽度选择模板 |
 
-`dist/` 已包含 v107 的默认文件。改了默认配置后运行 `python scripts/build.py --profile v107` 重新生成，再用 `python scripts/specimen.py` 生成新的 A4 样张。如果你在别的项目中使用已安装的包，也要重新安装。已有绘图文件不会自动改色。
+`dist/` 提供已编译的论文图样式。修改配置后，在未设置 `ZOYAPLOT_PROFILE` 的终端运行 `python scripts/build.py` 重新生成，再用 `python scripts/specimen.py` 生成新的 A4 样张。如果你在别的项目中使用已安装的包，也要重新安装。已有绘图文件不会自动改色。
 
 ## 三步启动
 
-请先看[完整的人 + AI 协作指南](COAUTHOR_zh.md)。AI 交初稿、你给明确反馈、再重跑，不能替代作者的把关。已有网页版向导展示旧流程，请以本分支的文档与文件为准。
+以下内容适合希望在对话助手中使用[制图流程](COAUTHOR_zh.md)的作者。只运行 Python 示例可以跳过这一节。
 
 ### 1. 把项目和约束交给助手
 
@@ -159,12 +161,12 @@ python scripts/build.py --profile paper --out examples/out/paper-style
 
 ### 2. 确认后再画、看过后再改
 
-别只交一句“画得高级点”。例如这条可以直接用，再换成自己的研究：
+提示词中请写清分析目标与不可改动的条件。
 
 ```text
 用 zoyaplot-figure 帮我画科研图。先将主张、证据、需要比较的量、
 每个面板的作用和不能动的条件写出来，等我确认后再排版。
-默认按 v107 紧排，把 SVG、Python 源和 600 / 660 / 800 px 预览一起交给我。
+按目标栏宽紧凑排版，把 SVG、Python 源和 600 / 660 / 800 px 预览一起交给我。
 不要改数据、单位、轴限或统计。修改时只动我指出的对象，保留之前的版本。
 ```
 
@@ -172,7 +174,7 @@ python scripts/build.py --profile paper --out examples/out/paper-style
 
 ### 3. 每步回复
 
-助手每做完一步会停下，应汇报目标、已准备的文件、需你决策的事项和完成标准。可以用以下三种回复推进：
+需要作者判断时，助手应停下，说明已准备的文件、待决事项和完成标准。可以用以下三种回复推进：
 
 | 你回复 | 含义 |
 |---|---|
@@ -188,7 +190,9 @@ python scripts/build.py --profile paper --out examples/out/paper-style
 
 [![作图协作流程：样式准备、结构、数据、选版、精修和签收](assets/workflow.png)](assets/workflow.pdf)
 
-[打开大图](assets/workflow.pdf) · [完整步骤](GUIDE_zh.md) · [流程图源码](assets/make_workflow.py)
+图中 b 和 c 的参数对应早期基础样式，当前尺寸请看[配置说明](readable-defaults.md)。
+
+[打开流程图](assets/workflow.pdf) · [完整步骤](GUIDE_zh.md) · [流程图源码](assets/make_workflow.py)
 
 <details>
 <summary>展开 Step 0–16：每一步由谁负责、需要什么、交付什么</summary>

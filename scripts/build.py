@@ -194,7 +194,7 @@ def build(tokens, dist):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--profile", help="v107 (default), zoya-screen, zoya-paper, paper, none, or a profile directory")
+    parser.add_argument("--profile", help="v107, zoya-screen, zoya-paper, paper, none, or a profile directory")
     parser.add_argument("--out", type=Path, help="output directory (required for a custom profile)")
     args = parser.parse_args(argv)
     try:

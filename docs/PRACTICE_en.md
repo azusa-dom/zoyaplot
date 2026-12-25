@@ -2,7 +2,7 @@
 
 [中文代练](PRACTICE_zh.md) · [Home](../README.en.md) · [Five-minute walkthrough](FIRST_FIGURE_en.md)
 
-Your job is to get a figure right, not just to get a PNG. You'll receive a rendered draft with a deliberate error. Diagnose it, request a limited revision, and decide when the revised figure is ready.
+This exercise includes a rendered draft with a deliberate error. Diagnose it, request a limited revision, and decide when the revised figure is ready.
 
 **Get the [practice CSV](../examples/audit/records.csv)** (four synthetic records; click the download icon on its GitHub page). The categories, in order, are `global`, `combined`, `segmental`. Keep all three, including zeros. The vertical axis is a record count starting at zero. [This signal plot](assets/examples/first_figure_screen.png) is a layout reference only; its data are unrelated.
 
