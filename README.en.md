@@ -10,13 +10,32 @@
 
 [![Interactive preview showing the four simulated surfaces rotating, followed by a time sweep through their error maps and profiles](docs/assets/gallery/wave-demo.gif)](https://azusa-dom.github.io/zoyaplot/#wave-live)
 
-This is a six-panel paper figure, 160 mm wide, made from simulated data. Select it to [rotate the surfaces and scrub through time in your browser](https://azusa-dom.github.io/zoyaplot/#wave-live), or start from a phase: [0%](https://azusa-dom.github.io/zoyaplot/#phase-0) · [20%](https://azusa-dom.github.io/zoyaplot/#phase-20) · [40%](https://azusa-dom.github.io/zoyaplot/#phase-40) · [60%](https://azusa-dom.github.io/zoyaplot/#phase-60) · [80%](https://azusa-dom.github.io/zoyaplot/#phase-80)
+This is a six-panel paper figure, 160 mm wide, made from simulated data. Select it to [rotate the surfaces and scrub through time in your browser](https://azusa-dom.github.io/zoyaplot/#wave-live), or start from a phase: [0%](https://azusa-dom.github.io/zoyaplot/#phase-0) · [20%](https://azusa-dom.github.io/zoyaplot/#phase-20) · [40%](https://azusa-dom.github.io/zoyaplot/#phase-40) · [60%](https://azusa-dom.github.io/zoyaplot/#phase-60) · [80%](https://azusa-dom.github.io/zoyaplot/#phase-80). Its data and code are in [example 4](#ex-wave).
 
-[Your first figure in three steps](#quickstart) · [Ask an AI to revise yours](#start) · [Examples](#gallery) · [Find a data error](#practice) · [Full workflow](#steps) · [Review checklist](#signoff) · [FAQ](#faq)
+<a id="toc"></a>
 
-## What it watches for you
+## Contents
+
+Read from the top and you get the whole path: see what it checks, draw a figure yourself, let an AI assistant revise yours, then review it before submission. In a hurry, jump straight to the row you need.
+
+| Part | For you if | Jump to |
+|---|---|---|
+| **[1. What it watches for you](#watch)** | You want to know what it is for | [Common trouble](#troubles) · [Real checker output](#output) |
+| **[2. Draw your first figure](#draw)** | You can run Python | [Three steps](#quickstart) · [Use your own data](#own-data) |
+| **[3. Revise a figure with AI](#with-ai)** | You have a figure or table to fix | [Install](#assistant) · [Send a request](#start) · [Review a sample](#review) · [Compare revisions](#compare) · [Find an error](#practice) |
+| **[4. From sketch to sign-off](#workflow)** | The figure is going into a paper | [16-step workflow](#steps) · [Review checklist](#signoff) |
+| **[5. Figure and table examples](#gallery)** | You want a similar figure to start from | [Images and profiles](#ex-spatial) · [Scatter and errors](#ex-agreement) · [Time series](#ex-temporal) · [3D surface](#ex-wave) · [More layouts](#more) · [Rebuild them](#setup) |
+| **[6. Reference](#reference)** | You are stuck or want details | [FAQ](#faq) · [Guides](#docs) · [Repository layout](#files) |
+
+<a id="watch"></a>
+
+## 1. What it watches for you
 
 An AI assistant can draw a figure in seconds. Making sure the figure is right takes much longer. zoyaplot gives the checkable parts to scripts and leaves the judgement to the author.
+
+<a id="troubles"></a>
+
+### Common trouble before submission
 
 | Common trouble before submission | What zoyaplot does |
 |---|---|
@@ -27,7 +46,11 @@ An AI assistant can draw a figure in seconds. Making sure the figure is right ta
 | A panel or column disappears after a few AI revisions | Saves each round separately, shows old and new at the same width, and says what a merge would lose |
 | The editor asks for one label to change | Exports editable SVG, PDF and PNG together, and keeps tables as LaTeX source |
 
-Below is real output from the checker. The bundled example has two planted mistakes. One of four records is in the wrong group although the total is unchanged, and one heatmap uses percent while the other uses fractions.
+<a id="output"></a>
+
+### Real output from the checker
+
+The bundled example has two planted mistakes. One of four records is in the wrong group although the total is unchanged, and one heatmap uses percent while the other uses fractions.
 
 ```text
 $ python -m zoyaplot.audit examples/audit/fail.json
@@ -38,9 +61,17 @@ Declared data only. Rendered figures and scientific validity require author revi
 
 If you already use a style package such as [SciencePlots](https://github.com/garrettj403/SciencePlots), keep it. zoyaplot takes care of layout size, data checks and the revision record.
 
+[↑ Contents](#toc)　·　Next: [2. Draw your first figure](#draw)
+
+<a id="draw"></a>
+
+## 2. Draw your first figure
+
+This part uses Python only. You do not need an AI assistant.
+
 <a id="quickstart"></a>
 
-## Your first figure in three steps
+### Your first figure in three steps
 
 You need Python 3.10 or later. To see the process before installing anything, read the [five-minute picture guide](docs/FIRST_FIGURE_en.md).
 
@@ -74,7 +105,11 @@ python scripts/check.py examples/out/first_figure.svg examples/out/first_figure.
 
 You are done when every line says `PASS`. Reading PDF fonts needs Poppler (`brew install poppler` on macOS). Without it, leave the PDF out and check the SVG alone. The script checks figure size, font sizes, line widths, colours and font embedding. [CHECKS.md](docs/CHECKS.md) (in Chinese) explains each item.
 
-**Now use your own data.** Create `my_figure.py`, paste in the code below, and change the two lists and the axis labels:
+<a id="own-data"></a>
+
+### Use your own data
+
+Create `my_figure.py`, paste in the code below, and change the two lists and the axis labels:
 
 ```python
 from zoyaplot import Fig
@@ -89,11 +124,34 @@ fig.save("my_figure", out="out")             # writes SVG, PDF and PNG
 
 Run `python my_figure.py` and look in `out/`. `ax` is an ordinary Matplotlib axes, so everything you already know still works. For multi-panel figures, heatmaps and diagrams, see [more layouts](#more).
 
+[↑ Contents](#toc)　·　Next: [3. Revise a figure with AI](#with-ai)
+
+<a id="with-ai"></a>
+
+## 3. Revise a figure with AI
+
+This works for figures and tables. It starts with installation and ends with you spotting a planted error yourself.
+
+<a id="assistant"></a>
+
+### Install in Codex or Claude Code
+
+**Codex**  Open the local repository root and ask the assistant to read `AGENTS.md`. Both skills are included.
+
+**Claude Code**  Run the following in Claude Code before sending the request in the next section.
+
+```text
+/plugin marketplace add azusa-dom/zoyaplot
+/plugin install zoyaplot@zoyaplot
+```
+
+Install the assistant skills separately from the Python package.
+
 <a id="start"></a>
 
-## Start with your own files
+### Start with your own files
 
-Open this repository in Codex or [install the plugin](#setup) in Claude Code. Replace the bracketed text with your file paths or attachment names. Omit lines that do not apply. Send the request to an assistant that has access to the files.
+[Install zoyaplot](#assistant) in your assistant first. Replace the bracketed text with your file paths or attachment names. Omit lines that do not apply. Send the request to an assistant that has access to the files.
 
 ```text
 Use zoyaplot to revise [figure or table number and title].
@@ -113,7 +171,7 @@ For new work, replace “revise” with “prepare” and supply a sketch. You c
 
 <a id="review"></a>
 
-## Review a sample
+### Review a sample
 
 If the layout is unclear, ask for two drafts using the same data. Group one by method and the other by experimental condition. Decide which makes the comparison easier at the intended width. Once the author confirms the layout, the assistant fills in the data and returns the full draft for review.
 
@@ -127,69 +185,9 @@ If the layout is unclear, ask for two drafts using the same data. Group one by m
 
 The assistant saves a new version, presents the two renders and waits for the author to choose. If two panels or columns seem redundant, the assistant explains what each contributes and what a merge would lose. The author decides whether to combine them. Record comments, version choices and approval in `CHECK.md`.
 
-<a id="gallery"></a>
-
-## Figure and table examples
-
-All four studies use simulated data. The interactive example uses the same field as plate 4. The original layout below is 160 × 117 mm.
-
-### Motion on a 3D shell and errors from spatial averaging
-
-Follow one column from the shell to the signed error map and the profile along the dashed line. The right column shows changes over time and the effect of averaging on individual harmonics. The shell is a mathematical model.
-
-[![Compact six-panel paper figure at phases 0%, 20%, 40% and 60%](docs/assets/gallery/wave.png)](docs/assets/gallery/wave.pdf)
-
-**Follow one phase from the 3D surface to Table 4.** Open the [interactive view](https://azusa-dom.github.io/zoyaplot/#wave-live) and choose **复位** (reset). At 20% phase and a 60° window, panel c gives 0.551 mm RMS error, which the paper rounds to 0.55 mm. Move the slider for the first column to 20% and the same sample moves from the second column to the first. Each following column is 20 percentage points later in the cycle.
-
-Drag along the dashed line in an error map to change the sampling angle. Panel d then shows the full time course at that location. Changing the window adjusts the averaging and highlights the corresponding gain curve in f. The browser and the [Python figure](examples/gallery/wave.py) use the same mathematical simulation, so you can compare them with the [paper layout](https://azusa-dom.github.io/zoyaplot/#wave-paper).
-
-[WebGL renderer](docs/shell-renderer.js) · [Interactive model](docs/shell-model.js) · [Python](examples/gallery/wave.py) · [Editable SVG](docs/assets/gallery/wave.svg) · [Profile data](docs/assets/gallery/profiles.csv) · [Summary data](docs/assets/gallery/wave.csv) · [Table source](examples/gallery/wave.tex)
-
-**Table 4 · Four phases, three window widths and eleven columns**
-
-[![Grid errors, peak offsets and gains for three angular harmonics](docs/assets/gallery/table-4.png)](docs/assets/gallery/gallery-tables.pdf#page=4)
-
-### Image panels, profiles and grouped curves
-
-The image tiles and profiles on the left share sampling locations. The grouped curves on the right show how the sampling window affects the measurement.
-
-[![Simulated annular grid, displacement maps, angular profiles and time courses.](docs/assets/gallery/spatial.png)](docs/assets/gallery/spatial.pdf)
-
-**Table 1 · Grouped headers and multiple sampling conditions**
-
-[![Three feature widths, four sector widths and three sampling offsets.](docs/assets/gallery/table-1.png)](docs/assets/gallery/gallery-tables.pdf)
-
-[Python](examples/gallery/spatial.py) · [Editable SVG](docs/assets/gallery/spatial.svg) · [Table source](examples/gallery/spatial.tex)
-
-### Paired scatter plots, error distributions and intervals
-
-Each column pairs estimates with their signed errors. The table reports both stratified and pooled results, including denominators, percentiles and counts outside a specified tolerance.
-
-[![Estimates, residuals, empirical cumulative distributions and stratified means with standard deviations.](docs/assets/gallery/agreement.png)](docs/assets/gallery/agreement.pdf)
-
-**Table 2 · Group estimates, pooled estimates and denominators**
-
-[![Nine-column comparison of stratified and pooled errors.](docs/assets/gallery/table-2.png)](docs/assets/gallery/gallery-tables.pdf#page=2)
-
-[Python](examples/gallery/agreement.py) · [Editable SVG](docs/assets/gallery/agreement.svg) · [Table source](examples/gallery/agreement.tex)
-
-### Time series, error maps and parameter sweeps
-
-Each trace shares its time axis with the heatmap below it. A common colour scale supports comparisons between conditions. Each summary plot has a separate vertical scale and unit.
-
-[![Time series, trial-level heatmaps and three metrics across filter widths.](docs/assets/gallery/temporal.png)](docs/assets/gallery/temporal.pdf)
-
-**Table 3 · Means, standard deviations and quartiles across repeated trials**
-
-[![Waveform, amplitude and timing errors by noise level.](docs/assets/gallery/table-3.png)](docs/assets/gallery/gallery-tables.pdf#page=3)
-
-[Python](examples/gallery/temporal.py) · [Editable SVG](docs/assets/gallery/temporal.svg) · [Table source](examples/gallery/temporal.tex)
-
-[Figures and tables in one PDF](docs/assets/gallery/plates.pdf) · [Standalone LaTeX tables](docs/assets/gallery/gallery-tables.tex) · [Other layouts](#more)
-
 <a id="compare"></a>
 
-## Compare two revisions at the same width
+### Compare two revisions at the same width
 
 The author wants the surface, error map and profile for each phase in a single column. Follow the 20% phase through the two layouts. In the draft, its error map is on the right in panel d. In the revision, it moves to panel c, directly below the corresponding shell. Shared phase labels save 12 mm of height.
 
@@ -201,7 +199,7 @@ These are two layouts of the same mathematical simulation. All six panels, sampl
 
 <a id="practice"></a>
 
-## Find a data error
+### Find a data error
 
 The practice chart deliberately assigns one synthetic record to the wrong group. Count each row once and identify the record. Keep all three categories, including empty ones.
 
@@ -219,9 +217,17 @@ The practice chart deliberately assigns one synthetic record to the wrong group.
 
 ![Regenerated counts](docs/assets/examples/coauthor_counts_660.png)
 
+[↑ Contents](#toc)　·　Next: [4. From sketch to sign-off](#workflow)
+
+<a id="workflow"></a>
+
+## 4. From sketch to sign-off
+
+Part 3 is enough for one or two changes. When the figure is going into a paper, work through these steps from the start and sign off each item.
+
 <a id="steps"></a>
 
-## Full workflow
+### Full workflow
 
 Use [zoyaplot-figure](skills/zoyaplot-figure/SKILL.md) for figures and [compact-paper](skills/compact-paper/SKILL.md) for tables and compact layouts. They share one review record. For tables, use grouped headers and sample rows in place of a panel sketch.
 
@@ -249,7 +255,7 @@ For diagrams, identify the inputs, outputs and reference quantities. Check image
 
 <a id="signoff"></a>
 
-## Review checklist
+### Review checklist
 
 Copy this list to `CHECK.md` for each version. Record any checks you could not perform. Only the author can approve the version.
 
@@ -266,7 +272,75 @@ Version [identifier]    Outstanding checks [items still to verify]
 Author [name]    Date [date]    Decision [pending / revise / approve this version]
 ```
 
-[Return to the request](#start) · [Sample review](#review) · [Examples](#gallery) · [Compare revisions](#compare)
+[↑ Contents](#toc)　·　Next: [5. Figure and table examples](#gallery)
+
+<a id="gallery"></a>
+
+## 5. Figure and table examples
+
+All four studies use simulated data and are numbered as in the combined PDF.
+
+[Figures and tables in one PDF](docs/assets/gallery/plates.pdf) · [Standalone LaTeX tables](docs/assets/gallery/gallery-tables.tex)
+
+<a id="ex-spatial"></a>
+
+### Example 1. Image panels, profiles and grouped curves
+
+The image tiles and profiles on the left share sampling locations. The grouped curves on the right show how the sampling window affects the measurement.
+
+[![Simulated annular grid, displacement maps, angular profiles and time courses.](docs/assets/gallery/spatial.png)](docs/assets/gallery/spatial.pdf)
+
+**Table 1 · Grouped headers and multiple sampling conditions**
+
+[![Three feature widths, four sector widths and three sampling offsets.](docs/assets/gallery/table-1.png)](docs/assets/gallery/gallery-tables.pdf)
+
+[Python](examples/gallery/spatial.py) · [Editable SVG](docs/assets/gallery/spatial.svg) · [Table source](examples/gallery/spatial.tex)
+
+<a id="ex-agreement"></a>
+
+### Example 2. Paired scatter plots, error distributions and intervals
+
+Each column pairs estimates with their signed errors. The table reports both stratified and pooled results, including denominators, percentiles and counts outside a specified tolerance.
+
+[![Estimates, residuals, empirical cumulative distributions and stratified means with standard deviations.](docs/assets/gallery/agreement.png)](docs/assets/gallery/agreement.pdf)
+
+**Table 2 · Group estimates, pooled estimates and denominators**
+
+[![Nine-column comparison of stratified and pooled errors.](docs/assets/gallery/table-2.png)](docs/assets/gallery/gallery-tables.pdf#page=2)
+
+[Python](examples/gallery/agreement.py) · [Editable SVG](docs/assets/gallery/agreement.svg) · [Table source](examples/gallery/agreement.tex)
+
+<a id="ex-temporal"></a>
+
+### Example 3. Time series, error maps and parameter sweeps
+
+Each trace shares its time axis with the heatmap below it. A common colour scale supports comparisons between conditions. Each summary plot has a separate vertical scale and unit.
+
+[![Time series, trial-level heatmaps and three metrics across filter widths.](docs/assets/gallery/temporal.png)](docs/assets/gallery/temporal.pdf)
+
+**Table 3 · Means, standard deviations and quartiles across repeated trials**
+
+[![Waveform, amplitude and timing errors by noise level.](docs/assets/gallery/table-3.png)](docs/assets/gallery/gallery-tables.pdf#page=3)
+
+[Python](examples/gallery/temporal.py) · [Editable SVG](docs/assets/gallery/temporal.svg) · [Table source](examples/gallery/temporal.tex)
+
+<a id="ex-wave"></a>
+
+### Example 4. Motion on a 3D shell and errors from spatial averaging
+
+This is the figure in the animation at the top of the page, 160 × 117 mm in print. Follow one column from the shell to the signed error map and the profile along the dashed line. The right column shows changes over time and the effect of averaging on individual harmonics. The shell is a mathematical model.
+
+[![Compact six-panel paper figure at phases 0%, 20%, 40% and 60%](docs/assets/gallery/wave.png)](docs/assets/gallery/wave.pdf)
+
+**Follow one phase from the 3D surface to Table 4.** Open the [interactive view](https://azusa-dom.github.io/zoyaplot/#wave-live) and choose **复位** (reset). At 20% phase and a 60° window, panel c gives 0.551 mm RMS error, which the paper rounds to 0.55 mm. Move the slider for the first column to 20% and the same sample moves from the second column to the first. Each following column is 20 percentage points later in the cycle.
+
+Drag along the dashed line in an error map to change the sampling angle. Panel d then shows the full time course at that location. Changing the window adjusts the averaging and highlights the corresponding gain curve in f. The browser and the [Python figure](examples/gallery/wave.py) use the same mathematical simulation, so you can compare them with the [paper layout](https://azusa-dom.github.io/zoyaplot/#wave-paper).
+
+[WebGL renderer](docs/shell-renderer.js) · [Interactive model](docs/shell-model.js) · [Python](examples/gallery/wave.py) · [Editable SVG](docs/assets/gallery/wave.svg) · [Profile data](docs/assets/gallery/profiles.csv) · [Summary data](docs/assets/gallery/wave.csv) · [Table source](examples/gallery/wave.tex)
+
+**Table 4 · Four phases, three window widths and eleven columns**
+
+[![Grid errors, peak offsets and gains for three angular harmonics](docs/assets/gallery/table-4.png)](docs/assets/gallery/gallery-tables.pdf#page=4)
 
 <a id="more"></a>
 
@@ -280,32 +354,25 @@ Author [name]    Date [date]    Decision [pending / revise / approve this versio
 
 <a id="setup"></a>
 
-## Setup and reproduction
+### Rebuild every example locally
 
-**Use Codex or Claude Code**
-
-**Codex**  Open the local repository root and ask the assistant to read `AGENTS.md`. Both skills are included.
-
-**Claude Code**  Run the following in Claude Code before sending the request.
-
-```text
-/plugin marketplace add azusa-dom/zoyaplot
-/plugin install zoyaplot@zoyaplot
-```
-
-**Rebuild every example locally**  Install as in [your first figure](#quickstart), then run:
+Install as in [your first figure](#quickstart), then run:
 
 ```bash
 python -m examples.gallery
 ```
 
-Open `examples/out/gallery/` for plots, data and table sources. Choose a new output folder with `--out` when repeating the run. Add `--tables` to compile tables and the paired PDF with Tectonic and Poppler. Install the assistant skills separately from the Python package.
+Open `examples/out/gallery/` for plots, data and table sources. Choose a new output folder with `--out` when repeating the run. Add `--tables` to compile tables and the paired PDF with Tectonic and Poppler.
 
-[Skill setup](docs/COMPACT_PAPER.md) · [Simulation and reproduction](docs/GALLERY.md) · [Data checks](docs/TOOLS_en.md#check-the-data) · [Artwork checks](docs/TOOLS_en.md#check-the-artwork)
+[↑ Contents](#toc)　·　Next: [6. Reference](#reference)
+
+<a id="reference"></a>
+
+## 6. Reference
 
 <a id="faq"></a>
 
-## FAQ
+### FAQ
 
 **The terminal prints `findfont: Failed to find font weight ... Noto Sans SC`.**
 You can ignore it when the figure is in English. To set Chinese text, install Noto Sans SC or Source Han Sans with separate regular and bold font files.
@@ -322,7 +389,25 @@ The script could not read that part of the file, so look at it yourself and note
 **I only want a quick draft from the assistant.**
 Ask for "a quick draft". It starts from the closest example, labels the result a draft and lists the review steps it skipped.
 
-## What is in the repository
+<a id="docs"></a>
+
+### Guides
+
+| You want to | Read |
+|---|---|
+| Follow one revision without installing anything | [Five-minute picture guide](docs/FIRST_FIGURE_en.md) |
+| Fix a chart with a planted error yourself | [Full practice review](docs/PRACTICE_en.md) |
+| Look up a step while working with an assistant | [Detailed reference](docs/COAUTHOR_en.md) |
+| Install the skills, or make tables and compact layouts | [Skill setup](docs/COMPACT_PAPER.md) |
+| Switch styles or look up a command | [Setup and tool reference](docs/TOOLS_en.md) |
+| Draw a framework diagram with arrows | [Graphviz diagrams](docs/GRAPHVIZ.md) |
+| Check counts and colour scales | [Data checks](docs/TOOLS_en.md#check-the-data) |
+| Check exported SVG and PDF files | [Artwork checks](docs/TOOLS_en.md#check-the-artwork) |
+| See the formulas and numbers behind the examples | [Simulation and reproduction](docs/GALLERY.md) |
+
+<a id="files"></a>
+
+### What is in the repository
 
 | Location | Contents |
 |---|---|
@@ -338,4 +423,4 @@ If something gets in your way or you need another figure type, open an [issue](h
 
 Original code and workflow are available under the [MIT licence](LICENSE). See [credits](CREDITS.md) for third-party material.
 
-[Back to start](#start)
+[↑ Contents](#toc)

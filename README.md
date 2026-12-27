@@ -10,13 +10,32 @@
 
 [![三维曲面同步旋转，随后拖动时间轴，观察四列误差图与剖面的联动](docs/assets/gallery/wave-demo.gif)](https://azusa-dom.github.io/zoyaplot/#wave-live)
 
-这是用模拟数据做的一张论文图，160 mm 宽、六个面板。点动图可以[在浏览器里旋转曲面、拖动时间轴](https://azusa-dom.github.io/zoyaplot/#wave-live)，也可以直接从某个时相开始：[0%](https://azusa-dom.github.io/zoyaplot/#phase-0) · [20%](https://azusa-dom.github.io/zoyaplot/#phase-20) · [40%](https://azusa-dom.github.io/zoyaplot/#phase-40) · [60%](https://azusa-dom.github.io/zoyaplot/#phase-60) · [80%](https://azusa-dom.github.io/zoyaplot/#phase-80)
+这是用模拟数据做的一张论文图，160 mm 宽、六个面板。点动图可以[在浏览器里旋转曲面、拖动时间轴](https://azusa-dom.github.io/zoyaplot/#wave-live)，也可以直接从某个时相开始：[0%](https://azusa-dom.github.io/zoyaplot/#phase-0) · [20%](https://azusa-dom.github.io/zoyaplot/#phase-20) · [40%](https://azusa-dom.github.io/zoyaplot/#phase-40) · [60%](https://azusa-dom.github.io/zoyaplot/#phase-60) · [80%](https://azusa-dom.github.io/zoyaplot/#phase-80)。这张图的数据和代码见[样例 4](#ex-wave)。
 
-[三步出第一张图](#quickstart) · [让 AI 改你的图](#start) · [样例图表](#gallery) · [练习找错](#practice) · [完整协作步骤](#steps) · [签收清单](#signoff) · [常见问题](#faq)
+<a id="toc"></a>
 
-## 它替你盯住什么
+## 目录
+
+从上往下读是一条完整的路：先看它检查什么，自己画一张，再让 AI 帮你改，投稿前逐项核对。赶时间就直接跳到需要的那一行。
+
+| 部分 | 适合这样的你 | 直接跳到 |
+|---|---|---|
+| **[1　它替你盯住什么](#watch)** | 想先知道它有什么用 | [常见麻烦与对策](#troubles) · [核对脚本的真实输出](#output) |
+| **[2　自己画第一张图](#draw)** | 会运行 Python | [三步出图](#quickstart) · [换成你的数据](#own-data) |
+| **[3　让 AI 帮你改图](#with-ai)** | 手上有图或表要改 | [装进助手](#assistant) · [发出请求](#start) · [先看样张](#review) · [改稿对照](#compare) · [练习找错](#practice) |
+| **[4　从草图到签收](#workflow)** | 图要放进论文 | [16 步协作](#steps) · [签收清单](#signoff) |
+| **[5　图表样例](#gallery)** | 想找接近的图型照着改 | [影像与剖面](#ex-spatial) · [散点与误差](#ex-agreement) · [时间序列](#ex-temporal) · [三维曲面](#ex-wave) · [更多图型](#more) · [重做样例](#setup) |
+| **[6　查阅](#reference)** | 遇到问题，或想看细节 | [常见问题](#faq) · [详细文档](#docs) · [仓库结构](#files) |
+
+<a id="watch"></a>
+
+## 1　它替你盯住什么
 
 让 AI 出一张图只要几秒，确认它画对了却很费眼睛。zoyaplot 把能自动核对的部分交给脚本，把判断留给作者。
+
+<a id="troubles"></a>
+
+### 投稿前的常见麻烦
 
 | 投稿前常见的麻烦 | zoyaplot 怎么处理 |
 |---|---|
@@ -27,7 +46,11 @@
 | AI 改了几轮，面板或字段不见了 | 每轮另存一版，新旧两版同宽并排，合并前先说明会丢掉什么 |
 | 编辑来信要求改一个标签 | 一次导出可编辑的 SVG、PDF 和 PNG，表格保留 LaTeX 源码 |
 
-下面是核对脚本的真实输出。仓库里的这份示例故意写错了两处：四条记录的总数没变，但有一条分错了组；两张热图一张用百分数，一张用小数。
+<a id="output"></a>
+
+### 核对脚本的真实输出
+
+仓库里的这份示例故意写错了两处：四条记录的总数没变，但有一条分错了组；两张热图一张用百分数，一张用小数。
 
 ```text
 $ python -m zoyaplot.audit examples/audit/fail.json
@@ -38,9 +61,17 @@ Declared data only. Rendered figures and scientific validity require author revi
 
 如果你已经在用 [SciencePlots](https://github.com/garrettj403/SciencePlots) 之类的样式包，可以接着用。zoyaplot 负责版面尺寸、数值核对和改稿记录。
 
+[↑ 回到目录](#toc)　·　下一部分　[2　自己画第一张图](#draw)
+
+<a id="draw"></a>
+
+## 2　自己画第一张图
+
+这一部分只用 Python，不需要 AI 助手。
+
 <a id="quickstart"></a>
 
-## 三步出第一张图
+### 三步出第一张图
 
 需要 Python 3.10 或更高版本。暂时不想装软件，可以先看[五分钟图解](docs/FIRST_FIGURE_zh.md)。
 
@@ -74,7 +105,11 @@ python scripts/check.py examples/out/first_figure.svg examples/out/first_figure.
 
 每一行都是 `PASS` 就可以了。读取 PDF 字体需要 Poppler，macOS 上用 `brew install poppler` 安装；没装的话，把命令里的 PDF 去掉，先查 SVG。脚本检查的是图幅、字号、线宽、配色和字体嵌入，[检查范围](docs/CHECKS.md)里写了每一项的含义。
 
-**接下来，换成你自己的数据。** 新建 `my_figure.py`，复制下面的代码，改掉两组数字和坐标轴名称：
+<a id="own-data"></a>
+
+### 换成你自己的数据
+
+新建 `my_figure.py`，复制下面的代码，改掉两组数字和坐标轴名称：
 
 ```python
 from zoyaplot import Fig
@@ -89,11 +124,34 @@ fig.save("my_figure", out="out")             # 同时写出 SVG、PDF 和 PNG
 
 运行 `python my_figure.py`，结果在 `out/` 里。`ax` 就是普通的 Matplotlib 坐标轴，你熟悉的画法都能用。多面板、热图和流程图的写法见[更多图型](#more)。
 
+[↑ 回到目录](#toc)　·　下一部分　[3　让 AI 帮你改图](#with-ai)
+
+<a id="with-ai"></a>
+
+## 3　让 AI 帮你改图
+
+图和表都适用。从安装开始，到你能自己看出一处错误为止。
+
+<a id="assistant"></a>
+
+### 装进 Codex 或 Claude Code
+
+**Codex**　将仓库克隆到本地，打开根目录，让助手读取其中的 `AGENTS.md`。制图与制表技能都在仓库里。
+
+**Claude Code**　在 Claude Code 中依次运行以下命令，再发送下一节的请求。
+
+```text
+/plugin marketplace add azusa-dom/zoyaplot
+/plugin install zoyaplot@zoyaplot
+```
+
+安装 Python 包和安装助手技能是两个独立步骤。
+
 <a id="start"></a>
 
-## 用自己的材料开始
+### 用自己的材料开始
 
-在 Codex 里打开这个仓库，或按[安装步骤](#setup)在 Claude Code 中启用插件。把下面方括号里的内容换成你的材料，删掉不适用的行，再发给能访问这些文件的助手。也可以在[交互版](https://azusa-dom.github.io/zoyaplot/#request)填写路径、选择图或表，直接复制生成的请求。
+先按[上一节](#assistant)把 zoyaplot 装进助手。把下面方括号里的内容换成你的材料，删掉不适用的行，再发给能访问这些文件的助手。也可以在[交互版](https://azusa-dom.github.io/zoyaplot/#request)填写路径、选择图或表，直接复制生成的请求。
 
 ```text
 请用 zoyaplot 帮我修改 [这里填写图号、表号或名称]。
@@ -112,7 +170,7 @@ fig.save("my_figure", out="out")             # 同时写出 SVG、PDF 和 PNG
 
 <a id="review"></a>
 
-## 先看一版样张
+### 先看一版样张
 
 拿不准怎么排时，让助手用同一份数据试两种布局。例如，一版让同一方法的结果上下对齐，另一版把同一实验条件下的不同方法放在一起。看过实际大小的样张，再决定更方便比较的是哪一版。确认布局后还要核对填入数据的完整稿。
 
@@ -126,67 +184,9 @@ fig.save("my_figure", out="out")             # 同时写出 SVG、PDF 和 PNG
 
 收到这条回复后，助手另存修改稿，展示同宽对照，等待作者选版。发现面板或列可能重复时，先说明各自提供了哪些信息、合并会丢失什么，由作者决定是否保留。批注、选版和定稿意见记录在 `CHECK.md` 中。
 
-<a id="gallery"></a>
-
-## 图表样例
-
-四组图表都由模拟数据生成。页首的动图对应合订版第 4 组，原图宽 160 mm、高 117 mm。沿同一列从三维曲面读到误差图，再看虚线位置的剖面。右侧展示局部变化和不同平滑窗宽的频率响应。
-
-### 三维形变与角向平滑误差
-
-[![保留四个时相和六个面板的论文原图](docs/assets/gallery/wave.png)](docs/assets/gallery/wave.pdf)
-
-**跟着一个时相，从三维曲面读到表 4。** 打开[交互图](https://azusa-dom.github.io/zoyaplot/#wave-live)点“复位”，第二列就是 20% 时相。窗宽为 60° 时，面板 c 的均方根误差为 0.551 mm，论文原图按两位小数显示为 0.55 mm。把首列时相拖到 20%，同一个结果会移到第一列。每一列都比前一列晚 20 个百分点，走完一个周期后回到起点。
-
-沿误差图中的虚线拖动，面板 d 会切换到所选角度的完整时间曲线。改变窗宽，面板 f 会标出对应的增益曲线。网页与 [Python 原图](examples/gallery/wave.py) 使用同一套数学模拟，可以和[论文原图](https://azusa-dom.github.io/zoyaplot/#wave-paper)对照着看。
-
-[WebGL 渲染](docs/shell-renderer.js) · [交互计算](docs/shell-model.js) · [绘图代码](examples/gallery/wave.py) · [可编辑 SVG](docs/assets/gallery/wave.svg) · [剖面数据](docs/assets/gallery/profiles.csv) · [统计结果](docs/assets/gallery/wave.csv) · [表格源码](examples/gallery/wave.tex)
-
-**表 4 · 四个时相、三种窗宽的十一列对照表**
-
-[![按时相和窗宽列出网格误差、最大位移与谐波增益](docs/assets/gallery/table-4.png)](docs/assets/gallery/gallery-tables.pdf#page=4)
-
-### 影像面板、局部剖面与分组曲线
-
-左侧的图像和剖面共用取样位置，右侧按组对齐曲线。图像的物理比例、取样范围和色标可以在同一页核对。
-
-[![环形模拟模型、位移场、角度剖面和分组时间曲线](docs/assets/gallery/spatial.png)](docs/assets/gallery/spatial.pdf)
-
-**表 1 · 分组表头与多条件对照**
-
-[![按特征宽度分组，分别列出取样宽度和位置变化下的数值](docs/assets/gallery/table-1.png)](docs/assets/gallery/gallery-tables.pdf)
-
-[绘图脚本](examples/gallery/spatial.py) · [可编辑 SVG](docs/assets/gallery/spatial.svg) · [表格源码](examples/gallery/spatial.tex)
-
-### 配对散点图、误差分布与区间图
-
-每列对应一种方法，估计值和误差上下对齐。表中保留各分组和总体结果，便于查阅样本量、分位数和超出给定范围的计数。
-
-[![配对散点、误差分布和按目标范围分层的均值与标准差](docs/assets/gallery/agreement.png)](docs/assets/gallery/agreement.pdf)
-
-**表 2 · 分层结果、总体结果与分母**
-
-[![分组和总体误差的九列表格](docs/assets/gallery/table-2.png)](docs/assets/gallery/gallery-tables.pdf#page=2)
-
-[绘图脚本](examples/gallery/agreement.py) · [可编辑 SVG](docs/assets/gallery/agreement.svg) · [表格源码](examples/gallery/agreement.tex)
-
-### 时间序列、误差热图与参数比较
-
-每列的曲线与热图沿时间轴对齐。不同条件下的热图共用色标，三个汇总指标各自保留纵轴和单位。
-
-[![时间序列、逐次试验误差热图和多参数性能曲线](docs/assets/gallery/temporal.png)](docs/assets/gallery/temporal.pdf)
-
-**表 3 · 重复试验的均值、标准差与四分位数**
-
-[![分噪声水平报告波形和峰值误差的八列表格](docs/assets/gallery/table-3.png)](docs/assets/gallery/gallery-tables.pdf#page=3)
-
-[绘图脚本](examples/gallery/temporal.py) · [可编辑 SVG](docs/assets/gallery/temporal.svg) · [表格源码](examples/gallery/temporal.tex)
-
-[四组图表合订 PDF](docs/assets/gallery/plates.pdf) · [可独立编译的 LaTeX 表格](docs/assets/gallery/gallery-tables.tex) · [更多图型](#more)
-
 <a id="compare"></a>
 
-## 看一次同宽改稿
+### 看一次同宽改稿
 
 作者的批注是“把同一时相的曲面、误差图和剖面上下对齐，我想沿着一列读到底。” 试着在两张图里找 20% 时相。初稿要从左上跳到右侧的 d 面板。改稿把误差图移到 c，沿第二列就能找到对应的剖面。
 
@@ -198,7 +198,7 @@ fig.save("my_figure", out="out")             # 同时写出 SVG、PDF 和 PNG
 
 <a id="practice"></a>
 
-## 用模拟数据练习找错
+### 用模拟数据练习找错
 
 这张练习图故意把一条记录分错了组。先按右表逐行计数，再指出需要纠正的记录编号。每行只算一次，三个类别都要显示。
 
@@ -216,9 +216,17 @@ fig.save("my_figure", out="out")             # 同时写出 SVG、PDF 和 PNG
 
 ![重新分组后的计数图](docs/assets/examples/coauthor_counts_660.png)
 
+[↑ 回到目录](#toc)　·　下一部分　[4　从草图到签收](#workflow)
+
+<a id="workflow"></a>
+
+## 4　从草图到签收
+
+第 3 部分适合改一两处。图要放进论文时，按下面的步骤从头走一遍，最后逐项签收。
+
 <a id="steps"></a>
 
-## 完整协作步骤
+### 完整协作步骤
 
 每个项目先做一次样式确认。做图用 [zoyaplot-figure](skills/zoyaplot-figure/SKILL.md)，排表或压缩版面用 [compact-paper](skills/compact-paper/SKILL.md)。图表可以共用审核记录。只做表格时，用表头、分组和样例行代替面板草图。
 
@@ -246,7 +254,7 @@ fig.save("my_figure", out="out")             # 同时写出 SVG、PDF 和 PNG
 
 <a id="signoff"></a>
 
-## 审图与签收清单
+### 审图与签收清单
 
 把清单复制到项目的 `CHECK.md`，每个版本单独记录。未执行的检查请写明原因，定稿决定由作者填写。
 
@@ -263,7 +271,75 @@ fig.save("my_figure", out="out")             # 同时写出 SVG、PDF 和 PNG
 作者 [姓名]    日期 [日期]    决定 [待审核 / 需修改 / 批准此版本]
 ```
 
-[返回协作请求](#start) · [查看图表样例](#gallery) · [回到改稿对照](#compare)
+[↑ 回到目录](#toc)　·　下一部分　[5　图表样例](#gallery)
+
+<a id="gallery"></a>
+
+## 5　图表样例
+
+四组图表都由模拟数据生成，编号和合订 PDF 一致。
+
+[四组图表合订 PDF](docs/assets/gallery/plates.pdf) · [可独立编译的 LaTeX 表格](docs/assets/gallery/gallery-tables.tex)
+
+<a id="ex-spatial"></a>
+
+### 样例 1　影像面板、局部剖面与分组曲线
+
+左侧的图像和剖面共用取样位置，右侧按组对齐曲线。图像的物理比例、取样范围和色标可以在同一页核对。
+
+[![环形模拟模型、位移场、角度剖面和分组时间曲线](docs/assets/gallery/spatial.png)](docs/assets/gallery/spatial.pdf)
+
+**表 1 · 分组表头与多条件对照**
+
+[![按特征宽度分组，分别列出取样宽度和位置变化下的数值](docs/assets/gallery/table-1.png)](docs/assets/gallery/gallery-tables.pdf)
+
+[绘图脚本](examples/gallery/spatial.py) · [可编辑 SVG](docs/assets/gallery/spatial.svg) · [表格源码](examples/gallery/spatial.tex)
+
+<a id="ex-agreement"></a>
+
+### 样例 2　配对散点图、误差分布与区间图
+
+每列对应一种方法，估计值和误差上下对齐。表中保留各分组和总体结果，便于查阅样本量、分位数和超出给定范围的计数。
+
+[![配对散点、误差分布和按目标范围分层的均值与标准差](docs/assets/gallery/agreement.png)](docs/assets/gallery/agreement.pdf)
+
+**表 2 · 分层结果、总体结果与分母**
+
+[![分组和总体误差的九列表格](docs/assets/gallery/table-2.png)](docs/assets/gallery/gallery-tables.pdf#page=2)
+
+[绘图脚本](examples/gallery/agreement.py) · [可编辑 SVG](docs/assets/gallery/agreement.svg) · [表格源码](examples/gallery/agreement.tex)
+
+<a id="ex-temporal"></a>
+
+### 样例 3　时间序列、误差热图与参数比较
+
+每列的曲线与热图沿时间轴对齐。不同条件下的热图共用色标，三个汇总指标各自保留纵轴和单位。
+
+[![时间序列、逐次试验误差热图和多参数性能曲线](docs/assets/gallery/temporal.png)](docs/assets/gallery/temporal.pdf)
+
+**表 3 · 重复试验的均值、标准差与四分位数**
+
+[![分噪声水平报告波形和峰值误差的八列表格](docs/assets/gallery/table-3.png)](docs/assets/gallery/gallery-tables.pdf#page=3)
+
+[绘图脚本](examples/gallery/temporal.py) · [可编辑 SVG](docs/assets/gallery/temporal.svg) · [表格源码](examples/gallery/temporal.tex)
+
+<a id="ex-wave"></a>
+
+### 样例 4　三维形变与角向平滑误差
+
+页首的动图就是这一张，宽 160 mm、高 117 mm。沿同一列从三维曲面读到误差图，再看虚线位置的剖面。右侧展示局部变化和不同平滑窗宽的频率响应。
+
+[![保留四个时相和六个面板的论文原图](docs/assets/gallery/wave.png)](docs/assets/gallery/wave.pdf)
+
+**跟着一个时相，从三维曲面读到表 4。** 打开[交互图](https://azusa-dom.github.io/zoyaplot/#wave-live)点“复位”，第二列就是 20% 时相。窗宽为 60° 时，面板 c 的均方根误差为 0.551 mm，论文原图按两位小数显示为 0.55 mm。把首列时相拖到 20%，同一个结果会移到第一列。每一列都比前一列晚 20 个百分点，走完一个周期后回到起点。
+
+沿误差图中的虚线拖动，面板 d 会切换到所选角度的完整时间曲线。改变窗宽，面板 f 会标出对应的增益曲线。网页与 [Python 原图](examples/gallery/wave.py) 使用同一套数学模拟，可以和[论文原图](https://azusa-dom.github.io/zoyaplot/#wave-paper)对照着看。
+
+[WebGL 渲染](docs/shell-renderer.js) · [交互计算](docs/shell-model.js) · [绘图代码](examples/gallery/wave.py) · [可编辑 SVG](docs/assets/gallery/wave.svg) · [剖面数据](docs/assets/gallery/profiles.csv) · [统计结果](docs/assets/gallery/wave.csv) · [表格源码](examples/gallery/wave.tex)
+
+**表 4 · 四个时相、三种窗宽的十一列对照表**
+
+[![按时相和窗宽列出网格误差、最大位移与谐波增益](docs/assets/gallery/table-4.png)](docs/assets/gallery/gallery-tables.pdf#page=4)
 
 <a id="more"></a>
 
@@ -277,32 +353,25 @@ fig.save("my_figure", out="out")             # 同时写出 SVG、PDF 和 PNG
 
 <a id="setup"></a>
 
-## 安装与复现
+### 在本地重做全部样例
 
-**在 Codex 或 Claude Code 中使用**
-
-**Codex**　将仓库克隆到本地，打开根目录，让助手读取其中的 `AGENTS.md`。制图与制表技能都在仓库里。
-
-**Claude Code**　在 Claude Code 中依次运行以下命令，再使用上面的协作请求。
-
-```text
-/plugin marketplace add azusa-dom/zoyaplot
-/plugin install zoyaplot@zoyaplot
-```
-
-**在本地重做全部样例**　先完成[三步出第一张图](#quickstart)的安装，再运行：
+先完成[三步出第一张图](#quickstart)的安装，再运行：
 
 ```bash
 python -m examples.gallery
 ```
 
-图表和数据保存在 `examples/out/gallery/`。再次运行时用 `--out` 指定新目录。加 `--tables` 可编译表格和图表合订 PDF，需安装 Tectonic 和 Poppler。安装 Python 包和安装助手技能是两个独立步骤。
+图表和数据保存在 `examples/out/gallery/`。再次运行时用 `--out` 指定新目录。加 `--tables` 可编译表格和图表合订 PDF，需安装 Tectonic 和 Poppler。
 
-[技能安装](docs/COMPACT_PAPER.md) · [模拟数据与复现说明](docs/GALLERY.md) · [核对计数与色标](docs/scientific-audit.md) · [SVG 和 PDF 检查](docs/CHECKS.md) · [常见问题](docs/COAUTHOR_zh.md#troubleshoot)
+[↑ 回到目录](#toc)　·　下一部分　[6　查阅](#reference)
+
+<a id="reference"></a>
+
+## 6　查阅
 
 <a id="faq"></a>
 
-## 常见问题
+### 常见问题
 
 **终端里出现 `findfont: Failed to find font weight ... Noto Sans SC`。**
 图里只有英文时可以忽略。要在图中排中文，请安装带有常规和粗体两种字重文件的思源黑体或 Noto Sans SC。
@@ -319,7 +388,27 @@ python -m examples.gallery
 **我只想让 AI 快速出一版草稿。**
 直接告诉它“快速出一版”。它会从最接近的样例改起，标明这是草稿，并列出跳过了哪些确认步骤。
 
-## 仓库里有什么
+<a id="docs"></a>
+
+### 详细文档
+
+| 你想… | 看这里 |
+|---|---|
+| 不装软件，先看懂一次改图 | [五分钟图解](docs/FIRST_FIGURE_zh.md) |
+| 亲手改对一张故意画错的图 | [全流程练习](docs/PRACTICE_zh.md) |
+| 了解每一步怎么批注、怎么签收 | [作者操作手册](docs/GUIDE_zh.md) |
+| 照着做一张统计图或框架图 | [操作参考](docs/COAUTHOR_zh.md) |
+| 安装技能，做表格和紧凑版面 | [技能安装](docs/COMPACT_PAPER.md) |
+| 切换样式，查命令 | [安装与工具参考](docs/TOOLS_zh.md) |
+| 画有箭头的框架图 | [Graphviz 示意图](docs/GRAPHVIZ.md) |
+| 核对计数与色标 | [图中数据核对](docs/scientific-audit.md) |
+| 看懂 SVG 和 PDF 的检查结果 | [自动检查](docs/CHECKS.md) |
+| 查样例用的公式和数值 | [模拟数据与复现说明](docs/GALLERY.md) |
+| 解决安装和导出的报错 | [操作参考里的常见问题](docs/COAUTHOR_zh.md#troubleshoot) |
+
+<a id="files"></a>
+
+### 仓库里有什么
 
 | 位置 | 内容 |
 |---|---|
@@ -335,4 +424,4 @@ python -m examples.gallery
 
 原创代码和工作流采用 [MIT 许可](LICENSE)。第三方素材的来源与使用范围见 [CREDITS](CREDITS.md)。
 
-[回到顶部](#zoyaplot)
+[↑ 回到目录](#toc)
