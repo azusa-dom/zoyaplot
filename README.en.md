@@ -1,30 +1,93 @@
 # zoyaplot
 
-[**Open the interactive homepage to rotate and scrub through time**](https://azusa-dom.github.io/zoyaplot/) · [English guide](#start) · [中文](README.md)
+[![tests](https://github.com/azusa-dom/zoyaplot/actions/workflows/tests.yml/badge.svg)](https://github.com/azusa-dom/zoyaplot/actions/workflows/tests.yml)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-0F4D92.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-5B6673.svg)](LICENSE)
 
-**A workflow for preparing and reviewing scientific figures and tables with an AI assistant.**
+[中文](README.md) · English · [**Interactive homepage**](https://azusa-dom.github.io/zoyaplot/)
 
-The author decides what the evidence supports, which comparisons belong together and how the results should look. The assistant prepares drafts from the manuscript, data and sketches, then revises them in response to the author's comments. **The author reviews both content and style in the rendered output and signs off on a specific version.**
-
-[Start a request](#start) · [Sample review](#review) · [Examples](#gallery) · [Setup](#setup)
-
-[Compare revisions](#compare) · [Find a data error](#practice) · [Full workflow](#steps) · [Review checklist](#signoff)
-
-### [Rotate the 3D mesh and scrub through a cycle](https://azusa-dom.github.io/zoyaplot/#wave-live)
-
-The animation below is a recording using simulated data. Select the preview or a starting phase to drag the time slider on the homepage and compare the surfaces, error maps and profiles.
-
-**Choose a starting phase**　[0%](https://azusa-dom.github.io/zoyaplot/#phase-0) · [20%](https://azusa-dom.github.io/zoyaplot/#phase-20) · [40%](https://azusa-dom.github.io/zoyaplot/#phase-40) · [60%](https://azusa-dom.github.io/zoyaplot/#phase-60) · [80%](https://azusa-dom.github.io/zoyaplot/#phase-80)
+**Make paper figures and tables with an AI assistant. Lay them out in millimetres, check every group against the source table, and approve each version yourself.**
 
 [![Interactive preview showing the four simulated surfaces rotating, followed by a time sweep through their error maps and profiles](docs/assets/gallery/wave-demo.gif)](https://azusa-dom.github.io/zoyaplot/#wave-live)
 
-[Open interactive view](https://azusa-dom.github.io/zoyaplot/#wave-live) · [Paper layout](https://azusa-dom.github.io/zoyaplot/#wave-paper) · [Original PDF](docs/assets/gallery/wave.pdf) · [Data and source files](#gallery)
+This is a six-panel paper figure, 160 mm wide, made from simulated data. Select it to [rotate the surfaces and scrub through time in your browser](https://azusa-dom.github.io/zoyaplot/#wave-live), or start from a phase: [0%](https://azusa-dom.github.io/zoyaplot/#phase-0) · [20%](https://azusa-dom.github.io/zoyaplot/#phase-20) · [40%](https://azusa-dom.github.io/zoyaplot/#phase-40) · [60%](https://azusa-dom.github.io/zoyaplot/#phase-60) · [80%](https://azusa-dom.github.io/zoyaplot/#phase-80)
 
-**Explore the time course and reproduce a table entry**
+[Your first figure in three steps](#quickstart) · [Ask an AI to revise yours](#start) · [Examples](#gallery) · [Find a data error](#practice) · [Full workflow](#steps) · [Review checklist](#signoff) · [FAQ](#faq)
 
-Choose **复位** (reset) to restore the paper view parameters. At 20% phase and a 60° window, panel c gives 0.551 mm RMS error. The paper rounds this to 0.55 mm. Move the slider for the first column to 20% to follow the same sample from the second column to the first. Each following column is 20 percentage points later in the cycle.
+## What it watches for you
 
-Drag along the dashed line in an error map to change the sampling angle. Panel d then shows the full time course at that location. Changing the window adjusts the averaging and highlights the corresponding gain curve in f. The browser and the [Python figure](examples/gallery/wave.py) use the same mathematical simulation.
+An AI assistant can draw a figure in seconds. Making sure the figure is right takes much longer. zoyaplot gives the checkable parts to scripts and leaves the judgement to the author.
+
+| Common trouble before submission | What zoyaplot does |
+|---|---|
+| Text becomes unreadable once the figure is scaled to the page | The canvas is in millimetres. A 160 mm layout exports at 160 mm, and 7 pt text prints at 7 pt |
+| One record is in the wrong group, but the total still adds up | Compares each plotted count with the source table and names the panel and group that differ |
+| Two heatmaps meant for comparison use different scales | Compares units, limits, colour map and normalisation, and fails on a mismatch |
+| Font sizes, line widths or fonts break the rules | Reads the actual values from the exported SVG and PDF and reports PASS or FAIL for each |
+| A panel or column disappears after a few AI revisions | Saves each round separately, shows old and new at the same width, and says what a merge would lose |
+| The editor asks for one label to change | Exports editable SVG, PDF and PNG together, and keeps tables as LaTeX source |
+
+Below is real output from the checker. The bundled example has two planted mistakes. One of four records is in the wrong group although the total is unchanged, and one heatmap uses percent while the other uses fractions.
+
+```text
+$ python -m zoyaplot.audit examples/audit/fail.json
+FAIL         counts a: combined: source=0, plotted=1; segmental: source=1, plotted=0
+FAIL         heatmaps strain: unit: b=%, c=fraction; vmin: b=-20, c=-0.2; vmax: b=10, c=0.1
+Declared data only. Rendered figures and scientific validity require author review.
+```
+
+If you already use a style package such as [SciencePlots](https://github.com/garrettj403/SciencePlots), keep it. zoyaplot takes care of layout size, data checks and the revision record.
+
+<a id="quickstart"></a>
+
+## Your first figure in three steps
+
+You need Python 3.10 or later. To see the process before installing anything, read the [five-minute picture guide](docs/FIRST_FIGURE_en.md).
+
+**Step 1. Install**
+
+```bash
+git clone https://github.com/azusa-dom/zoyaplot.git
+cd zoyaplot
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+```
+
+On Windows, replace the fourth line with `.venv\Scripts\activate`.
+
+**Step 2. Draw the example**
+
+```bash
+python examples/first_figure.py
+```
+
+The terminal prints `first_figure 160 x 52 mm, 16 texts, 0 issues`. The figure is 160 × 52 mm, and none of its 16 pieces of text is too small, overlapping or off the canvas. Open `examples/out/first_figure.png` to see it:
+
+![Line plot of a signal over time with the peak labelled beside the curve](docs/assets/examples/first_figure.png)
+
+**Step 3. Check the exported files**
+
+```bash
+python scripts/check.py examples/out/first_figure.svg examples/out/first_figure.pdf --panel-labels a
+```
+
+You are done when every line says `PASS`. Reading PDF fonts needs Poppler (`brew install poppler` on macOS). Without it, leave the PDF out and check the SVG alone. The script checks figure size, font sizes, line widths, colours and font embedding. [CHECKS.md](docs/CHECKS.md) (in Chinese) explains each item.
+
+**Now use your own data.** Create `my_figure.py`, paste in the code below, and change the two lists and the axis labels:
+
+```python
+from zoyaplot import Fig
+
+fig = Fig()                                  # 160 mm wide by default; or Fig(90, 60)
+fig.head(4.1, "a", "My first result")        # panel letter and title
+ax = fig.content_ax()                        # one set of axes inside the margins
+ax.plot([0, 1, 2, 3], [1.2, 1.9, 3.1, 2.8], marker="o")
+ax.set(xlabel="Time (s)", ylabel="Signal (a.u.)")
+fig.save("my_figure", out="out")             # writes SVG, PDF and PNG
+```
+
+Run `python my_figure.py` and look in `out/`. `ax` is an ordinary Matplotlib axes, so everything you already know still works. For multi-panel figures, heatmaps and diagrams, see [more layouts](#more).
 
 <a id="start"></a>
 
@@ -75,6 +138,10 @@ All four studies use simulated data. The interactive example uses the same field
 Follow one column from the shell to the signed error map and the profile along the dashed line. The right column shows changes over time and the effect of averaging on individual harmonics. The shell is a mathematical model.
 
 [![Compact six-panel paper figure at phases 0%, 20%, 40% and 60%](docs/assets/gallery/wave.png)](docs/assets/gallery/wave.pdf)
+
+**Follow one phase from the 3D surface to Table 4.** Open the [interactive view](https://azusa-dom.github.io/zoyaplot/#wave-live) and choose **复位** (reset). At 20% phase and a 60° window, panel c gives 0.551 mm RMS error, which the paper rounds to 0.55 mm. Move the slider for the first column to 20% and the same sample moves from the second column to the first. Each following column is 20 percentage points later in the cycle.
+
+Drag along the dashed line in an error map to change the sampling angle. Panel d then shows the full time course at that location. Changing the window adjusts the averaging and highlights the corresponding gain curve in f. The browser and the [Python figure](examples/gallery/wave.py) use the same mathematical simulation, so you can compare them with the [paper layout](https://azusa-dom.github.io/zoyaplot/#wave-paper).
 
 [WebGL renderer](docs/shell-renderer.js) · [Interactive model](docs/shell-model.js) · [Python](examples/gallery/wave.py) · [Editable SVG](docs/assets/gallery/wave.svg) · [Profile data](docs/assets/gallery/profiles.csv) · [Summary data](docs/assets/gallery/wave.csv) · [Table source](examples/gallery/wave.tex)
 
@@ -226,20 +293,48 @@ Author [name]    Date [date]    Decision [pending / revise / approve this versio
 /plugin install zoyaplot@zoyaplot
 ```
 
-Use Python 3.10 or later. Run these commands on macOS or Linux. If you already have the repository open, start with the virtual environment.
+**Rebuild every example locally**  Install as in [your first figure](#quickstart), then run:
 
 ```bash
-git clone https://github.com/azusa-dom/zoyaplot.git
-cd zoyaplot
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install .
 python -m examples.gallery
 ```
 
 Open `examples/out/gallery/` for plots, data and table sources. Choose a new output folder with `--out` when repeating the run. Add `--tables` to compile tables and the paired PDF with Tectonic and Poppler. Install the assistant skills separately from the Python package.
 
 [Skill setup](docs/COMPACT_PAPER.md) · [Simulation and reproduction](docs/GALLERY.md) · [Data checks](docs/TOOLS_en.md#check-the-data) · [Artwork checks](docs/TOOLS_en.md#check-the-artwork)
+
+<a id="faq"></a>
+
+## FAQ
+
+**The terminal prints `findfont: Failed to find font weight ... Noto Sans SC`.**
+You can ignore it when the figure is in English. To set Chinese text, install Noto Sans SC or Source Han Sans with separate regular and bold font files.
+
+**The text is still too small for me.**
+Put `ZOYAPLOT_PROFILE=zoya-screen` in front of the command, for example `ZOYAPLOT_PROFILE=zoya-screen python examples/first_figure.py`. The same figure comes out with larger text for screens and slides. Add `--profile zoya-screen` when you run the checker.
+
+**My journal wants a 90 mm column.**
+Write `Fig(90, 60)`. The two numbers are width and height in millimetres.
+
+**The checker reports `NOT_CHECKED`.**
+The script could not read that part of the file, so look at it yourself and note the result in `CHECK.md`.
+
+**I only want a quick draft from the assistant.**
+Ask for "a quick draft". It starts from the closest example, labels the result a draft and lists the review steps it skipped.
+
+## What is in the repository
+
+| Location | Contents |
+|---|---|
+| [`zoyaplot/`](zoyaplot) | Python package: millimetre canvas, diagram parts, count and colour-scale checks |
+| [`skills/`](skills) | Figure and table skills for Codex and Claude Code |
+| [`examples/`](examples) · [`recipes/`](recipes) | Plotting scripts you can refill with your own data |
+| [`scripts/check.py`](scripts/check.py) | SVG and PDF checker |
+| [`profiles/`](profiles) · [`tokens/`](tokens) | Font size, line width and colour settings |
+| [`dist/`](dist) | Matplotlib style files, draw.io library, palettes |
+| [`docs/`](docs) | Tutorials, exercises and the source of the interactive homepage |
+
+If something gets in your way or you need another figure type, open an [issue](https://github.com/azusa-dom/zoyaplot/issues). A sketch or a picture helps.
 
 Original code and workflow are available under the [MIT licence](LICENSE). See [credits](CREDITS.md) for third-party material.
 

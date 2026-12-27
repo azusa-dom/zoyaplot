@@ -55,6 +55,16 @@ class CanvasTests(unittest.TestCase):
         self.F.head(4, 'a', 'Title', right='note')
         self.assertEqual(self.F.check(), [])
 
+    def test_check_ignores_ticks_beyond_the_axis_limits(self):
+        fig = Fig(th=Theme(load_tokens("v107")).apply())
+        ax = fig.content_ax()
+        ax.plot([0, 1, 2, 3], [1.2, 1.9, 3.1, 2.8])
+        fig.f.canvas.draw()
+        self.assertIn(-0.5, ax.get_xticks())
+        self.assertEqual(fig.check(), [])
+        ax.set_xlabel("x", labelpad=60)
+        self.assertEqual([x.split(":")[0] for x in fig.check()], ["outside"])
+
     def test_check_reports_small_outside_and_overlapping_text(self):
         self.F.t(50, 20, 'tiny', 3)
         self.F.t(99, 30, 'runs off the right edge')

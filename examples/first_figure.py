@@ -19,6 +19,7 @@ def draw():
     ax.set(xlabel="Time (s)",ylabel="Signal (a.u.)",xticks=range(5),ylim=(-.5,5.55))
     if wide:
         ax.set_yticks([0,1,2,3,4,5])
+        ax.yaxis.labelpad=3.5
         ax.text(2.145,4.94,"Peak: 5 a.u.",fontsize=min(th.FS, 9.15),weight="bold",color=th.NAVY,va="center")
     return fig
 

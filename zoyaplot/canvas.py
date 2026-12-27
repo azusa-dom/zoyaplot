@@ -130,7 +130,12 @@ class Fig:
         self.f.canvas.draw()
         r, mm, T = self.f.canvas.get_renderer(), 25.4 / self.f.dpi, []
         for a in self.f.axes:
-            lab = [a.xaxis.label, a.yaxis.label] + a.get_xticklabels() + a.get_yticklabels() if a.axison else []
+            lab = []
+            for axis in (a.xaxis, a.yaxis) if a.axison else ():
+                lo, hi = sorted(axis.get_view_interval())
+                slack = 1e-9 * (hi - lo)
+                lab.append(axis.label)   # Matplotlib keeps, but does not draw, ticks beyond the limits
+                lab += [q for k in axis.get_major_ticks() if lo - slack <= k.get_loc() <= hi + slack for q in (k.label1, k.label2)]
             for q in list(a.texts) + lab:
                 if q.get_text().strip() and q.get_visible():
                     b = q.get_window_extent(r)

@@ -16,7 +16,7 @@ python examples/first_figure.py
 python scripts/check.py examples/out/first_figure.svg --panel-labels a
 ```
 
-![Readable first figure with the peak labelled directly.](assets/examples/first_figure_v107.png)
+![Readable first figure with the peak labelled directly.](assets/examples/first_figure.png)
 
 The [script](../examples/first_figure.py) produces a 160 × 52 mm synthetic signal with editable labels, plus SVG and PDF. Explicitly select `ZOYAPLOT_PROFILE=none` to keep the existing compact 90 × 48 mm layout.
 

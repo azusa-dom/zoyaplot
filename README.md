@@ -1,30 +1,93 @@
 # zoyaplot
 
-[**打开交互主页，旋转曲面、拖动时间轴**](https://azusa-dom.github.io/zoyaplot/) · [中文教程](#start) · [English](README.en.md)
+[![tests](https://github.com/azusa-dom/zoyaplot/actions/workflows/tests.yml/badge.svg)](https://github.com/azusa-dom/zoyaplot/actions/workflows/tests.yml)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-0F4D92.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-5B6673.svg)](LICENSE)
 
-**和 AI 一起制作、审阅和修改论文图表**
+中文 · [English](README.en.md) · [**交互主页**](https://azusa-dom.github.io/zoyaplot/)
 
-作者决定图表要表达什么、哪些数据可以比较，以及最终采用哪种版式。AI 根据原文、数据和草图制作样稿，按批注修改，保留每一版的源文件。**内容和风格都需要作者看过实际图表后确认。**
-
-[填写协作请求](#start) · [改稿对话](#review) · [样例图表](#gallery) · [安装与复现](#setup)
-
-[看一次同宽改稿](#compare) · [用模拟数据练习找错](#practice) · [完整协作步骤](#steps) · [审图与签收清单](#signoff)
-
-### [转动三维曲面，沿时间轴看误差变化](https://azusa-dom.github.io/zoyaplot/#wave-live)
-
-下面是模拟数据的操作录像。GitHub 只播放预览。点击动图或选择一个起始时相，就能在主页直接拖动时间轴，比较曲面、误差和剖面。
-
-**选择起始时相**　[0%](https://azusa-dom.github.io/zoyaplot/#phase-0) · [20%](https://azusa-dom.github.io/zoyaplot/#phase-20) · [40%](https://azusa-dom.github.io/zoyaplot/#phase-40) · [60%](https://azusa-dom.github.io/zoyaplot/#phase-60) · [80%](https://azusa-dom.github.io/zoyaplot/#phase-80)
+**和 AI 一起做论文图表。尺寸按毫米排，数字逐组对回源表，每一版都由你看过再定稿。**
 
 [![三维曲面同步旋转，随后拖动时间轴，观察四列误差图与剖面的联动](docs/assets/gallery/wave-demo.gif)](https://azusa-dom.github.io/zoyaplot/#wave-live)
 
-[打开交互图](https://azusa-dom.github.io/zoyaplot/#wave-live) · [查看论文原图](https://azusa-dom.github.io/zoyaplot/#wave-paper) · [下载主图 PDF](docs/assets/gallery/wave.pdf) · [配表与源文件](#gallery)
+这是用模拟数据做的一张论文图，160 mm 宽、六个面板。点动图可以[在浏览器里旋转曲面、拖动时间轴](https://azusa-dom.github.io/zoyaplot/#wave-live)，也可以直接从某个时相开始：[0%](https://azusa-dom.github.io/zoyaplot/#phase-0) · [20%](https://azusa-dom.github.io/zoyaplot/#phase-20) · [40%](https://azusa-dom.github.io/zoyaplot/#phase-40) · [60%](https://azusa-dom.github.io/zoyaplot/#phase-60) · [80%](https://azusa-dom.github.io/zoyaplot/#phase-80)
 
-**跟着一个时相，从三维曲面读到表 4**
+[三步出第一张图](#quickstart) · [让 AI 改你的图](#start) · [样例图表](#gallery) · [练习找错](#practice) · [完整协作步骤](#steps) · [签收清单](#signoff) · [常见问题](#faq)
 
-点“复位”，第二列就是 20% 时相。窗宽为 60° 时，面板 c 的均方根误差为 0.551 mm，论文原图按两位小数显示为 0.55 mm。把首列时相拖到 20%，同一个结果会移到第一列。每一列都比前一列晚 20 个百分点，走完一个周期后回到起点。
+## 它替你盯住什么
 
-沿误差图中的虚线拖动，面板 d 会切换到所选角度的完整时间曲线。改变窗宽，面板 f 会标出对应的增益曲线。网页与 [Python 原图](examples/gallery/wave.py) 使用同一套数学模拟。
+让 AI 出一张图只要几秒，确认它画对了却很费眼睛。zoyaplot 把能自动核对的部分交给脚本，把判断留给作者。
+
+| 投稿前常见的麻烦 | zoyaplot 怎么处理 |
+|---|---|
+| 图缩进版面后，字小得看不清 | 画布直接用毫米。按 160 mm 排的图，导出就是 160 mm，图里的 7 pt 印出来就是 7 pt |
+| 有一条记录分错了组，总数却对得上 | 逐组比较图中计数和源表，写明是哪个面板、哪一组错了 |
+| 两张要对比的热图用了不同色标 | 比较单位、上下限、色图和归一化方式，不一致就报错 |
+| 字号、线宽、字体不合要求 | 从导出的 SVG 和 PDF 里读出实际数值，逐项给出 PASS 或 FAIL |
+| AI 改了几轮，面板或字段不见了 | 每轮另存一版，新旧两版同宽并排，合并前先说明会丢掉什么 |
+| 编辑来信要求改一个标签 | 一次导出可编辑的 SVG、PDF 和 PNG，表格保留 LaTeX 源码 |
+
+下面是核对脚本的真实输出。仓库里的这份示例故意写错了两处：四条记录的总数没变，但有一条分错了组；两张热图一张用百分数，一张用小数。
+
+```text
+$ python -m zoyaplot.audit examples/audit/fail.json
+FAIL         counts a: combined: source=0, plotted=1; segmental: source=1, plotted=0
+FAIL         heatmaps strain: unit: b=%, c=fraction; vmin: b=-20, c=-0.2; vmax: b=10, c=0.1
+Declared data only. Rendered figures and scientific validity require author review.
+```
+
+如果你已经在用 [SciencePlots](https://github.com/garrettj403/SciencePlots) 之类的样式包，可以接着用。zoyaplot 负责版面尺寸、数值核对和改稿记录。
+
+<a id="quickstart"></a>
+
+## 三步出第一张图
+
+需要 Python 3.10 或更高版本。暂时不想装软件，可以先看[五分钟图解](docs/FIRST_FIGURE_zh.md)。
+
+**第 1 步　安装**
+
+```bash
+git clone https://github.com/azusa-dom/zoyaplot.git
+cd zoyaplot
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+```
+
+Windows 用户把第四行换成 `.venv\Scripts\activate`。
+
+**第 2 步　画一张示例图**
+
+```bash
+python examples/first_figure.py
+```
+
+终端会显示 `first_figure 160 x 52 mm, 16 texts, 0 issues`，意思是图幅 160 × 52 mm，检查了 16 处文字，没有发现过小、重叠或出界。打开 `examples/out/first_figure.png`，你会看到：
+
+![横轴为时间、纵轴为信号的折线图，峰值直接标在曲线旁](docs/assets/examples/first_figure.png)
+
+**第 3 步　检查导出的文件**
+
+```bash
+python scripts/check.py examples/out/first_figure.svg examples/out/first_figure.pdf --panel-labels a
+```
+
+每一行都是 `PASS` 就可以了。读取 PDF 字体需要 Poppler，macOS 上用 `brew install poppler` 安装；没装的话，把命令里的 PDF 去掉，先查 SVG。脚本检查的是图幅、字号、线宽、配色和字体嵌入，[检查范围](docs/CHECKS.md)里写了每一项的含义。
+
+**接下来，换成你自己的数据。** 新建 `my_figure.py`，复制下面的代码，改掉两组数字和坐标轴名称：
+
+```python
+from zoyaplot import Fig
+
+fig = Fig()                                  # 默认宽 160 mm，也可以写 Fig(90, 60)
+fig.head(4.1, "a", "My first result")        # 面板字母和标题
+ax = fig.content_ax()                        # 按边距放好一个坐标轴
+ax.plot([0, 1, 2, 3], [1.2, 1.9, 3.1, 2.8], marker="o")
+ax.set(xlabel="Time (s)", ylabel="Signal (a.u.)")
+fig.save("my_figure", out="out")             # 同时写出 SVG、PDF 和 PNG
+```
+
+运行 `python my_figure.py`，结果在 `out/` 里。`ax` 就是普通的 Matplotlib 坐标轴，你熟悉的画法都能用。多面板、热图和流程图的写法见[更多图型](#more)。
 
 <a id="start"></a>
 
@@ -45,7 +108,7 @@
 每轮另存修改稿，和原稿同宽展示，等我回复后再继续。由我确认最终版本。
 ```
 
-新做图表时，把“修改”换成“制作”，用手绘草图代替原稿。文件已经附在对话里时，直接写附件名。首次使用可以先在本页[练习核对数据](#practice)，无需安装 Python。
+新做图表时，把“修改”换成“制作”，用手绘草图代替原稿。文件已经附在对话里时，直接写附件名。想先练练手，可以在本页[练习核对数据](#practice)，无需安装 Python。
 
 <a id="review"></a>
 
@@ -67,11 +130,15 @@
 
 ## 图表样例
 
-四组图表都由模拟数据生成。页首的交互图对应合订版第 4 组，原图宽 160 mm、高 117 mm。沿同一列从三维曲面读到误差图，再看虚线位置的剖面。右侧展示局部变化和不同平滑窗宽的频率响应。
+四组图表都由模拟数据生成。页首的动图对应合订版第 4 组，原图宽 160 mm、高 117 mm。沿同一列从三维曲面读到误差图，再看虚线位置的剖面。右侧展示局部变化和不同平滑窗宽的频率响应。
 
 ### 三维形变与角向平滑误差
 
 [![保留四个时相和六个面板的论文原图](docs/assets/gallery/wave.png)](docs/assets/gallery/wave.pdf)
+
+**跟着一个时相，从三维曲面读到表 4。** 打开[交互图](https://azusa-dom.github.io/zoyaplot/#wave-live)点“复位”，第二列就是 20% 时相。窗宽为 60° 时，面板 c 的均方根误差为 0.551 mm，论文原图按两位小数显示为 0.55 mm。把首列时相拖到 20%，同一个结果会移到第一列。每一列都比前一列晚 20 个百分点，走完一个周期后回到起点。
+
+沿误差图中的虚线拖动，面板 d 会切换到所选角度的完整时间曲线。改变窗宽，面板 f 会标出对应的增益曲线。网页与 [Python 原图](examples/gallery/wave.py) 使用同一套数学模拟，可以和[论文原图](https://azusa-dom.github.io/zoyaplot/#wave-paper)对照着看。
 
 [WebGL 渲染](docs/shell-renderer.js) · [交互计算](docs/shell-model.js) · [绘图代码](examples/gallery/wave.py) · [可编辑 SVG](docs/assets/gallery/wave.svg) · [剖面数据](docs/assets/gallery/profiles.csv) · [统计结果](docs/assets/gallery/wave.csv) · [表格源码](examples/gallery/wave.tex)
 
@@ -214,7 +281,7 @@
 
 **在 Codex 或 Claude Code 中使用**
 
-**Codex**　将仓库克隆到本地，打开根目录，让助手读取其中的 `AGENTS.md`。制图与制表技能均已随仓库提供。
+**Codex**　将仓库克隆到本地，打开根目录，让助手读取其中的 `AGENTS.md`。制图与制表技能都在仓库里。
 
 **Claude Code**　在 Claude Code 中依次运行以下命令，再使用上面的协作请求。
 
@@ -223,20 +290,48 @@
 /plugin install zoyaplot@zoyaplot
 ```
 
-要在本地运行绘图脚本，请使用 Python 3.10 或更高版本。以下命令适用于 macOS 和 Linux。如果已经在仓库根目录，从创建虚拟环境开始。
+**在本地重做全部样例**　先完成[三步出第一张图](#quickstart)的安装，再运行：
 
 ```bash
-git clone https://github.com/azusa-dom/zoyaplot.git
-cd zoyaplot
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install .
 python -m examples.gallery
 ```
 
 图表和数据保存在 `examples/out/gallery/`。再次运行时用 `--out` 指定新目录。加 `--tables` 可编译表格和图表合订 PDF，需安装 Tectonic 和 Poppler。安装 Python 包和安装助手技能是两个独立步骤。
 
 [技能安装](docs/COMPACT_PAPER.md) · [模拟数据与复现说明](docs/GALLERY.md) · [核对计数与色标](docs/scientific-audit.md) · [SVG 和 PDF 检查](docs/CHECKS.md) · [常见问题](docs/COAUTHOR_zh.md#troubleshoot)
+
+<a id="faq"></a>
+
+## 常见问题
+
+**终端里出现 `findfont: Failed to find font weight ... Noto Sans SC`。**
+图里只有英文时可以忽略。要在图中排中文，请安装带有常规和粗体两种字重文件的思源黑体或 Noto Sans SC。
+
+**字还是偏小，想要更大的版本。**
+在命令前加上 `ZOYAPLOT_PROFILE=zoya-screen`，例如 `ZOYAPLOT_PROFILE=zoya-screen python examples/first_figure.py`。同一张图会换成适合屏幕和幻灯片的大字版。检查时也带上 `--profile zoya-screen`。
+
+**期刊要求单栏 90 mm。**
+写 `Fig(90, 60)`，两个数字依次是宽和高，单位毫米。
+
+**检查结果里有 `NOT_CHECKED`。**
+脚本读不懂那一处的写法，需要你亲眼核对。把结果记进 `CHECK.md` 即可。
+
+**我只想让 AI 快速出一版草稿。**
+直接告诉它“快速出一版”。它会从最接近的样例改起，标明这是草稿，并列出跳过了哪些确认步骤。
+
+## 仓库里有什么
+
+| 位置 | 内容 |
+|---|---|
+| [`zoyaplot/`](zoyaplot) | Python 包：毫米画布、流程图组件、计数与色标核对 |
+| [`skills/`](skills) | 给 Codex 和 Claude Code 用的制图、制表技能 |
+| [`examples/`](examples) · [`recipes/`](recipes) | 可以直接改数据的绘图脚本 |
+| [`scripts/check.py`](scripts/check.py) | SVG 和 PDF 检查 |
+| [`profiles/`](profiles) · [`tokens/`](tokens) | 字号、线宽和配色设置 |
+| [`dist/`](dist) | Matplotlib 样式文件、draw.io 图形库、调色板 |
+| [`docs/`](docs) | 教程、练习和交互主页的源码 |
+
+用着不顺手，或者想要新的图型，欢迎开 [issue](https://github.com/azusa-dom/zoyaplot/issues)，附上草图或图片会更快说清楚。
 
 原创代码和工作流采用 [MIT 许可](LICENSE)。第三方素材的来源与使用范围见 [CREDITS](CREDITS.md)。
 

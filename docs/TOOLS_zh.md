@@ -16,7 +16,7 @@ python examples/first_figure.py
 python scripts/check.py examples/out/first_figure.svg --panel-labels a
 ```
 
-![模拟信号图：峰值数字贴在曲线上，坐标文字可直接阅读。](assets/examples/first_figure_v107.png)
+![模拟信号图：峰值数字贴在曲线上，坐标文字可直接阅读。](assets/examples/first_figure.png)
 
 打开 `examples/out/first_figure.png`。图幅为 **160 × 52 mm**，同一目录有 SVG 和 PDF。[示例脚本](../examples/first_figure.py)中，`Fig()` 和 `fig.content_ax()` 都从同一份默认配置读取画布与紧凑留边。脚本也导出 `first_figure.preview.json`，报告 600、660、800 px 下的名义字号和外沿。不想改原有排版时，`ZOYAPLOT_PROFILE=none` 仍可生成原 90 × 48 mm 的版本。
 
